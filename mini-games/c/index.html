@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-type="software" data-motion="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="和机械伙伴一起探索七座浮岛。用 C 语言修好桥梁、指挥机器人、开启宝箱，建设属于你的远征营地。离线可玩。">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="gaming">
+  <meta name="theme-color" content="#142e38">
+  <title>浮岛远征 · C 语言探索冒险</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/sprites.css">
+  <link rel="stylesheet" href="css/game.css">
+  <script defer src="js/curriculum.js"></script>
+  <script defer src="js/facilities.js"></script>
+  <script defer src="js/adventure-data.js"></script>
+  <script defer src="js/world.js"></script>
+  <script defer src="js/adventure-store.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#world-viewport">进入探索世界</a>
+  <div class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-compass" aria-hidden="true">✦</span><div><h1>浮岛远征</h1><p>C 语言探索冒险</p></div></div>
+      <div class="explorer-card"><span class="avatar-crop" aria-hidden="true"><span class="sprite sprite--explorer"></span></span><div><span id="player-rank">岸边探险家</span><div class="level-line"><b id="player-level">Lv. 1</b><div class="xp-track" role="progressbar" aria-label="探险经验" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="xp-fill"></span></div></div></div></div>
+      <div class="wallet"><span title="累计探索积分"><span class="coin-icon score-icon" aria-hidden="true">✧</span><b id="player-score">0</b><small>积分</small></span><span title="用于营地和伙伴升级"><span class="coin-icon" aria-hidden="true">●</span><b id="player-coins">0</b><small>齿轮币</small></span></div>
+      <nav class="topnav" aria-label="远征菜单">
+        <button type="button" data-action="map" aria-label="查看航海图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Zm6-2v16m6-14v16"/></svg><span>航海图</span></button>
+        <button type="button" data-action="bag" aria-label="打开背包"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6V4a4 4 0 0 1 8 0v2M5 6h14l2 15H3Zm-2 7h18m-9-3v6"/></svg><span>背包</span></button>
+        <button type="button" data-action="journal" aria-label="打开冒险日志"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5Q6 1 2 4v16q5-3 10 0 5-3 10 0V4q-5-3-10 1Zm0 0v15M5 8h4m-4 4h4m6-4h4m-4 4h4"/></svg><span>日志</span></button>
+        <button type="button" data-action="camp" aria-label="查看营地建设"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1 19 11-16 11 16ZM8 19l4-7 4 7m-4-16v9"/></svg><span>营地</span></button>
+        <button type="button" data-action="settings" aria-label="打开设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg><span>设置</span></button>
+      </nav>
+    </header>
+    <main id="main">
+      <section id="world-viewport" class="world-viewport" tabindex="0" aria-label="浮岛探索世界，使用方向键或 WASD 移动，E 交互">
+        <div class="sea-ripples" aria-hidden="true"></div>
+        <div id="world-scene" class="world-scene">
+          <div id="terrain-layer" class="terrain-layer" aria-hidden="true"></div>
+          <div id="gate-layer" class="gate-layer" aria-hidden="true"></div>
+          <div id="decor-layer" class="decor-layer" aria-hidden="true"></div>
+          <div id="entity-layer" class="entity-layer"></div>
+          <div id="player" class="actor player" aria-hidden="true"><span class="player-ring"></span><span class="sprite sprite--explorer"></span><span class="actor-name">你</span></div>
+          <div id="companion" class="actor companion" aria-hidden="true"><span class="sprite sprite--companion"></span></div>
+          <div id="fog-layer" class="fog-layer" aria-hidden="true"></div>
+        </div>
+        <div class="scene-vignette" aria-hidden="true"></div>
+        <div class="world-top-left"><div class="island-heading"><span class="island-index" id="island-index">01 / 07</span><div><h2 id="island-name">变量海岸</h2><p id="island-subtitle">第一缕光，从这里亮起。</p></div></div><aside class="quest-card" aria-label="当前远征目标"><span class="quest-eyebrow"><i></i>当前目标</span><h3 id="quest-title">修复海岸断桥</h3><p id="quest-body">走近供能装置，让断桥重新连通。</p><div class="quest-progress"><span id="facility-count">0 / 21 修复</span><span id="chest-count">0 / 21 宝箱</span></div></aside></div>
+        <button type="button" class="minimap" data-action="map" aria-label="展开航海图"><span class="minimap-title">海岸测绘 <span>＋</span></span><svg id="minimap-svg" viewBox="0 0 280 200" aria-hidden="true"></svg><span id="explored-label">探索 0%</span></button>
+        <div id="companion-message" class="companion-message"><span class="sprite sprite--companion" aria-hidden="true"></span><div><strong>小铜 · 机械伙伴</strong><p id="companion-text">沿着小路找找看，断桥旁似乎还有一台能启动的机器。</p></div></div>
+        <div id="interaction-bar" class="interaction-bar" hidden><span id="interaction-name"></span><button type="button" class="btn btn-gold" data-action="interact"><kbd>E</kbd><span id="interaction-verb">互动</span></button></div>
+        <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+        <div class="touch-controls" aria-label="触屏移动"><div class="dpad"><button type="button" class="dpad-up" data-direction="up" aria-label="向上移动">▲</button><button type="button" class="dpad-left" data-direction="left" aria-label="向左移动">◀</button><span class="dpad-center" aria-hidden="true">✦</span><button type="button" class="dpad-right" data-direction="right" aria-label="向右移动">▶</button><button type="button" class="dpad-down" data-direction="down" aria-label="向下移动">▼</button></div><button type="button" class="touch-interact" data-action="interact" aria-label="与附近对象互动">互动</button></div>
+        <div class="world-bottom"><span class="keyboard-help"><kbd>W A S D</kbd> 移动 <span>·</span> <kbd>E</kbd> 互动 <span>·</span> 点击地面前往</span><details id="nearby-menu" class="nearby-menu"><summary>附近的事物</summary><div id="nearby-list"></div></details><span id="radar-text" class="radar-text"></span></div>
+      </section>
+    </main>
+    <footer class="statusbar"><span id="save-status" role="status">正在读取远征进度</span><span>七座浮岛 · 用代码唤醒世界</span></footer>
+  </div>
+  <div id="panel-root"></div>
+  <div id="particles" class="particles" aria-hidden="true"></div>
+  <noscript><p class="noscript">请启用 JavaScript 后打开游戏。所有素材和规则均在本地，游玩不需要联网。</p></noscript>
+</body>
+</html>

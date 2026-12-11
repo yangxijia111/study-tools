@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600" fill="none">
+  <defs>
+    <radialGradient id="halo"><stop stop-color="#c6749a" stop-opacity=".27"/><stop offset="1" stop-color="#c6749a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6b435e" stop-opacity=".7"/><stop offset="1" stop-color="#25263d" stop-opacity=".95"/></linearGradient>
+  </defs>
+  <ellipse cx="1225" cy="290" rx="450" ry="310" fill="url(#halo)"/>
+  <g transform="translate(979 156) rotate(-9 135 120)"><rect x="17" y="17" width="274" height="238" rx="18" fill="#29243a" stroke="#c894b3" stroke-opacity=".35"/><rect width="274" height="238" rx="18" fill="url(#card)" stroke="#e5abc6" stroke-opacity=".75"/><text x="39" y="128" fill="#f0bfd5" fill-opacity=".85" font-family="Georgia,serif" font-size="89">Aa</text><path d="M40 169H222M40 191H184" stroke="#d9acc1" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/><path d="M39 32H89" stroke="#ebbad1" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></g>
+  <g transform="translate(1301 126) rotate(6 100 65)"><path d="M0 14Q0 0 14 0H192Q206 0 206 14V112Q206 126 192 126H57L31 146V126H14Q0 126 0 112Z" fill="#3d304b" stroke="#dca2c0" stroke-opacity=".65"/><text x="24" y="65" font-family="Georgia,serif" font-size="38" fill="#edbed1" fill-opacity=".8">word</text><path d="M27 91H166" stroke="#cf9cb9" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></g>
+  <g transform="translate(1290 325)"><rect width="226" height="109" rx="14" fill="#282c41" stroke="#b79cca" stroke-opacity=".6"/><g stroke="#e2b2cb" stroke-linecap="round" stroke-width="3"><path d="M26 51V62M38 37V75M50 28V83M62 39V72M74 47V63" opacity=".7"/><path d="M97 34H197M97 56H176M97 78H188" stroke-opacity=".45"/></g></g>
+  <path d="M1214 125C1237 95 1270 93 1297 109M1285 104L1297 109L1286 116M1248 418C1265 438 1278 444 1298 448" stroke="#ddb2ce" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M981 462H1227" stroke="#d4a5bd" stroke-opacity=".2" stroke-dasharray="3 7"/>
+</svg>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1614">
+  <title>小游戏 · 学习工作台</title>
+  <link rel="stylesheet" href="c/css/sprites.css">
+  <link rel="stylesheet" href="lobby.css">
+</head>
+<body>
+  <main class="game-lobby">
+    <h1>小游戏</h1>
+    <div class="game-grid">
+      <article class="game-card" aria-labelledby="english-title">
+        <img class="game-cover" src="assets/world-map.svg" alt="" width="1000" height="620">
+        <div class="game-copy">
+          <p class="game-name">词境漫游 <span lang="en">Wordwild</span></p>
+          <h2 id="english-title">英语小游戏</h2>
+          <p class="game-description">在六座岛屿间练词汇、听力、拼写和对话，也可开启120词自写示例远征。</p>
+          <a class="play" href="/english">开始游戏 <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="game-card game-card--c" aria-labelledby="c-title">
+        <div class="game-cover expedition-cover" aria-hidden="true">
+          <span class="sprite sprite--machine-on"></span>
+          <span class="sprite sprite--explorer"></span>
+          <span class="sprite sprite--companion"></span>
+        </div>
+        <div class="game-copy">
+          <p class="game-name">浮岛远征</p>
+          <h2 id="c-title">C 语言小游戏</h2>
+          <p class="game-description">和机械伙伴探索七座浮岛，通过 C 语言练习修桥、开启宝箱并建设营地。</p>
+          <a class="play" href="/c/index.html">开始游戏 <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="game-card game-card--data" aria-labelledby="data-structures-title">
+        <img class="game-cover city-cover" src="data-structures/assets/city.svg" alt="" width="720" height="420">
+        <div class="game-copy">
+          <p class="game-name">重启数据城</p>
+          <h2 id="data-structures-title">数据结构小游戏</h2>
+          <p class="game-description">探索八个城区修复设施，并在训练中心练习顺序表、链表等八种数据结构。</p>
+          <a class="play" href="/data-structures/index.html">开始游戏 <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

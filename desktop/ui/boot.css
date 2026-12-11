@@ -1,0 +1,33 @@
+:root { color-scheme: dark; font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif; color: #fff4db; background: transparent; }
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { background: #102b25; transition: opacity 300ms ease; }
+.boot-stage { position: relative; width: 100%; height: 100%; overflow: hidden; background: radial-gradient(ellipse at 60% 35%, #42624b, #102b25 75%); }
+.boot-header { position: absolute; inset: 30px 5% auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.boot-brand { font-size: 13px; letter-spacing: .18em; font-weight: 600; }
+.boot-brand small { display: block; margin-top: 6px; font-size: 11px; letter-spacing: .1em; color: #b4d5b1; }
+.boot-controls { display: flex; gap: 10px; }
+button { font: inherit; padding: 10px 16px; border: 1px solid #b4d5b14d; border-radius: 999px; background: #102b2580; color: #fff4db; cursor: pointer; }
+button:focus-visible { outline: 2px solid #ed9b39; outline-offset: 4px; }
+button:disabled { color: #b4d5b1; cursor: default; }
+kbd { margin-left: 8px; font-size: 10px; }
+#boot-robot { position: absolute; left: 50%; top: 43%; width: min(43vh, 400px); transform: translate(-50%, -50%); opacity: 0; transition: opacity 400ms ease; }
+body[data-phase='playing'] #boot-robot { opacity: 1; animation: robot-float 3s ease-in-out infinite; }
+.boot-orbit { position: absolute; left: 50%; top: 43%; width: min(56vh, 520px); aspect-ratio: 1; border: 1px solid #b4d5b14d; border-radius: 50%; transform: translate(-50%, -50%); }
+.boot-orbit::after { content: ''; position: absolute; left: 13%; top: 10%; width: 14px; height: 14px; border-radius: 50%; background: #ed9b39; box-shadow: 0 0 28px #ed9b3980; }
+body[data-phase='playing'] .boot-orbit { animation: orbit-turn 16s linear infinite; }
+.boot-footer { position: absolute; bottom: 6%; left: 7%; right: 7%; display: flex; align-items: end; justify-content: space-between; gap: 28px; }
+.boot-caption p { font-size: 12px; line-height: 1.6; color: #b4d5b1; }
+#boot-status { font-size: 11px; letter-spacing: .12em; }
+h1 { font-size: clamp(22px, 2.5vw, 34px); font-weight: 500; line-height: 1.5; }
+h1 span { color: #f4d69a; }
+.boot-timeline { width: 240px; padding-bottom: 18px; }
+.timeline-meta { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 11px; font-variant-numeric: tabular-nums; color: #b4d5b1; }
+.progress-track { height: 3px; overflow: hidden; border-radius: 4px; background: #b4d5b133; }
+.progress-fill { width: 100%; height: 100%; background: #ed9b39; transform: scaleX(0); transform-origin: left; }
+#boot-error { position: absolute; top: 55%; width: 100%; text-align: center; }
+body[data-phase='leaving'], body[data-phase='finished'] { opacity: 0; }
+@keyframes robot-float { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, -53%); } }
+@keyframes orbit-turn { from { transform: translate(-50%, -50%) rotate(0); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+@media (max-width: 620px) { .boot-footer { display: block; bottom: 3%; } .boot-timeline { width: 100%; } #boot-sound { display: none; } #boot-robot, .boot-orbit { top: 38%; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 160ms !important; } }

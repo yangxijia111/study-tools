@@ -1,0 +1,27 @@
+{
+  "version": 7,
+  "renderer": "original-svg",
+  "image": "study-bot.svg",
+  "art": "Study Tools 原创几何学习机器人；由圆形、矩形和线条独立绘制，未使用第三方角色图片、轮廓或视频。",
+  "fallback": "agnes-hd.png",
+  "textureCount": 1,
+  "frameCount": 0,
+  "renderFps": 60,
+  "videoActions": {},
+  "actions": {
+    "idle": { "loop": true },
+    "wave": { "durationMs": 3000, "once": true },
+    "think": { "loop": true },
+    "talk": { "loop": true },
+    "pet": { "durationMs": 3400, "once": true },
+    "sleep": { "loop": true },
+    "lift": { "loop": true },
+    "land": { "durationMs": 900, "once": true },
+    "drag": { "loop": true },
+    "game": { "durationMs": 10041.667, "once": true },
+    "doze": { "durationMs": 10041.667, "once": true },
+    "stretch": { "durationMs": 10041.667, "once": true },
+    "shy": { "durationMs": 10041.667, "once": true },
+    "icecream": { "durationMs": 10041.667, "once": true }
+  }
+}

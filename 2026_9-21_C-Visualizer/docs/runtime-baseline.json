@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "generatedAt": "2026-09-23T01:33:24.009Z",
+    "node": "v24.19.0",
+    "platform": "win32 x64",
+    "commit": "7399865",
+    "phase": "baseline-v1.1-full-snapshot-main-thread",
+    "notes": [
+      "runMsMedian 即 v1.1 主线程阻塞时长代理（解释器同步运行在 UI 主线程）。",
+      "traceJsonBytesEstimated 为快照序列化体积抽样估算（100 个采样点线性放大）。",
+      "heapUsedDeltaBytes 在强制 gc 前后测量，为 Trace 持有内存的代理值。",
+      "seek1000Ms 为 1000 次随机步跳转（读 steps[i].snapshot）耗时。"
+    ]
+  },
+  "results": [
+    {
+      "name": "small-sum-100steps",
+      "status": "completed",
+      "steps": 95,
+      "cells": 2,
+      "scopes": 2,
+      "outputBytes": 0,
+      "compileMsMedian": 0.71,
+      "runMsMedian": 1.85,
+      "runMsAll": [
+        3.93,
+        1.73,
+        1.04,
+        2.09,
+        1.85
+      ],
+      "traceJsonBytesEstimated": 70416,
+      "heapUsedDeltaBytes": 204472,
+      "seek1000Ms": 0.47
+    },
+    {
+      "name": "medium-array-100cells",
+      "status": "completed",
+      "steps": 1562,
+      "cells": 102,
+      "scopes": 2,
+      "outputBytes": 0,
+      "compileMsMedian": 1.75,
+      "runMsMedian": 44.19,
+      "runMsAll": [
+        46.81,
+        44.89,
+        41.54,
+        39.27,
+        44.19
+      ],
+      "traceJsonBytesEstimated": 6181109,
+      "heapUsedDeltaBytes": 11879368,
+      "seek1000Ms": 0.33
+    },
+    {
+      "name": "large-array-500cells-step-limit",
+      "status": "step-limit",
+      "steps": 10001,
+      "cells": 502,
+      "scopes": 2,
+      "outputBytes": 0,
+      "compileMsMedian": 0.63,
+      "runMsMedian": 1381.49,
+      "runMsAll": [
+        1433.2,
+        1437.95,
+        1381.49,
+        1254.72,
+        1299.66
+      ],
+      "traceJsonBytesEstimated": 170217087,
+      "heapUsedDeltaBytes": 300891832,
+      "seek1000Ms": 0.56
+    },
+    {
+      "name": "recursion-fib12",
+      "status": "completed",
+      "steps": 1863,
+      "cells": 466,
+      "scopes": 2,
+      "outputBytes": 0,
+      "compileMsMedian": 0.4,
+      "runMsMedian": 145.32,
+      "runMsAll": [
+        154.42,
+        137.49,
+        133.21,
+        146.24,
+        145.32
+      ],
+      "traceJsonBytesEstimated": 16647172,
+      "heapUsedDeltaBytes": 31358912,
+      "seek1000Ms": 0.31
+    },
+    {
+      "name": "goto-loop-200",
+      "status": "completed",
+      "steps": 1003,
+      "cells": 2,
+      "scopes": 2,
+      "outputBytes": 0,
+      "compileMsMedian": 0.31,
+      "runMsMedian": 9.73,
+      "runMsAll": [
+        12.65,
+        8.99,
+        10.32,
+        9.52,
+        9.73
+      ],
+      "traceJsonBytesEstimated": 657270,
+      "heapUsedDeltaBytes": 1575904,
+      "seek1000Ms": 0.05
+    }
+  ]
+}

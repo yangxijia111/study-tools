@@ -1,0 +1,24 @@
+import {expect,test} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+test('Newton：收敛、逐步路径、零斜率、循环和恢复',async({page},info)=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+ await page.goto('/lab');const field=page.locator('math-field').first();await expect(field).toBeVisible();
+ const latex=async(value:string):Promise<void>=>{await field.evaluate((e,v)=>{(e as HTMLElement&{value:string}).value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},value);};
+ await latex('x^2-2');await page.getByRole('button', { name: 'Newton', exact: true }).click();await expect(page.getByLabel('Newton 迭代结果')).toHaveText('1.41421356');
+ await expect(page.locator('[data-newton-segment="tangent"]')).toHaveCount(3);
+ await page.getByLabel('Newton 迭代步数').fill('1');await expect(page.getByLabel('Newton 已执行步数')).toHaveText('1');await expect(page.locator('[data-newton-segment="tangent"]')).toHaveCount(1);
+ await page.getByRole('button',{name:'增加一步'}).click();await expect(page.getByLabel('Newton 已执行步数')).toHaveText('2');
+ await page.getByLabel('Newton 初始值').fill('0');await expect(page.getByLabel('Newton 停止原因')).toContainText('导数接近零');await expect(page.locator('[data-newton-segment]')).toHaveCount(0);
+ await latex('x^3-2x+2');await expect(page.getByLabel('Newton 停止原因')).toContainText('循环');
+ await latex(String.raw`\ln(x)`);await expect(page.getByLabel('Newton 停止原因')).toContainText('定义域');
+ await latex('x^2-2');await page.getByLabel('Newton 初始值').fill('1.5');await page.getByLabel('Newton 迭代步数').fill('6');await expect(page.getByLabel('Newton 迭代结果')).toHaveText('1.41421356');
+ await latex('x+');await expect(page.getByText('当前使用上次合法公式进行 Newton 实验。')).toBeVisible();await expect(page.getByLabel('Newton 迭代结果')).toHaveText('1.41421356');
+ await page.getByLabel('显示迭代路径',{exact:true}).uncheck();await expect(page.locator('[data-newton-segment]')).toHaveCount(0);
+ await page.getByRole('button', { name: 'Taylor', exact: true }).click();await expect(page.getByRole('button', { name: 'Newton', exact: true })).toHaveAttribute('aria-pressed', 'false');
+ await page.getByRole('button', { name: 'Newton', exact: true }).click();await expect(page.getByLabel('Newton 初始值')).toHaveValue('1.5');await latex('x^2-2');await page.getByLabel('显示迭代路径',{exact:true}).check();
+ await expect(page.locator('[data-newton-segment="tangent"]')).toHaveCount(3);
+ for(const d of await page.locator('[data-newton-segment]').evaluateAll(es=>es.map(e=>e.getAttribute('d'))))expect(d).not.toMatch(/NaN|Infinity/);
+ await page.getByRole('button',{name:'聚焦迭代路径'}).click();await expect.poll(async()=>Number(await page.getByLabel('当前视口').getAttribute('data-x-min'))).toBeGreaterThan(1);
+ expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([]);expect(errors).toEqual([]);
+ await page.screenshot({path:info.outputPath('newton.png'),fullPage:true});
+});

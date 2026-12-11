@@ -1,0 +1,28 @@
+.native-workspace .editor-wrap { flex: 1; }
+.native-workspace .panel-title { padding: 8px 12px; font-weight: 600; }
+.native-workspace .panel-title span { color: var(--text-dim); font-size: 11px; }
+.native-workspace .left-col > .native-input { flex: none; min-height: 0; padding: 8px 12px; gap: 5px; }
+.native-input label { font-weight: 600; font-size: 12px; }
+.native-input label span { margin-inline-start: 8px; color: var(--text-dim); font-weight: 400; }
+.native-input textarea { box-sizing: border-box; width: 100%; min-height: 48px; resize: vertical; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; font: 12px/1.45 Consolas, monospace; }
+.native-input textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.native-output { flex: 1; min-height: 0; overflow: auto; padding: 8px 12px; margin: 0; background: var(--output-bg); white-space: pre-wrap; overflow-wrap: anywhere; font-family: Consolas, monospace; }
+.native-status { flex-shrink: 0; max-height: 130px; overflow: auto; padding: 7px 16px; background: var(--accent-soft); border-bottom: 1px solid var(--border); font-size: 13px; }
+.native-workspace .error-banner pre, .native-status pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 130px; overflow: auto; font-size: 12px; }
+.cv-workspace.native-workspace .right-col > .panel { flex: none; max-height: 54%; }
+.native-values { overflow: auto; padding: 8px 12px; overflow-wrap: anywhere; }
+.native-values > .placeholder { margin: 0; }
+.native-values > small { display: block; margin-top: 10px; color: var(--text-dim); font-size: 11px; }
+.native-value { padding: 6px 0; border-bottom: 1px solid var(--border); }
+.native-value strong, .native-value code, .native-value span, .native-value small { margin-right: 10px; }
+.native-value code, .native-value small { color: var(--text-dim); font-size: 11px; }
+.native-value span { font-family: Consolas, monospace; white-space: pre-wrap; }
+.native-value > div { padding-left: 16px; }
+.native-frame { padding: 6px 0; border-top: 1px solid var(--border); }
+.native-frame > summary { cursor: pointer; }
+.native-stack-context { margin: 0 0 10px; color: var(--text-dim); font-size: 11px; line-height: 1.7; }
+.native-step { margin-inline-start: auto; color: var(--accent); font-size: 12px; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) {
+  .native-workspace .editor-wrap { flex: none; }
+  .cv-workspace.native-workspace .right-col > .panel { max-height: 350px; }
+}

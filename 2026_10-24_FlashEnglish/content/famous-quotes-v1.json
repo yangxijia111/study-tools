@@ -1,0 +1,91 @@
+{
+  "format": "study-tools/english-export",
+  "version": 2,
+  "exportedAt": "2026-12-11T00:00:00.000Z",
+  "articles": [
+    {
+      "id": "sample_excerpt_01",
+      "kind": "excerpt",
+      "title": "示例：检查一小步",
+      "text": "Write one small test before you add a larger feature.\nA clear result can guide the next change.",
+      "origText": null,
+      "author": "公开版示例编写（AI辅助，2026-12-11）",
+      "source": "本次新写的演示短句及中文译文；非名人名句或外部作品摘录。",
+      "link": "",
+      "sourceRef": null,
+      "tags": [
+        "示例",
+        "自写短句"
+      ],
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z",
+      "deletedAt": null
+    },
+    {
+      "id": "sample_excerpt_02",
+      "kind": "excerpt",
+      "title": "示例：留一个问题",
+      "text": "Leave a question beside the page you want to revisit.\nTomorrow, try to answer it before you read again.",
+      "origText": null,
+      "author": "公开版示例编写（AI辅助，2026-12-11）",
+      "source": "本次新写的演示短句及中文译文；非名人名句或外部作品摘录。",
+      "link": "",
+      "sourceRef": null,
+      "tags": [
+        "示例",
+        "自写短句"
+      ],
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z",
+      "deletedAt": null
+    }
+  ],
+  "items": [],
+  "translations": [
+    {
+      "docId": "sample_excerpt_01",
+      "targetLang": "zh-CN",
+      "sourceLang": "en",
+      "docHash": "sha256:8c885a2fd8ddbd257bc10e6aadb5ad0ca76950a69101fe862197627a0a86c122",
+      "status": "complete",
+      "failed": [],
+      "paras": {
+        "sha256:664806d6501b73dab869e152": {
+          "text": "添加较大的功能之前，先写一个小测试。",
+          "source": "user",
+          "updatedAt": "2026-12-11T00:00:00.000Z"
+        },
+        "sha256:323a69fb14701196748fa852": {
+          "text": "清楚的结果能为下一次修改指路。",
+          "source": "user",
+          "updatedAt": "2026-12-11T00:00:00.000Z"
+        }
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "docId": "sample_excerpt_02",
+      "targetLang": "zh-CN",
+      "sourceLang": "en",
+      "docHash": "sha256:bcf1e16ae073f79254f7903a1c3345305865078ffbe5e92b6b9cc167685b72db",
+      "status": "complete",
+      "failed": [],
+      "paras": {
+        "sha256:0f571ca44d76cb7787985af0": {
+          "text": "在想重读的页面旁留一个问题。",
+          "source": "user",
+          "updatedAt": "2026-12-11T00:00:00.000Z"
+        },
+        "sha256:261e2f54078d734ee96cd71a": {
+          "text": "明天再次阅读之前，先试着回答它。",
+          "source": "user",
+          "updatedAt": "2026-12-11T00:00:00.000Z"
+        }
+      },
+      "createdAt": "2026-12-11T00:00:00.000Z",
+      "updatedAt": "2026-12-11T00:00:00.000Z"
+    }
+  ],
+  "suggests": []
+}

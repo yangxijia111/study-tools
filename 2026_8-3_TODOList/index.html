@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowTask — 本地优先待办清单</title>
+  <meta name="description" content="基于GTD、艾森豪威尔矩阵与认知心理学的本地优先个人待办清单，数据存储于本地浏览器。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    (function() {
+      try {
+        var theme = localStorage.getItem('flowtask_theme');
+        if (!theme) {
+          var raw = localStorage.getItem('flowtask_v2');
+          if (raw) {
+            var data = JSON.parse(raw);
+            if (data && data.settings && data.settings.theme) {
+              theme = data.settings.theme;
+            }
+          }
+        }
+        if (!['dark', 'light', 'forest', 'pop', 'system'].includes(theme)) theme = 'dark';
+        if (theme === 'system') {
+          theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- ===== Sidebar ===== -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="app-logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="8" height="8" rx="2" fill="var(--accent)"/>
+            <rect x="13" y="3" width="8" height="8" rx="2" fill="var(--accent)" opacity="0.6"/>
+            <rect x="3" y="13" width="8" height="8" rx="2" fill="var(--accent)" opacity="0.4"/>
+            <rect x="13" y="13" width="8" height="8" rx="2" fill="var(--accent)" opacity="0.2"/>
+          </svg>
+          <span class="app-name">FlowTask</span>
+        </div>
+        <button id="btn-toggle-sidebar" class="icon-btn" title="折叠侧边栏 (Ctrl+\)" data-tooltip="折叠侧边栏 (Ctrl+\)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <button id="btn-open-cmd" class="cmd-hint-btn" title="打开命令面板 (Ctrl+K)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <span>搜索 &amp; 命令...</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <nav class="sidebar-nav" aria-label="主要导航"><button class="nav-item" data-view="today" id="nav-today">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>今天</span>
+          <span class="nav-badge" id="badge-today">0</span>
+        </button>
+        <button class="nav-item" data-view="reminders" id="nav-reminders">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+          <span>周期事项</span>
+          <span class="nav-badge" id="badge-reminders">0</span>
+        </button>
+        <button class="nav-item" data-view="upcoming" id="nav-upcoming">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          <span>计划</span>
+        </button>
+<button class="nav-item" data-view="deadlines" id="nav-deadlines">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>目标与截止日</span>
+          <span class="nav-badge" id="badge-deadlines">0</span>
+        </button>
+<button class="nav-item" data-view="inbox" id="nav-inbox">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/></svg>
+          <span>收件箱</span>
+          <span class="nav-badge" id="badge-inbox">0</span>
+        </button>
+        <button class="nav-item" data-view="memberships" id="nav-memberships">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span>会员与订阅</span>
+          <span class="nav-badge" id="badge-memberships">0</span>
+        </button></nav>
+      <details id="sidebar-more" class="secondary-navigation">
+        <summary>更多</summary>
+        <nav aria-label="更多页面">
+          <button class="nav-item" data-view="someday" id="nav-someday">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>以后再做</span>
+        </button>
+          <button class="nav-item" data-view="completed" id="nav-completed">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>已完成</span>
+        </button>
+        </nav>
+              <div class="sidebar-section">
+        <div class="nav-section-label">
+          <span>项目</span>
+          <button class="icon-btn small" id="btn-add-project" title="新建项目">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+        <div id="project-list" class="project-list"></div>
+      </div>
+
+
+      </details>
+      <div class="sidebar-footer">
+        <div class="storage-indicator">
+          <div class="storage-dot" id="storage-dot"></div>
+          <span id="storage-label">持久化许可检查中</span>
+        </div>
+
+<button id="btn-open-settings" class="ghost-btn" aria-label="设置">设置</button>
+        <input type="file" id="import-file-input" accept=".json" style="display:none" />
+      </div>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- ===== Main Content ===== -->
+    <main id="main" class="main">
+      <header class="main-header">
+        <div class="view-title-area">
+          <div class="view-title-row">
+            <button id="btn-expand-sidebar" class="icon-btn sidebar-expand-btn" title="展开侧边栏 (Ctrl+\)" data-tooltip="展开侧边栏 (Ctrl+\)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+              </svg>
+            </button>
+            <h1 id="view-title" class="view-title">今天</h1>
+          </div>
+          <span id="view-count" class="view-count">0 个任务</span>
+          <p id="view-description" class="view-description"></p>
+          <div class="save-status" aria-label="数据保存状态">
+            <span id="primary-save-status" role="status" aria-live="polite">主库打开中</span>
+            <span id="backup-save-status" role="status" aria-live="polite">备份：尚无成功记录</span>
+            <button id="btn-retry-backup" class="text-action" hidden>重试备份</button>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn theme-toggle-btn" id="btn-toggle-theme" title="选择主题 (Ctrl+Shift+D)">
+            <span>主题</span>
+            <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+          <button class="review-header-btn" id="btn-open-daily-review" title="晨间/日终复盘向导 (快捷整理积压任务)">
+            <span class="review-btn-icon" aria-hidden="true">↻</span>
+            <span class="review-btn-text">整理清单</span>
+            <span class="review-badge" id="badge-review" style="display:none">0</span>
+          </button>
+          <button class="icon-btn completed-toggle-btn" id="btn-toggle-completed-inline" title="显示已完成任务" aria-label="显示已完成任务" aria-pressed="false" data-hidden="true">
+            <svg class="eye-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="eye-closed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="task-list-container" class="task-list-container">
+        <div id="home-prompts" class="home-prompts" role="status" aria-live="polite" hidden>
+          <span id="home-prompt-text"></span>
+          <button class="text-action" id="btn-home-routines">去打卡</button>
+          <button class="icon-btn" id="btn-dismiss-home-prompts" aria-label="今天暂不整理积压任务">×</button>
+        </div>
+        <section id="today-overview" class="today-overview" aria-label="今日概览" hidden>
+          <div class="today-heading"><span class="eyebrow">专注今天</span><span id="today-date-label"></span></div>
+          <h2 id="today-summary-title">今天，从一件事开始</h2>
+          <p id="today-load-summary"></p>
+          <div class="today-progress" id="today-progress" hidden>
+            <div class="today-progress-label"><span id="today-progress-text"></span><span id="today-progress-percent"></span></div>
+            <div class="today-progress-track" id="today-progress-track" role="progressbar" aria-label="今日完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="today-progress-fill"></div></div>
+          </div>
+          <div class="today-actions"><button id="btn-today-start" class="primary-btn">记下第一件事 <span aria-hidden="true">＋</span></button><button id="btn-today-adjust" class="text-action">整理今日安排 <span aria-hidden="true">↗</span></button></div>
+          <p id="today-usage-tip" class="usage-tip"><span aria-hidden="true">✧</span><span id="today-usage-text">小建议：把任务写成一个具体动作，更容易迈出第一步。</span></p>
+        </section>
+        <section id="plan-toolbar" class="plan-toolbar" aria-label="计划视图" hidden>
+          <div class="plan-toolbar-top">
+            <div class="plan-mode" role="group" aria-label="任务排列方式">
+              <button type="button" class="view-switch" data-view="upcoming">按日期</button>
+              <button type="button" class="view-switch" data-view="matrix" id="nav-matrix">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+                四象限矩阵
+              </button>
+            </div>
+            <p id="plan-matrix-hint" class="plan-matrix-hint" hidden>拖动任务调整象限，也可以在详情中设置。</p>
+          </div>
+          <div id="plan-calendar">
+            <div class="plan-week-controls">
+              <div class="plan-week-range" role="group" aria-label="选择日期范围">
+                <button type="button" id="btn-plan-prev" class="icon-btn" aria-label="前七天">←</button>
+                <span id="plan-range"></span>
+                <button type="button" id="btn-plan-next" class="icon-btn" aria-label="后七天">→</button>
+              </div>
+              <div class="plan-week-actions">
+                <button type="button" id="btn-plan-reset" class="text-action">回到今天</button>
+                <button type="button" id="btn-plan-all" class="text-action" aria-pressed="false">七天全部任务</button>
+              </div>
+            </div>
+            <div id="plan-days" class="plan-days" role="group" aria-label="选择日期"></div>
+          </div>
+        </section>
+        <h2 id="plan-task-heading" class="plan-task-heading" hidden></h2>
+        <!-- 普通列表视图 -->
+        <div id="task-list" class="task-list"></div>
+        <!-- 四象限矩阵视图 -->
+        <div id="matrix-view" class="matrix-view" style="display:none">
+          <div class="matrix-grid">
+            <section class="matrix-quadrant q0" data-q="0" aria-labelledby="q0-title" hidden>
+              <div class="q-header"><h2 id="q0-title" class="q-title">未分类</h2><span class="q-count"></span></div>
+              <div class="q-tasks" id="q0-tasks"></div>
+            </section>
+            <section class="matrix-quadrant q1" data-q="1" aria-labelledby="q1-title">
+              <div class="q-header"><span class="q-label q1-label" aria-hidden="true">Q1</span><h2 id="q1-title" class="q-title">紧急 · 重要</h2><span class="q-count"></span></div>
+              <div class="q-tasks" id="q1-tasks"></div>
+            </section>
+            <section class="matrix-quadrant q2" data-q="2" aria-labelledby="q2-title">
+              <div class="q-header"><span class="q-label q2-label" aria-hidden="true">Q2</span><h2 id="q2-title" class="q-title">重要 · 不紧急</h2><span class="q-count"></span></div>
+              <div class="q-tasks" id="q2-tasks"></div>
+            </section>
+            <section class="matrix-quadrant q3" data-q="3" aria-labelledby="q3-title">
+              <div class="q-header"><span class="q-label q3-label" aria-hidden="true">Q3</span><h2 id="q3-title" class="q-title">紧急 · 不重要</h2><span class="q-count"></span></div>
+              <div class="q-tasks" id="q3-tasks"></div>
+            </section>
+            <section class="matrix-quadrant q4" data-q="4" aria-labelledby="q4-title">
+              <div class="q-header"><span class="q-label q4-label" aria-hidden="true">Q4</span><h2 id="q4-title" class="q-title">不紧急 · 不重要</h2><span class="q-count"></span></div>
+              <div class="q-tasks" id="q4-tasks"></div>
+            </section>
+          </div>
+        </div>
+        <!-- 每日必办管理视图 -->
+        <div id="reminders-view" class="reminders-view" style="display:none">
+          <div class="reminders-header-card">
+            <div class="reminders-header-info">
+              <div class="reminders-header-title">☀️ 今日必办打卡状态</div>
+              <div class="reminders-header-sub" id="reminders-today-status">0 个事项待打卡</div>
+            </div>
+          </div>
+          <div class="reminders-list" id="reminders-list"></div>
+        </div>
+
+        <!-- 赛事 & DDL 倒计时看板视图 -->
+        <div id="deadlines-view" class="deadlines-view" style="display:none">
+          <div class="deadlines-header-card">
+            <div class="deadlines-header-left">
+              <div class="deadlines-header-title">重要的日子，提前安排</div>
+              <div class="deadlines-header-sub" id="deadlines-summary-text">实时跟踪重要比赛、考试与项目节点</div>
+            </div>
+          </div>
+
+          <!-- 统计概览条 -->
+          <div class="deadlines-stats-banner" id="deadlines-stats">
+            <div class="deadline-stat-box stat-urgent">
+              <div class="stat-num" id="stat-urgent-count">0</div>
+              <div class="stat-lbl">3 天内 / 已逾期</div>
+            </div>
+            <div class="deadline-stat-box stat-warning">
+              <div class="stat-num" id="stat-week-count">0</div>
+              <div class="stat-lbl">4–7 天内到期</div>
+            </div>
+            <div class="deadline-stat-box stat-active">
+              <div class="stat-num" id="stat-active-count">0</div>
+              <div class="stat-lbl">进行中</div>
+            </div>
+            <div class="deadline-stat-box stat-completed">
+              <div class="stat-num" id="stat-completed-count">0</div>
+              <div class="stat-lbl">已完成</div>
+            </div>
+          </div>
+
+          <!-- 工具与筛选栏 -->
+          <div class="deadlines-toolbar">
+            <div class="deadlines-filters" id="deadlines-filter-tabs">
+              <button class="ddl-filter-btn active" data-cat="all">全部</button>
+              <button class="ddl-filter-btn" data-cat="competition">🏆 竞赛比赛</button>
+              <button class="ddl-filter-btn" data-cat="exam">🎓 考试考证</button>
+              <button class="ddl-filter-btn" data-cat="project">💼 工作项目</button>
+              <button class="ddl-filter-btn" data-cat="homework">📝 课业作业</button>
+              <button class="ddl-filter-btn" data-cat="goal">🎯 个人目标</button>
+              <button class="ddl-filter-btn" data-cat="completed">✅ 已达成</button>
+            </div>
+            <div class="deadlines-sort-wrap">
+              <span class="sort-label">排序:</span>
+              <select id="deadlines-sort-select" class="mini-select">
+                <option value="countdown">剩余时间 (最近优先)</option>
+                <option value="priority">重要程度 (P1优先)</option>
+                <option value="created">创建时间</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 卡片网格 -->
+          <div class="deadlines-grid" id="deadlines-grid"></div>
+        </div>
+
+        <!-- 会员与订阅管理视图 -->
+        <div id="memberships-view" class="memberships-view" style="display:none">
+          <div class="memberships-header-card">
+            <div class="memberships-header-left">
+              <div class="memberships-header-title">💳 会员与订阅</div>
+              <div class="memberships-header-sub" id="memberships-summary-text">管理订阅、许可证、会员权益的到期与支出</div>
+            </div>
+            <div class="memberships-header-actions">
+              <button class="ghost-btn" id="btn-membership-import" title="从会员项目导出的 JSON 文件导入，导入前先预览">导入 JSON</button>
+              <button class="ghost-btn" id="btn-membership-export" title="导出会员模块 JSON（兼容原会员项目格式）">导出 JSON</button>
+            </div>
+          </div>
+
+          <!-- 提前提醒横幅：仅打开页面时可见 -->
+          <div id="membership-remind-banner" class="membership-remind-banner" hidden></div>
+
+          <!-- 统计概览条 -->
+          <div class="deadlines-stats-banner membership-stats-banner">
+            <div class="deadline-stat-box stat-active">
+              <div class="stat-num" id="mem-stat-valid">0</div>
+              <div class="stat-lbl">💳 未使用会员（含过期）</div>
+            </div>
+            <div class="deadline-stat-box stat-urgent">
+              <div class="stat-num" id="mem-stat-expiring">0</div>
+              <div class="stat-lbl">🔴 提醒窗口内</div>
+            </div>
+            <div class="deadline-stat-box stat-warning">
+              <div class="stat-num" id="mem-stat-monthly">¥0</div>
+              <div class="stat-lbl">💸 月支出估算</div>
+            </div>
+            <div class="deadline-stat-box stat-completed">
+              <div class="stat-num" id="mem-stat-annual">¥0</div>
+              <div class="stat-lbl">📅 年支出估算（含一次性）</div>
+            </div>
+          </div>
+
+          <details class="membership-stats-help"><summary>支出如何估算？</summary><p class="membership-scope-note" id="membership-stats-note">统计含过期的未使用会员，排除已使用和回收站，不随列表筛选变化。月估算＝月付＋年付÷12；年估算＝月估算×12＋一次性金额。缺少金额或周期的不计入；估算并非实际账单。</p></details>
+
+          <!-- 工具与筛选栏 -->
+          <div class="memberships-toolbar">
+            <div class="deadlines-filters" id="membership-cat-filters" aria-label="会员分类筛选"></div>
+            <div class="deadlines-sort-wrap">
+              <select id="membership-status-filter" class="mini-select" aria-label="状态筛选">
+                <option value="active">未使用（含过期）</option>
+                <option value="all">全部（含已使用）</option>
+                <option value="used">已使用</option>
+                <option value="deleted">回收站</option>
+              </select>
+              <select id="membership-sort-select" class="mini-select" aria-label="排序方式">
+                <option value="expire">到期时间 (最近优先)</option>
+                <option value="cost">金额 (高到低)</option>
+                <option value="created">创建时间 (新到旧)</option>
+                <option value="name">名称 (A-Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 分类管理 -->
+          <details class="membership-category-manager" id="membership-category-manager">
+            <summary>🏷 分类管理</summary>
+            <p class="creation-hint">删除分类后，其条目归入「未分类」，条目本身不会被删除。</p>
+            <div id="membership-category-list" class="membership-category-list"></div>
+          </details>
+
+          <!-- 图表 -->
+          <details class="membership-charts" id="membership-charts">
+            <summary>📊 分类占比与到期分布</summary>
+            <div class="membership-chart-row">
+              <div class="membership-chart-block">
+                <h4>分类占比（未使用，含过期）</h4>
+                <div id="membership-pie-chart" class="membership-pie-wrap" aria-label="分类占比图"></div>
+              </div>
+              <div class="membership-chart-block">
+                <h4>未来 12 个月到期分布</h4>
+                <p class="creation-hint">本月及后续 11 个月，包含已使用会员，排除回收站。</p>
+                <div id="membership-timeline-chart" class="membership-timeline-wrap" aria-label="到期分布图"></div>
+              </div>
+            </div>
+          </details>
+
+          <!-- 卡片网格 -->
+          <div class="memberships-grid" id="memberships-grid"></div>
+
+          <p class="membership-scope-note">到期提醒会在打开应用时显示。建议定期检查续费日期。</p>
+        </div>
+        <div id="empty-state" class="empty-state" style="display:none">
+          <div class="empty-icon">✦</div>
+          <p class="empty-title">给新的安排留一点空间</p>
+          <p class="empty-sub">在底部输入框添加新任务</p>
+          <button id="btn-empty-create" class="primary-btn">添加第一件事 <span aria-hidden="true">＋</span></button>
+        </div>
+      </div>
+
+      <!-- Smart Input Bar -->
+      <div class="input-bar-wrapper">
+        <div class="input-bar" id="input-bar">
+          <button class="add-task-icon" id="btn-quick-add" title="添加任务">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <input
+            type="text"
+            id="quick-input"
+            class="quick-input"
+            placeholder="添加任务..."
+            autocomplete="off"
+          />
+          <div id="input-tags" class="input-tags"></div>
+          <button class="ghost-btn" id="btn-create-options" title="设置日期、优先级和项目">更多选项</button>
+          <kbd class="input-hint">Enter</kbd>
+        </div>
+        <div id="input-preview" class="input-preview" style="display:none"></div>
+        <p id="creation-hint" class="creation-hint"></p>
+      </div>
+      <nav class="mobile-navigation" aria-label="手机主要导航">
+        <button data-view="today"><span aria-hidden="true">◷</span>今天</button>
+        <button data-view="reminders" id="nav-mobile-reminders"><span aria-hidden="true">↻<i id="badge-mobile-reminders" class="mobile-routine-badge" hidden></i></span>周期事项</button>
+        <button data-view="upcoming"><span aria-hidden="true">▦</span>计划</button>
+        <button data-view="deadlines"><span aria-hidden="true">◎</span>目标</button>
+        <button data-view="inbox"><span aria-hidden="true">▤</span>收件箱</button>
+        <button data-view="memberships" aria-label="会员与订阅"><span aria-hidden="true">▱</span>订阅</button>
+        <button id="btn-mobile-more" aria-label="更多页面与设置"><span aria-hidden="true">⋯</span>更多</button>
+      </nav>
+    </main>
+  </div>
+
+  <div id="theme-overlay" class="cmd-overlay" style="display:none">
+    <div class="cmd-backdrop" data-close-theme></div>
+    <section class="mini-panel theme-panel" role="dialog" aria-modal="true" aria-labelledby="theme-title">
+      <div class="settings-heading"><h2 id="theme-title">给专注换个颜色</h2><button class="icon-btn" data-close-theme aria-label="关闭主题面板">×</button></div>
+      <p class="settings-note">选择即生效，自动记住你的偏好。</p>
+      <div class="theme-grid">
+        <button class="theme-choice" data-theme-choice="dark" aria-pressed="false"><span class="theme-preview preview-dark" aria-hidden="true"><i></i><i></i><i></i></span><strong>午夜紫</strong><span>深色底调 · 安静专注</span></button>
+        <button class="theme-choice" data-theme-choice="light" aria-pressed="false"><span class="theme-preview preview-light" aria-hidden="true"><i></i><i></i><i></i></span><strong>极简白</strong><span>清爽明亮 · 轻盈有序</span></button>
+        <button class="theme-choice" data-theme-choice="forest" aria-pressed="false"><span class="theme-preview preview-forest" aria-hidden="true"><i></i><i></i><i></i></span><strong>纸感森林</strong><span>暖纸与绿 · 自然舒缓</span></button>
+        <button class="theme-choice" data-theme-choice="pop" aria-pressed="false"><span class="theme-preview preview-pop" aria-hidden="true"><i></i><i></i><i></i></span><strong>荧光波普</strong><span>大胆撞色 · 黑框硬阴影</span></button>
+        <button class="theme-choice theme-system" data-theme-choice="system" aria-pressed="false"><strong>◐ 跟随系统</strong><span>随设备自动切换深色与浅色</span></button>
+      </div>
+    </section>
+  </div>
+  <div id="settings-overlay" class="cmd-overlay" style="display:none">
+    <div class="cmd-backdrop" id="settings-backdrop"></div>
+    <section class="mini-panel settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="settings-heading"><h2 id="settings-title">设置</h2><button id="btn-close-settings" class="icon-btn" aria-label="关闭设置">×</button></div>
+      <label for="settings-theme">外观</label>
+      <select id="settings-theme" class="detail-select"><option value="dark">午夜紫 · 深色</option><option value="light">极简白 · 浅色</option><option value="forest">纸感森林</option><option value="pop">荧光波普</option><option value="system">跟随系统</option></select>
+      <label for="settings-capacity">每日可用时间（分钟）</label>
+      <input id="settings-capacity" class="detail-date-input" type="number" min="1" max="1440" step="1" />
+      <p class="settings-note">用于比较已估算工时。未填写工时的任务将单独标出，不代表没有工作量。</p>
+      <details class="settings-section">
+        <summary>旧日期确认</summary>
+        <p>旧日期可能是计划日，也可能是真实期限。确认含义是可选操作，不影响改期；如需确认，可选择任务并预览。原值和保存前备份都会保留。</p>
+        <div id="date-resolution-list"></div>
+        <label for="date-resolution-choice">所选旧日期的含义</label>
+        <select id="date-resolution-choice" class="detail-select"><option value="planned">计划执行日</option><option value="deadline">真实截止日期</option><option value="both">计划日和截止日相同</option></select>
+        <p id="date-resolution-preview" role="status"></p>
+        <div class="mini-panel-actions"><button id="btn-preview-date-resolution" class="text-action">预览影响</button><button id="btn-apply-date-resolution" class="primary-btn" disabled>确认所选日期</button></div>
+      </details>
+      <details class="settings-section"><summary>任务回收站</summary><p>恢复会保留原来的日期、完成状态和子任务。本版本不会自动清空回收站。</p><div id="deleted-task-list"></div></details>
+      <details class="settings-section"><summary>本机历史快照</summary><p>快照保存在此浏览器的独立备份库。清除网站数据仍可能丢失，请同时保留导出的 JSON。恢复前会另存当前清单。</p><button id="btn-create-checkpoint" class="text-action">保存当前快照</button><button id="btn-list-checkpoints" class="text-action">查看历史快照</button><p id="checkpoint-status" role="status"></p><div id="checkpoint-list"></div></details>
+      <details class="settings-section"><summary>周期事项与提醒</summary><p>重复事项在周期页管理，提醒在打开应用时显示。</p><button id="btn-settings-routines" class="text-action">管理周期事项</button></details>
+      <div class="settings-section"><h3>数据保存</h3><p>本机主库提交与文件备份分别显示状态。持久化许可仅表示浏览器的保留策略；请定期导出备份。</p><p id="persistence-status" class="settings-note" role="status">持久化许可检查中</p>        <details class="data-menu" open>
+          <summary>数据与备份</summary>
+          <p class="settings-note" id="backup-location" role="status" style="overflow-wrap:anywhere">正在读取备份位置。</p>
+        <div class="sidebar-actions">
+          <button class="icon-btn" id="btn-backup-now" title="立即备份至项目 backup 文件夹">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-toggle-theme-sidebar" title="切换主题模式 (Ctrl+Shift+D)" hidden>
+            <svg class="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-export" title="导出数据 (JSON)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-import" title="导入数据 (JSON)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </button>
+        </div>
+        </details>
+</div>
+      <details class="settings-section usage-guide"><summary>使用建议与快捷键</summary><p>先记下具体动作，再安排日期。较大的任务可以拆成几个子任务；暂时不做的事放进「以后再做」。</p><div><span>快速添加</span><kbd>Enter</kbd></div><div><span>搜索任务与命令</span><kbd>Ctrl K</kbd></div><div><span>关闭当前面板</span><kbd>Esc</kbd></div></details>
+      <div class="mini-panel-actions"><button id="btn-save-settings" class="primary-btn">保存设置</button></div>
+    </section>
+  </div>
+  <!-- ===== Command Palette ===== -->
+  <div id="cmd-overlay" class="cmd-overlay" style="display:none">
+    <div class="cmd-backdrop" id="cmd-backdrop"></div>
+    <div class="cmd-panel" role="dialog" aria-modal="true" aria-label="命令面板">
+      <div class="cmd-search-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="搜索任务或执行命令..." autocomplete="off" />
+        <kbd class="cmd-esc-hint">Esc</kbd>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- ===== Task Detail Modal (Progressive Disclosure) ===== -->
+  <div id="detail-overlay" class="cmd-overlay" style="display:none">
+    <div class="cmd-backdrop" id="detail-backdrop"></div>
+    <div class="detail-panel" role="dialog" aria-modal="true" aria-label="任务详情">
+      <div class="detail-header">
+        <h2 class="detail-title-label">任务详情</h2>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span id="detail-defer-badge" class="defer-badge" style="display:none"></span>
+          <button class="icon-btn" id="btn-close-detail" aria-label="关闭任务详情">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <!-- Level 1: 基础层（始终可见） -->
+        <input type="text" id="detail-title" class="detail-title-input" placeholder="任务标题" aria-label="任务标题" />
+        <p id="detail-labels" class="creation-hint" hidden></p>
+        <div class="task-source"><span id="task-source-label"></span><button id="btn-task-source" class="text-action" hidden>回到实验快照</button></div>
+        <section id="task-note-images" class="note-editor" aria-label="任务备注与图片">
+          <textarea id="detail-notes" class="detail-notes" placeholder="备注、链接或下一步想法，也可以粘贴或拖入图片" aria-label="任务备注"></textarea>
+          <div class="note-image-toolbar"><button type="button" class="ghost-btn" data-add-note-image>＋ 添加图片</button><span class="note-image-hint">粘贴截图或拖入图片 · 最多 10 张</span></div>
+          <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" multiple hidden data-note-image-input aria-label="选择任务备注图片" />
+          <div class="note-image-gallery" data-note-image-gallery></div>
+          <p class="note-image-status" data-note-image-status role="status" aria-live="polite"></p>
+        </section>
+
+        <div class="detail-meta detail-basic-meta">
+          <div class="detail-field">
+            <label for="detail-duedate">计划执行日</label>
+            <input type="date" id="detail-duedate" class="detail-date-input" />
+            <label class="plan-lock-label"><input type="checkbox" id="detail-plan-locked" />锁定安排</label>
+            <p id="detail-date-notice" class="settings-note"></p>
+          </div>
+          <div class="detail-field">
+            <label for="detail-deadline">截止日期（可选，全天）</label>
+            <input type="date" id="detail-deadline" class="detail-date-input" />
+          </div>
+          <!-- 预估工时 -->
+          <div class="detail-field estimate-field">
+            <label for="detail-minutes">预计用时（可选）</label>
+            <div class="time-selector">
+              <button class="time-btn" data-mins="15">15 分钟</button>
+              <button class="time-btn" data-mins="30">30 分钟</button>
+              <button class="time-btn" data-mins="60">1 小时</button>
+              <button class="time-btn" data-mins="120">2 小时</button>
+              <button class="time-btn" data-mins="240">半天</button>
+              <input type="number" id="detail-minutes" class="detail-minutes-input" placeholder="分钟" min="1" max="480" />
+          </div>
+          </div>
+        </div>
+        <details class="detail-extra" id="detail-classification">
+          <summary>分类与优先级 <span>项目 · 重要程度 · 四象限</span></summary>
+          <div class="detail-meta">
+          <div class="detail-field">
+            <label for="detail-project">项目</label>
+            <select id="detail-project" class="detail-select"></select>
+          </div>
+          <div class="detail-field">
+            <label>优先级</label>
+            <div class="priority-selector" id="detail-priority-selector">
+              <button class="prio-btn" data-prio="0" data-tooltip="无优先级">无</button>
+              <button class="prio-btn" data-prio="1" data-tooltip="P1: 高优先级">🔴 P1</button>
+              <button class="prio-btn" data-prio="2" data-tooltip="P2: 中优先级">🟡 P2</button>
+              <button class="prio-btn" data-prio="3" data-tooltip="P3: 低优先级">🔵 P3</button>
+            </div>
+          </div>
+          <div class="detail-field">
+            <label>紧急/重要</label>
+            <div class="matrix-selector">
+              <button class="matrix-btn" data-urgent="0" data-important="0" data-assigned="false">未分类</button>
+              <button class="matrix-btn" data-urgent="1" data-important="1" data-tooltip="Q1: 紧急且重要">🔴 Q1</button>
+              <button class="matrix-btn" data-urgent="0" data-important="1" data-tooltip="Q2: 重要不紧急">🟢 Q2</button>
+              <button class="matrix-btn" data-urgent="1" data-important="0" data-tooltip="Q3: 紧急不重要">🟡 Q3</button>
+              <button class="matrix-btn" data-urgent="0" data-important="0" data-tooltip="Q4: 不紧急不重要">⚪ Q4</button>
+            </div>
+          </div>
+          </div>
+        </details>
+        <details class="detail-extra" id="detail-goal-options">
+          <summary>关联目标 <span>将任务连接到目标或里程碑</span></summary>
+          <div class="detail-meta">
+          <div class="detail-field">
+            <label for="detail-goal">关联目标</label>
+            <select id="detail-goal" class="detail-select"></select>
+          </div>
+          <div class="detail-field">
+            <label for="detail-milestone">所属里程碑（可选）</label>
+            <select id="detail-milestone" class="detail-select"></select>
+          </div>
+          </div>
+        </details>
+
+        <!-- Level 2: 高级层（渐进式显露，折叠展开） -->
+        <button type="button" class="detail-advanced-toggle" id="btn-toggle-advanced" aria-expanded="false" aria-controls="detail-advanced">
+          <svg class="advanced-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          <span>子任务与行动线索</span>
+          <span class="advanced-hint">按需补充</span>
+        </button>
+        <div class="detail-advanced" id="detail-advanced" style="display:none">
+          <!-- If-Then 触发线索 -->
+          <div class="detail-field advanced-field">
+            <label for="detail-trigger">行动线索</label>
+            <input type="text" id="detail-trigger" class="detail-trigger-input" placeholder="如：每天早上9点 / 打开电脑后 / 完成晨会后" />
+          </div>
+          <!-- 子任务拆解 -->
+          <div class="detail-subtasks-section">
+            <div class="subtasks-header">
+              <label>子任务</label><button class="text-action" id="btn-decompose-task" title="用固定模板生成子任务，可自行调整">使用模板</button>
+              <button class="icon-btn small" id="btn-add-subtask" title="添加子任务">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+            <div id="subtask-list" class="subtask-list"></div>
+            <div class="subtask-input-row" id="subtask-input-row" style="display:none">
+              <input type="text" id="subtask-input" class="subtask-input" placeholder="子任务描述..." autocomplete="off" />
+              <button class="primary-btn small-btn" id="btn-confirm-subtask">添加</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-footer">
+        <button class="danger-btn" id="btn-delete-task">删除任务</button>
+        <div style="display:flex;gap:8px">
+          <button class="primary-btn" id="btn-save-detail">保存更改</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 延期诊断弹窗 ===== -->
+  <div id="defer-diag-overlay" class="cmd-overlay" style="display:none">
+    <div class="cmd-backdrop" id="defer-diag-backdrop"></div>
+    <div class="mini-panel diag-panel" role="dialog">
+      <div class="diag-icon">⚠️</div>
+      <h3 class="mini-panel-title">这个任务已连续延期 <span id="diag-count">3</span> 次</h3>
+      <p class="diag-desc">是什么让你一直推迟它？选择最符合的原因：</p>
+      <div class="diag-options">
+        <button class="diag-opt" data-reason="toobig">📦 任务太大，不知从哪开始</button>
+        <button class="diag-opt" data-reason="unclear">❓ 目标不清晰，缺乏方向感</button>
+        <button class="diag-opt" data-reason="emotion">😰 情绪阻力，感到焦虑或抗拒</button>
+        <button class="diag-opt" data-reason="lowvalue">📉 价值不高，可能不值得做</button>
+        <button class="diag-opt" data-reason="ok">✅ 只是时间安排问题，继续</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Project Add Modal ===== -->
+  <div id="project-modal" class="cmd-overlay" style="display:none">
+    <div class="cmd-backdrop" id="project-backdrop"></div>
+    <div class="mini-panel" role="dialog">
+      <h3 class="mini-panel-title">新建项目</h3>
+      <input type="text" id="project-name-input" class="detail-title-input" placeholder="项目名称..." />
+      <div class="mini-panel-colors">
+        <button class="color-btn active" data-color="#7c6af7" style="background:#7c6af7" aria-label="紫色"></button>
+        <button class="color-btn" data-color="#06b6d4" style="background:#06b6d4" aria-label="青色"></button>
+        <button class="color-btn" data-color="#22c55e" style="background:#22c55e" aria-label="绿色"></button>
+        <button class="color-btn" data-color="#f59e0b" style="background:#f59e0b" aria-label="橙色"></button>
+        <button class="color-btn" data-color="#ef4444" style="background:#ef4444" aria-label="红色"></button>
+        <button class="color-btn" data-color="#ec4899" style="background:#ec4899" aria-label="粉色"></button>
+      </div>
+      <div class="mini-panel-actions">
+        <button class="ghost-btn" id="btn-cancel-project">取消</button>
+        <button class="primary-btn" id="btn-confirm-project">创建</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Quick Setup Panel (创建任务前的快速设置) ===== -->
+  <div id="quick-setup-overlay" class="cmd-overlay" style="display:none">
+    <div class="cmd-backdrop" id="quick-setup-backdrop"></div>
+    <div class="quick-setup-panel" role="dialog" aria-modal="true" aria-label="新建任务设置">
+      <div class="quick-setup-header">
+        <h3 class="quick-setup-title-label">新建任务</h3>
+        <button class="icon-btn" id="btn-close-quick-setup" aria-label="关闭任务选项">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="quick-setup-body">
+        <label for="quick-setup-task-title">任务标题</label>
+        <input class="detail-title-input" id="quick-setup-task-title" aria-label="任务标题" />
+        <p class="creation-hint">按需设置，确认后创建任务；未分类与不重要不紧急分别保留。</p>
+        <div class="quick-setup-fields">
+          <div class="quick-setup-field">
+            <label>优先级</label>
+            <div class="priority-selector" id="quick-setup-priority" role="group" aria-label="任务优先级">
+              <button class="prio-btn qs-prio-btn" data-prio="0" data-tooltip="无优先级">无</button>
+              <button class="prio-btn qs-prio-btn" data-prio="1" data-tooltip="P1: 高优先级">🔴 P1</button>
+              <button class="prio-btn qs-prio-btn" data-prio="2" data-tooltip="P2: 中优先级">🟡 P2</button>
+              <button class="prio-btn qs-prio-btn" data-prio="3" data-tooltip="P3: 低优先级">🔵 P3</button>
+            </div>
+          </div>
+          <div class="quick-setup-field">
+            <label>重要度与紧急程度</label>
+            <div class="matrix-selector" id="quick-setup-matrix" role="group" aria-label="任务重要度与紧急程度">
+              <button class="matrix-btn qs-matrix-btn" data-urgent="0" data-important="0" data-assigned="false">未分类 · 稍后安排</button>
+              <button class="matrix-btn qs-matrix-btn" data-urgent="1" data-important="1" data-tooltip="Q1: 紧急且重要">🔴 重要且紧急</button>
+              <button class="matrix-btn qs-matrix-btn" data-urgent="0" data-important="1" data-tooltip="Q2: 重要不紧急">🟢 重要不紧急</button>
+              <button class="matrix-btn qs-matrix-btn" data-urgent="1" data-important="0" data-tooltip="Q3: 紧急不重要">🟡 紧急不重要</button>
+              <button class="matrix-btn qs-matrix-btn" data-urgent="0" data-important="0" data-tooltip="Q4: 不紧急不重要">⚪ 不重要不紧急</button>
+            </div>
+          </div>
+          <div class="quick-setup-row">
+            <div class="quick-setup-field flex-1">
+              <label for="quick-setup-duedate">计划执行日期（真实期限可在详情单独设置）</label>
+              <input type="date" id="quick-setup-duedate" class="detail-date-input" />
+            </div>
+            <div class="quick-setup-field flex-1">
+              <label>项目</label>
+              <select id="quick-setup-project" class="detail-select"></select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="quick-setup-footer">
+        <button class="ghost-btn" id="btn-cancel-quick-setup">取消 <kbd>Esc</kbd></button>
+        <button class="primary-btn" id="btn-confirm-quick-setup">创建任务 <kbd>↵</kbd></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Daily Check-in Popup Modal (每日打开自动打卡弹窗) ===== -->
+  <div id="daily-checkin-overlay" class="cmd-overlay" style="display:none">
+    <div class="cmd-backdrop" id="daily-checkin-backdrop"></div>
+    <div class="daily-checkin-panel" role="dialog" aria-modal="true" aria-label="今日必办打卡">
+      <div class="daily-checkin-header">
+        <div class="daily-checkin-title-wrap">
+          <div class="daily-checkin-badge">☀️ 每日必办</div>
+          <h3 class="daily-checkin-title">今日打卡清单</h3>
+          <span class="daily-checkin-date" id="daily-checkin-date"></span>
+        </div>
+        <button class="icon-btn" id="btn-close-daily-checkin" title="稍后提醒 (Esc)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="daily-checkin-progress-wrap">
+        <div class="daily-checkin-progress-label">
+          <span id="daily-checkin-progress-text">完成进度 0/0</span>
+          <span id="daily-checkin-pct">0%</span>
+        </div>
+        <div class="daily-checkin-track">
+          <div class="daily-checkin-fill" id="daily-checkin-fill"></div>
+        </div>
+      </div>
+
+      <div class="daily-checkin-hint">完成与跳过分别记录，补记和更正可在周期事项设置中操作。</div>
+
+      <div class="daily-checkin-list" id="daily-checkin-items"></div>
+
+      <div class="daily-checkin-footer">
+        <button class="ghost-btn" id="btn-dismiss-daily-checkin">稍后提醒 <kbd>Esc</kbd></button>
+        <button class="primary-btn" id="btn-finish-daily-checkin">完成打卡 <kbd>↵</kbd></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Reminder Add/Edit Modal ===== -->
+  <div id="reminder-modal" class="cmd-overlay" style="display:none">
+    <div class="cmd-backdrop" id="reminder-backdrop"></div>
+    <div class="mini-panel reminder-panel" role="dialog" aria-modal="true" aria-label="每日必办设置">
+      <h3 class="mini-panel-title" id="reminder-modal-title">新建每日必办</h3>
+      <input type="text" id="reminder-title-input" class="detail-title-input" placeholder="事项名称（如：掘金每日签到、背单词）..." />
+
+      <p class="creation-hint">完成与跳过单独记录。暂停期间不列入今日安排，不自动补记。</p>
+      <label for="reminder-frequency">重复频率</label>
+      <select id="reminder-frequency" class="detail-select"><option value="daily">每日</option><option value="weekdays">工作日（周一至周五，不调整节假日）</option><option value="weekly">指定星期</option></select>
+      <fieldset id="reminder-weekdays" hidden><legend>选择星期</legend>
+        <label><input id="reminder-day-1" type="checkbox" value="1" />一</label><label><input id="reminder-day-2" type="checkbox" value="2" />二</label><label><input id="reminder-day-3" type="checkbox" value="3" />三</label><label><input id="reminder-day-4" type="checkbox" value="4" />四</label><label><input id="reminder-day-5" type="checkbox" value="5" />五</label><label><input id="reminder-day-6" type="checkbox" value="6" />六</label><label><input id="reminder-day-0" type="checkbox" value="0" />日</label>
+      </fieldset>
+      <label><input id="reminder-active" type="checkbox" checked />启用（取消勾选即暂停）</label>
+      <div class="reminder-type-selection">
+        <label class="reminder-radio-label">
+          <input type="radio" name="reminder-type" value="permanent" id="radio-permanent" checked />
+          <span>长期生效</span>
+        </label>
+        <label class="reminder-radio-label">
+          <input type="radio" name="reminder-type" value="range" id="radio-range" />
+          <span>日期区间提醒</span>
+        </label>
+      </div>
+
+      <div class="reminder-range-inputs" id="reminder-range-inputs" style="display:none">
+        <div class="reminder-field">
+          <label>开始日期</label>
+          <input type="date" id="reminder-start-date" class="detail-date-input" />
+        </div>
+        <div class="reminder-field">
+          <label>结束日期</label>
+          <input type="date" id="reminder-end-date" class="detail-date-input" />
+        </div>
+      </div>
+
+      <div class="mini-panel-actions">
+        <button class="ghost-btn" id="btn-cancel-reminder">取消</button>
+        <button class="primary-btn" id="btn-confirm-reminder">保存</button>
+      </div>
+      <section id="reminder-records-panel" hidden>
+        <h4>补记与更正</h4><p class="creation-hint">按已保存规则补记，不接受未来日期。长期事项从创建日起可补记；暂停时可撤销记录，恢复后可补记。修改规则请先保存后重新打开。</p>
+        <label for="reminder-record-date">日期</label><input id="reminder-record-date" type="date" class="detail-date-input" />
+        <label for="reminder-record-status">状态</label><select id="reminder-record-status" class="detail-select"><option value="done">完成</option><option value="skipped">跳过</option><option value="pending">撤销（未完成）</option></select>
+        <button id="btn-save-reminder-record" class="ghost-btn">保存补记 / 更正</button><div id="reminder-record-list" class="routine-record-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===== Daily Triage & Review Modal (晨间/日终复盘向导) ===== -->
+  <div id="daily-review-overlay" class="cmd-overlay" style="display:none">
+    <div class="cmd-backdrop" id="daily-review-backdrop"></div>
+    <div class="daily-review-panel" role="dialog" aria-modal="true" aria-label="晨间/日终复盘向导">
+      <div class="daily-review-header">
+        <div class="daily-review-title-wrap">
+          <div class="daily-review-badge">🌅 清单减负 · 复盘向导</div>
+          <h3 class="daily-review-title">调整安排与下一步</h3>
+          <span class="daily-review-sub" id="daily-review-sub">查看未完成任务与今日安排</span>
+        </div>
+        <button class="icon-btn" id="btn-close-daily-review" title="稍后处理 (Esc)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- 快速一键操作栏 -->
+      <div class="daily-review-batch-bar">
+        <div class="batch-bar-left">
+          <span class="batch-label">逾期批量处理（跳过已锁定安排）：</span>
+          <button class="batch-action-btn primary" id="btn-batch-postpone-today" title="把已确认日期的逾期任务安排到今天，不改变真实期限">
+            📅 全部顺延至今天
+          </button>
+          <button class="batch-action-btn ghost" id="btn-batch-freeze-someday" title="保留日期，全部主动暂缓到以后再做">
+            ❄️ 全部暂缓
+          </button>
+        </div>
+        <div class="batch-bar-right">
+          <label class="auto-freeze-setting" title="只提示整理建议，不会自动移动任务或清除日期">
+            <span>整理建议:</span>
+            <select id="auto-freeze-select" class="mini-select">
+              <option value="3">逾期 ≥ 3 天</option>
+              <option value="5">逾期 ≥ 5 天</option>
+              <option value="7">逾期 ≥ 7 天</option>
+              <option value="0">关闭建议</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- 任务流转列表 -->
+      <div class="daily-review-list" id="daily-review-items"></div>
+
+      <div class="daily-review-footer">
+        <div class="daily-review-tip">逐项选择原因和调整方式；关闭后可以随时继续复盘。</div>
+        <button class="primary-btn" id="btn-finish-daily-review">完成复盘整理</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Deadline / Competition Add/Edit Modal ===== -->
+  <div id="deadline-modal" class="cmd-overlay" style="display:none">
+    <div class="cmd-backdrop" id="deadline-backdrop"></div>
+    <div class="detail-panel deadline-modal-panel" role="dialog" aria-modal="true" aria-label="目标详情">
+      <div class="detail-header">
+        <h2 class="detail-title-label" id="deadline-modal-title">新建目标</h2>
+        <button class="icon-btn" id="btn-close-deadline-modal" aria-label="关闭目标详情">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="detail-body">
+        <input type="text" id="deadline-title-input" class="detail-title-input" placeholder="目标名称，例如：提交毕业论文" aria-label="目标名称" />
+
+        <div class="detail-meta">
+          <div class="detail-field">
+            <label>分类类型</label>
+            <select id="deadline-category-select" class="detail-select">
+              <option value="competition">🏆 竞赛比赛</option>
+              <option value="exam">🎓 考试考证</option>
+              <option value="project">💼 工作项目</option>
+              <option value="homework">📝 课业作业</option>
+              <option value="goal">🎯 个人目标</option>
+              <option value="custom">📌 其他事项</option>
+            </select>
+          </div>
+          <div class="detail-field">
+            <label>关注优先级</label>
+            <div class="priority-selector" id="deadline-priority-selector">
+              <button class="prio-btn ddl-prio-btn active" data-prio="1">🔴 P1 高关注</button>
+              <button class="prio-btn ddl-prio-btn" data-prio="2">🟡 P2 重要</button>
+              <button class="prio-btn ddl-prio-btn" data-prio="3">🔵 P3 普通</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-meta" style="margin-top:12px">
+          <div class="detail-field">
+            <label>🎯 截止日期 (DDL) *</label>
+            <input type="date" id="deadline-target-date" class="detail-date-input" required />
+          </div>
+          <div class="detail-field">
+            <label>⏰ 截止具体时间</label>
+            <input type="time" id="deadline-target-time" class="detail-date-input" value="23:59" />
+          </div>
+          <div class="detail-field">
+            <label>📅 起始/备战日期 (选填)</label>
+            <input type="date" id="deadline-start-date" class="detail-date-input" />
+          </div>
+          <div class="detail-field">
+            <label>🎨 主题强调色</label>
+            <div class="mini-panel-colors" id="deadline-colors" style="margin-top:4px">
+              <button class="color-btn active" data-color="#7c6af7" style="background:#7c6af7" aria-label="紫色"></button>
+              <button class="color-btn" data-color="#ef4444" style="background:#ef4444" aria-label="红色"></button>
+              <button class="color-btn" data-color="#f59e0b" style="background:#f59e0b" aria-label="橙色"></button>
+              <button class="color-btn" data-color="#06b6d4" style="background:#06b6d4" aria-label="青色"></button>
+              <button class="color-btn" data-color="#22c55e" style="background:#22c55e" aria-label="绿色"></button>
+              <button class="color-btn" data-color="#ec4899" style="background:#ec4899" aria-label="粉色"></button>
+            </div>
+          </div>
+        </div>
+
+        <section id="deadline-impact" class="goal-impact" aria-label="目标变更预览" hidden></section>
+        <div class="detail-subtasks-section" style="margin-top:16px">
+          <div class="subtasks-header">
+            <label>🚩 阶段里程碑 / 关键节点拆解</label>
+            <button class="icon-btn small" id="btn-add-milestone-row" title="添加阶段里程碑">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+          <div id="deadline-milestones-list" class="deadline-modal-milestones"></div>
+          <div class="subtask-input-row" id="milestone-input-row" style="display:none;margin-top:8px">
+            <input type="text" id="milestone-input-text" class="subtask-input" placeholder="阶段描述（如：组队报名 / 论文初稿 / 提交终稿）..." />
+            <input type="date" id="milestone-input-date" class="detail-date-input" style="max-width:140px" />
+            <button class="primary-btn small-btn" id="btn-confirm-milestone-row">添加</button>
+          </div>
+        </div>
+
+        <div class="detail-field note-editor" id="deadline-note-images" style="margin-top:14px">
+          <label for="deadline-notes-input">📝 备注 / 比赛官网 / 参赛要求</label>
+          <textarea id="deadline-notes-input" class="detail-notes" style="min-height:75px" placeholder="添加备注、链接，也可以粘贴截图或拖入图片"></textarea>
+          <div class="note-image-toolbar"><button type="button" class="ghost-btn" data-add-note-image>＋ 添加图片</button><span class="note-image-hint">粘贴截图或拖入图片 · 最多 10 张</span></div>
+          <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" multiple hidden data-note-image-input aria-label="选择 DDL 备注图片" />
+          <div class="note-image-gallery" data-note-image-gallery></div>
+          <p class="note-image-status" data-note-image-status role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="detail-footer">
+        <button class="danger-btn" id="btn-delete-deadline" style="display:none">删除事项</button>
+        <div style="display:flex;gap:8px;margin-left:auto">
+          <button class="ghost-btn" id="btn-cancel-deadline">取消</button>
+          <button class="primary-btn" id="btn-save-deadline">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 会员条目新增/编辑 Modal ===== -->
+  <div id="membership-reminder-overlay" class="cmd-overlay" style="display:none">
+    <div class="cmd-backdrop" id="membership-reminder-backdrop"></div>
+    <section class="detail-panel membership-reminder-panel" role="dialog" aria-modal="true" aria-labelledby="membership-reminder-title" aria-describedby="membership-reminder-summary">
+      <div class="detail-header">
+        <h2 class="detail-title-label" id="membership-reminder-title">🔔 会员与订阅到期提醒</h2>
+        <button class="icon-btn" id="btn-close-membership-reminder" aria-label="关闭到期提醒">×</button>
+      </div>
+      <div class="detail-body">
+        <p id="membership-reminder-summary" class="membership-reminder-summary"></p>
+        <div id="membership-reminder-list" class="membership-reminder-list"></div>
+        <p class="membership-remind-note">按每项设置的提前提醒天数，每天首次打开时提醒。点击条目可处理续费或修改到期日。</p>
+      </div>
+      <div class="detail-footer">
+        <button class="ghost-btn" id="btn-dismiss-membership-reminder">今天知道了</button>
+        <button class="primary-btn" id="btn-view-membership-reminders">查看会员与订阅</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="membership-modal" class="cmd-overlay" style="display:none">
+    <div class="cmd-backdrop" id="membership-backdrop"></div>
+    <div class="detail-panel membership-modal-panel" role="dialog" aria-modal="true" aria-labelledby="membership-modal-title">
+      <div class="detail-header">
+        <h2 class="detail-title-label" id="membership-modal-title">新增会员 / 订阅</h2>
+        <button class="icon-btn" id="btn-close-membership-modal" aria-label="关闭会员表单">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="detail-body">
+        <input type="text" id="membership-name-input" class="detail-title-input" placeholder="订阅名称，例如：音乐会员" aria-label="订阅名称" />
+        <section id="membership-checkin-update" hidden>
+          <label><input type="checkbox" id="membership-sync-checkin" />同时调整关联签到的结束日</label>
+          <p class="settings-note" id="membership-checkin-preview"></p>
+        </section>
+
+        <div class="detail-meta">
+          <div class="detail-field">
+            <label>分类</label>
+            <select id="membership-category-select" class="detail-select"></select>
+          </div>
+          <div class="detail-field">
+            <label>到期日期 *</label>
+            <input type="date" id="membership-expire-input" class="detail-date-input" required />
+          </div>
+          <div class="detail-field">
+            <label>提前提醒（天）</label>
+            <input type="number" id="membership-remind-input" class="detail-date-input" min="0" max="365" step="1" value="7" />
+            <p class="settings-note">进入提醒窗口后，打开页面时会在会员页顶部提示。关闭网页后无法推送提醒。</p>
+          </div>
+        </div>
+
+        <div class="detail-meta">
+          <div class="detail-field">
+            <label>金额（元，可选）</label>
+            <input type="number" id="membership-cost-input" class="detail-date-input" min="0" step="0.01" placeholder="留空表示无金额" />
+          </div>
+          <div class="detail-field">
+            <label>计费周期</label>
+            <select id="membership-cycle-select" class="detail-select">
+              <option value="">无 / 不计入统计</option>
+              <option value="monthly">按月（¥/月）</option>
+              <option value="yearly">按年（¥/年）</option>
+              <option value="one_time">一次性</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="detail-meta">
+          <div class="detail-field">
+            <label>新建分类（可选）</label>
+            <div class="membership-new-cat-row">
+              <input type="text" id="membership-newcat-input" class="detail-date-input" placeholder="新分类名称，留空则不创建" />
+              <div class="mini-panel-colors membership-newcat-colors" id="membership-newcat-colors">
+                <button class="color-btn active" data-color="#7c6af7" style="background:#7c6af7" aria-label="紫色"></button>
+                <button class="color-btn" data-color="#06b6d4" style="background:#06b6d4" aria-label="青色"></button>
+                <button class="color-btn" data-color="#22c55e" style="background:#22c55e" aria-label="绿色"></button>
+                <button class="color-btn" data-color="#f59e0b" style="background:#f59e0b" aria-label="橙色"></button>
+                <button class="color-btn" data-color="#ec4899" style="background:#ec4899" aria-label="粉色"></button>
+                <button class="color-btn" data-color="#60a5fa" style="background:#60a5fa" aria-label="自定义颜色"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-field" style="margin-top:6px">
+          <label>📝 备注（账号、官网、注意事项）</label>
+          <textarea id="membership-note-input" class="detail-notes" style="min-height:70px" placeholder="例如：官网链接、注册邮箱、续费优惠等..."></textarea>
+        </div>
+      </div>
+
+      <div class="detail-footer">
+        <button class="danger-btn" id="btn-delete-membership" style="display:none">移入回收站</button>
+        <div style="display:flex;gap:8px;margin-left:auto">
+          <button class="ghost-btn" id="btn-cancel-membership">取消</button>
+          <button class="primary-btn" id="btn-save-membership">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 会员 JSON 导入预览 Modal ===== -->
+  <div id="membership-import-overlay" class="cmd-overlay" style="display:none">
+    <div class="cmd-backdrop" id="membership-import-backdrop"></div>
+    <section class="mini-panel membership-import-panel" role="dialog" aria-modal="true" aria-labelledby="membership-import-title">
+      <div class="settings-heading">
+        <h2 id="membership-import-title">导入会员数据 · 预览确认</h2>
+        <button class="icon-btn" id="btn-close-membership-import" aria-label="关闭导入预览">×</button>
+      </div>
+      <p class="creation-hint" id="membership-import-summary" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="membership-import-options">
+        <label for="membership-import-include-dup"><input type="checkbox" id="membership-import-include-dup" /> 同时导入重复项（同名且同到期日的条目）</label>
+        <label for="membership-import-include-deleted"><input type="checkbox" id="membership-import-include-deleted" checked /> 包含原文件中已删除的条目（进入回收站）</label>
+      </div>
+      <div class="membership-import-sections" id="membership-import-sections"></div>
+      <p class="settings-note">确认后合并写入当前数据；不会修改导入的文件，也不会清空现有任务与会员。保存前会自动保留备份。</p>
+      <div class="mini-panel-actions">
+        <button class="ghost-btn" id="btn-cancel-membership-import">取消</button>
+        <button class="primary-btn" id="btn-confirm-membership-import">确认导入</button>
+      </div>
+    </section>
+  </div>
+  <input type="file" id="membership-import-file-input" accept=".json,application/json" style="display:none" />
+
+  <div id="execution-plan-overlay" class="cmd-overlay" style="display:none">
+    <div class="cmd-backdrop" id="execution-plan-backdrop"></div>
+    <div class="detail-panel execution-plan-panel" role="dialog" aria-modal="true" aria-labelledby="execution-plan-title">
+      <div class="detail-header"><h2 id="execution-plan-title">倒排计划草案</h2><button id="btn-close-execution-plan" class="ghost-btn">取消</button></div>
+      <div class="detail-body">
+        <p id="execution-plan-goal"></p><p class="field-tip">填写步骤与预计用时，再生成草案。检查日期后确认保存。</p>
+        <div class="planning-controls"><label>开始日期<input id="execution-plan-start" type="date" class="detail-date-input" /></label><label>每日可用分钟数<input id="execution-plan-capacity" type="number" min="1" max="1440" class="detail-date-input" /></label></div>
+        <div class="planning-controls"><label>步骤模板<select id="execution-plan-template" class="detail-select"><option value="project">课程 / 工作项目</option><option value="exam">考试准备</option><option value="competition">竞赛准备</option></select></label><button id="btn-plan-template" class="ghost-btn">追加模板步骤</button><button id="btn-plan-step" class="ghost-btn">添加步骤</button></div>
+        <details class="planning-help"><summary>如何安排步骤？</summary><p>从截止日向前按顺序安排，扣除已有任务工时。容量不足的步骤待安排；已完成、暂缓的任务不自动排入。锁定日期保留。模板只提供名称，用时由你填写。</p></details>
+        <div id="execution-plan-rows"></div><button id="btn-generate-plan" class="ghost-btn">生成 / 重新生成草案</button>
+        <div id="execution-plan-feedback" role="status"></div><div id="execution-plan-loads"></div>
+        <label><input id="execution-plan-unscheduled" type="checkbox" />确认保留未排入步骤为待安排任务（清空原计划日期，保留真实期限）</label>
+      </div>
+      <div class="detail-footer"><button id="btn-apply-execution-plan" class="primary-btn" disabled>确认应用草案</button></div>
+    </div>
+  </div>
+
+  <dialog id="note-image-preview" class="note-image-preview" aria-label="备注图片预览">
+    <div class="note-image-preview-header"><span id="note-image-preview-name"></span><button type="button" class="ghost-btn" id="btn-close-note-image-preview">关闭预览</button></div>
+    <img id="note-image-preview-img" alt="" />
+  </dialog>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none;"></canvas>
+
+  <script src="src/storage/checkpoints.js"></script>
+  <script src="src/storage/primary.js"></script>
+  <script src="src/domain/memberships.js"></script>
+  <script src="src/domain/membership-import.js"></script>
+  <script src="src/ui/note-images.js"></script>
+  <script src="app.js"></script>
+  <script src="src/ui/memberships.js"></script>
+  <script src="src/ui/execution.js"></script>
+</body>
+</html>

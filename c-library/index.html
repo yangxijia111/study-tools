@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>学习资料库 · 学习工作台</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="root">
+    <header class="top">
+      <div><h1>学习资料库</h1><p id="summary" role="status">正在读取资料…</p></div>
+      <button id="library-pane-toggle" type="button" aria-controls="library-navigation" aria-expanded="true" disabled>返回阅读</button>
+    </header>
+    <div class="layout" id="library-layout" data-pane="catalog">
+      <aside id="library-navigation" aria-label="查找资料">
+        <div class="catalog-controls">
+          <label class="search">检索资料
+            <input id="search" type="search" placeholder="文件名、关键词或代码" disabled>
+          </label>
+          <div id="subject-tabs" class="subject-tabs" role="group" aria-label="学科切换">
+            <button class="subject-tab" type="button" data-subject="全部" aria-pressed="true">全部</button>
+            <button class="subject-tab" type="button" data-subject="C 语言" aria-pressed="false">C 语言</button>
+            <button class="subject-tab" type="button" data-subject="数据结构" aria-pressed="false">数据结构</button>
+          </div>
+          <div class="views" role="group" aria-label="目录视图切换">
+            <button id="tab-catalog" type="button" aria-pressed="true">按文件</button>
+            <button id="tab-topics" type="button" aria-pressed="false" disabled title="专题索引加载中">按专题</button>
+          </div>
+        </div>
+        <div class="catalog-list">
+          <div id="topic-filter" hidden aria-label="专题筛选">
+            <div id="type-filter" role="group" aria-label="按类型筛选">
+              <button class="type-chip" type="button" data-type="全部" aria-pressed="true">全部</button>
+              <button class="type-chip" type="button" data-type="讲解" aria-pressed="false">讲解</button>
+              <button class="type-chip" type="button" data-type="例题" aria-pressed="false">例题</button>
+              <button class="type-chip" type="button" data-type="易错点" aria-pressed="false">易错点</button>
+            </div>
+            <label class="topic-pick">专题
+              <select id="topic-select">
+                <option value="">全部专题</option>
+              </select>
+            </label>
+            <p id="topic-count" class="index-note"></p>
+          </div>
+          <h2 id="list-title" tabindex="-1">资料目录</h2>
+          <div id="results"></div>
+          <div id="topic-results" hidden></div>
+        </div>
+      </aside>
+      <main aria-label="资料阅读">
+        <p id="empty" class="empty" role="status">正在加载资料目录…</p>
+        <section id="reader" hidden>
+          <div class="reader-bar">
+            <h2 id="document-name" tabindex="-1"></h2>
+            <div class="actions" aria-label="阅读控制">
+              <button id="previous">上一页</button>
+              <label class="page-control">页码 <input id="page" type="number" min="1" value="1"> <span id="total"></span></label>
+              <button id="next">下一页</button>
+              <button id="zoom" aria-pressed="false">放大</button>
+            </div>
+            <span id="image-loading" role="status" hidden></span>
+          </div>
+          <p id="page-note" class="page-note" role="status" hidden></p>
+          <div id="viewport" class="viewport">
+            <img id="sheet" alt="" hidden>
+            <p id="image-error" class="empty" role="status" hidden>这一页未能加载。请检查本地资料，或重新执行导入。</p>
+            <details id="text-panel"><summary>本页可选文字</summary><pre id="page-text"></pre></details>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

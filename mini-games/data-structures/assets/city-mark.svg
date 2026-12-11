@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>数据城标志</title>
+  <rect width="64" height="64" rx="15" fill="#d4f579"/>
+  <path d="M12 49h40M17 49V24l13-7v32m0-18 16-9v27M23 28v4m0 6v4m13-9v4m6-7v4m-6 6v3m6-6v4" fill="none" stroke="#142313" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="45" cy="15" r="3" fill="#142313"/>
+</svg>

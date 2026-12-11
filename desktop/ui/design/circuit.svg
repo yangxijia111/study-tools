@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" fill="none">
+  <defs>
+    <radialGradient id="a"><stop stop-color="#6296c9" stop-opacity=".18"/><stop offset="1" stop-color="#6296c9" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#9ebadf" fill-opacity=".22"/></pattern>
+    <linearGradient id="line" x1="600" y1="0" x2="1350" y2="850" gradientUnits="userSpaceOnUse"><stop stop-color="#84aaff" stop-opacity=".35"/><stop offset="1" stop-color="#80d7cb" stop-opacity=".08"/></linearGradient>
+  </defs>
+  <ellipse cx="1150" cy="160" rx="610" ry="480" fill="url(#a)"/>
+  <path fill="url(#dots)" d="M0 0H1400V900H0z"/>
+  <g stroke="url(#line)" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M670 0V120L790 240H1120L1250 370H1400M710 0V100L810 200H1140L1290 350H1400M750 0V80L830 160H1160L1330 330H1400M790 0V60L850 120H1180L1370 310H1400"/>
+    <path d="M1400 420H1260L1150 530H900L780 650V900M1400 460H1280L1170 570H920L820 670V900M1400 500H1300L1190 610H940L860 690V900"/>
+    <path d="M1400 690H1190L1130 750H1050V900M0 750H130L220 840H460L520 900M0 780H110L200 870H440L470 900"/>
+  </g>
+  <g fill="#9cbce5" fill-opacity=".4"><circle cx="1120" cy="240" r="3"/><circle cx="1140" cy="200" r="2"/><circle cx="900" cy="530" r="3"/><circle cx="940" cy="610" r="2"/><circle cx="130" cy="750" r="3"/></g>
+</svg>

@@ -1,0 +1,7 @@
+import {expect,it} from 'vitest';
+import {createGeometry} from '@/domain/geometry';
+import {measureLines} from './geometry-measure';
+function scene(){const g=createGeometry();g.points[0].x=-1;g.points[0].y=0;g.points[1].x=1;g.points[1].y=0;g.points.push({...g.points[0],id:'geo-p3',name:'P3',x:0,y:-1},{...g.points[1],id:'geo-p4',name:'P4',x:0,y:1});g.lines.push({...g.lines[0],id:'geo-l2',startId:'geo-p3',endId:'geo-p4'});return g;}
+it('垂直线交点、方向角与垂直斜率',()=>{expect(measureLines(scene(),'geo-l1','geo-l2')).toMatchObject({points:[{x:0,y:0}],angle:90,slopeA:0,slopeB:null});});
+it('线段范围、射线方向和直线延长',()=>{const g=scene();g.points[2].x=3;g.points[3].x=3;expect(measureLines(g,'geo-l1','geo-l2').points).toEqual([]);g.lines[0].kind='ray';expect(measureLines(g,'geo-l1','geo-l2').points[0].x).toBe(3);g.points[2].x=-3;g.points[3].x=-3;expect(measureLines(g,'geo-l1','geo-l2').points).toEqual([]);g.lines[0].kind='line';expect(measureLines(g,'geo-l1','geo-l2').points[0].x).toBe(-3);});
+it('退化、隐藏、平行与共线不伪造交点',()=>{const g=scene();g.points[2].y=2;g.points[3].x=2;g.points[3].y=2;expect(measureLines(g,'geo-l1','geo-l2').status).toContain('平行');g.points[2].y=0;g.points[3].y=0;expect(measureLines(g,'geo-l1','geo-l2').status).toContain('共线');g.points[3].x=g.points[2].x;expect(measureLines(g,'geo-l1','geo-l2').angle).toBeNull();g.points[0].visible=false;expect(measureLines(g,'geo-l1','geo-l2').status).toContain('隐藏');});

@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" fill="none" role="img" aria-labelledby="wm-title wm-desc">
+  <title id="wm-title">词境漫游的童话世界地图</title>
+  <desc id="wm-desc">米黄色旅途依次连接森林、小镇、港湾、沙漠遗迹、云端雪山与城堡六座岛屿。</desc>
+  <defs>
+    <!-- 所有图案、渐变与图元均在本文件内定义。 -->
+    <linearGradient id="wm-water" x1="500" y1="175" x2="500" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#edf5eb" stop-opacity="0"/>
+      <stop offset="1" stop-color="#d7ece3"/>
+    </linearGradient>
+    <linearGradient id="wm-grass" x1="0" y1="0" x2="0.3" y2="1">
+      <stop stop-color="#d7edaf"/><stop offset="1" stop-color="#a9d68b"/>
+    </linearGradient>
+    <linearGradient id="wm-cliff" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#b5c991"/><stop offset="1" stop-color="#8eb59a"/>
+    </linearGradient>
+    <linearGradient id="wm-sand" x1="0" y1="0" x2="0.5" y2="1">
+      <stop stop-color="#fff1c7"/><stop offset="1" stop-color="#efd69b"/>
+    </linearGradient>
+    <linearGradient id="wm-sand-cliff" x1="0" y1="0" x2="0.2" y2="1">
+      <stop stop-color="#dfc590"/><stop offset="1" stop-color="#c6b28a"/>
+    </linearGradient>
+    <linearGradient id="wm-lagoon" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#b7e5df"/><stop offset="1" stop-color="#8ecfc9"/>
+    </linearGradient>
+    <linearGradient id="wm-roof" x1="0" y1="0" x2="0.75" y2="1">
+      <stop stop-color="#f3a185"/><stop offset="1" stop-color="#dc796d"/>
+    </linearGradient>
+    <linearGradient id="wm-teal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#83c9bb"/><stop offset="1" stop-color="#4d9e91"/>
+    </linearGradient>
+    <linearGradient id="wm-leaf" x1="0" y1="0" x2="0.6" y2="1">
+      <stop stop-color="#a8d69b"/><stop offset="1" stop-color="#6bab86"/>
+    </linearGradient>
+    <linearGradient id="wm-snow" x1="0" y1="0" x2="0.7" y2="1">
+      <stop stop-color="#fafff5"/><stop offset="1" stop-color="#cfebe1"/>
+    </linearGradient>
+    <symbol id="wm-tree" viewBox="0 0 64 96">
+      <path d="M29 66 27 94Q32 98 37 94L35 64" fill="#bba17b" stroke="#41674f" stroke-width="1.7"/>
+      <path d="m32 80-9-8m10 3 10-10" stroke="#6e8360" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M10 65C-2 57 3 42 11 36 7 24 16 15 24 16 29 1 43 2 49 15 61 16 63 28 58 38 70 51 60 68 48 69 37 79 21 75 10 65Z" fill="url(#wm-leaf)" stroke="#41674f" stroke-width="1.8"/>
+      <path d="M12 50C6 42 16 32 20 33 16 23 25 17 30 21 31 11 41 10 46 20" stroke="#d5e8b3" stroke-width="5" stroke-linecap="round"/>
+      <path d="M19 62q12 10 25 1m-13-9 6-10m1 18 10-8" stroke="#5d9779" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="48" cy="37" r="2" fill="#d5e8b3"/><circle cx="16" cy="54" r="1.7" fill="#d5e8b3"/>
+    </symbol>
+    <symbol id="wm-pine" viewBox="0 0 48 83">
+      <path d="M21 63v17q3 3 6 0V61" fill="#b5a080" stroke="#41674f" stroke-width="1.6"/>
+      <path d="M24 3 9 27l9-2L4 48l10-2L2 66q22 12 44 0L34 46l10 2-14-23 9 2Z" fill="#76b69c" stroke="#41674f" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="m23 10-8 14m6 11-9 11m6 9-9 10" stroke="#badfc0" stroke-width="3" stroke-linecap="round"/>
+      <path d="M20 31q7 3 13-1M15 49q11 6 21 0" stroke="#5a9c87" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="wm-rock" viewBox="0 0 30 20">
+      <path d="m2 14 5-9 12-3 9 9-2 6-17 1Z" fill="#bdc9ae" stroke="#718f7a" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="m7 5 5 7 14 1M12 12l-3 6" stroke="#8ea98f" stroke-width="1.2"/>
+      <path d="m9 6 8-2 5 5" stroke="#e8edcc" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="wm-grass-tuft" viewBox="0 0 24 18">
+      <path d="M3 15 1 9m9 6L8 4m4 10 3-10m2 12 5-6" stroke="#659e79" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="wm-flower" viewBox="0 0 17 22">
+      <path d="M8 20V9m0 8 5-4" stroke="#5f9875" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M8 3C11-2 16 3 12 6 18 7 14 13 10 10 8 16 2 12 5 8-1 7 2 1 6 4Z" fill="#f4ab92"/>
+      <circle cx="8" cy="7" r="2.3" fill="#fff1bf"/>
+    </symbol>
+    <symbol id="wm-mushroom" viewBox="0 0 28 29">
+      <path d="m11 14-1 12q5 3 9 0l-2-12" fill="#fff0d4" stroke="#526c4b" stroke-width="1.4"/>
+      <path d="M2 16C2 4 9 1 14 2c7 0 12 7 12 14-7 4-17 4-24 0Z" fill="#e98977" stroke="#526c4b" stroke-width="1.5"/>
+      <path d="M6 13q7 3 16 0" stroke="#f6b49a" stroke-width="1.3" stroke-linecap="round"/>
+      <ellipse cx="10" cy="8" rx="2.4" ry="2.1" fill="#fff3d8"/><circle cx="19" cy="11" r="1.8" fill="#fff3d8"/>
+    </symbol>
+    <symbol id="wm-cloud" viewBox="0 0 115 45">
+      <path d="M18 37C-2 37 0 17 18 17 19-1 46-3 52 15 64 4 85 10 85 23 109 18 121 37 101 40 77 44 42 41 18 37Z" fill="#fffdf2" stroke="#d2e6d6" stroke-width="1.4"/>
+      <path d="M18 30q12 4 21 1m23 3q17 4 27-1" stroke="#e4eee0" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="wm-wave" viewBox="0 0 60 15">
+      <path d="M2 8q7 6 14 0t14 0 14 0 14 0" stroke="#9bc9bd" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M16 14q9 3 18 0" stroke="#c2dfcf" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="wm-star" viewBox="0 0 18 22">
+      <path d="M9 1c0 7 1 9 8 10-7 0-8 3-8 10 0-7-2-10-8-10 6-1 8-3 8-10Z" fill="#edcd87"/>
+    </symbol>
+  </defs>
+
+  <!-- 浅海、风向与疏朗的边角装饰。 -->
+  <rect width="1000" height="620" fill="#edf5eb"/>
+  <path d="M0 190C170 157 226 277 408 241S759 192 1000 235V620H0Z" fill="url(#wm-water)"/>
+  <g stroke="#c5dfd0" stroke-width="1.5" stroke-linecap="round" opacity="0.65">
+    <path d="M0 286c61-22 104-17 148 2m230-151c52-23 110-24 151-7m121 302c63 20 128 15 176-1"/>
+    <path d="M282 509c79 28 193 28 258-6m-205 25c51 12 105 13 150 3M700 537c96-26 212-10 300 18"/>
+    <path d="M6 548c45-19 108-21 143-9m720-268c44-15 93-15 131-2M449 213c32-13 67-13 91-5"/>
+  </g>
+  <use href="#wm-cloud" x="137" y="61" width="110" height="43" opacity="0.86"/>
+  <use href="#wm-cloud" x="422" y="40" width="119" height="46" opacity="0.9"/>
+  <use href="#wm-cloud" x="682" y="66" width="88" height="35" opacity="0.85"/>
+  <use href="#wm-cloud" x="14" y="217" width="88" height="35" opacity="0.73"/>
+  <use href="#wm-cloud" x="878" y="450" width="109" height="43" opacity="0.75"/>
+  <g transform="translate(69 91)" stroke="#719d85" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="24" stroke="#d0dfc7" stroke-width="1" stroke-dasharray="2 6"/>
+    <path d="M0-34v8m0 52v8m-34-34h8m52 0h8M-23-23l5 5m36 36 5 5m0-46-5 5m-36 36-5 5" stroke="#b2ccb5" stroke-width="1.3"/>
+    <path d="M0-23 6-5 22 0 5 6 0 23-5 6-22 0-6-5Z" fill="#f5ebc7" stroke-width="1.3"/>
+    <path d="M0-23 0 0l-6-5ZM22 0 0 0l5 6Z" fill="#84b6a0" stroke="none"/>
+    <circle r="3.5" fill="#edf5eb" stroke-width="1.3"/>
+  </g>
+  <g stroke="#6f9984" stroke-width="1.8" stroke-linecap="round">
+    <path d="M368 85q6-7 12 0 6-7 12 0m-5 12q4-5 8 0 4-5 8 0M561 58q5-6 10 0 5-6 10 0M936 326q6-7 12 0 6-7 12 0m-29 17q4-5 8 0 4-5 8 0M286 415q4-5 8 0 4-5 8 0"/>
+  </g>
+  <g opacity="0.84">
+    <use href="#wm-wave" x="52" y="294" width="56" height="14"/>
+    <use href="#wm-wave" x="326" y="120" width="39" height="10"/>
+    <use href="#wm-wave" x="408" y="281" width="46" height="12"/>
+    <use href="#wm-wave" x="575" y="407" width="56" height="14"/>
+    <use href="#wm-wave" x="631" y="483" width="43" height="11"/>
+    <use href="#wm-wave" x="844" y="533" width="62" height="16"/>
+    <use href="#wm-wave" x="178" y="564" width="64" height="16"/>
+    <use href="#wm-wave" x="64" y="529" width="38" height="10"/>
+    <use href="#wm-wave" x="907" y="270" width="46" height="12"/>
+    <use href="#wm-wave" x="466" y="566" width="56" height="14"/>
+    <use href="#wm-star" x="119" y="160" width="9" height="11"/>
+    <use href="#wm-star" x="550" y="113" width="11" height="14"/>
+    <use href="#wm-star" x="804" y="77" width="10" height="13"/>
+    <use href="#wm-star" x="967" y="57" width="13" height="17"/>
+    <use href="#wm-star" x="335" y="473" width="10" height="13"/>
+    <use href="#wm-star" x="587" y="546" width="10" height="13"/>
+    <use href="#wm-star" x="750" y="472" width="8" height="10"/>
+  </g>
+  <g fill="#d0dfb8">
+    <circle cx="118" cy="191" r="2.4"/><circle cx="545" cy="94" r="2"/><circle cx="788" cy="54" r="2"/>
+    <circle cx="968" cy="83" r="2"/><circle cx="352" cy="491" r="2"/><circle cx="611" cy="553" r="2.3"/>
+    <circle cx="728" cy="485" r="2"/><circle cx="408" cy="551" r="2.2"/>
+  </g>
+
+  <!-- 路线位于岛屿下方；米色路基与白色细虚线保持连续。 -->
+  <path d="M140 429C178 405 177 361 205 326S260 275 290 237C328 261 328 310 363 337S426 392 460 402C502 375 511 308 549 267S591 215 610 181C654 205 653 253 690 285S739 357 770 374C819 350 822 274 850 231S877 181 880 160" stroke="#c9d6bd" stroke-width="20" stroke-linecap="round" opacity="0.38"/>
+  <path d="M140 426C178 402 177 358 205 323S260 272 290 234C328 258 328 307 363 334S426 389 460 399C502 372 511 305 549 264S591 212 610 178C654 202 653 250 690 282S739 354 770 371C819 347 822 271 850 228S877 178 880 157" stroke="#dfcfaa" stroke-width="15" stroke-linecap="round"/>
+  <path d="M140 426C178 402 177 358 205 323S260 272 290 234C328 258 328 307 363 334S426 389 460 399C502 372 511 305 549 264S591 212 610 178C654 202 653 250 690 282S739 354 770 371C819 347 822 271 850 228S877 178 880 157" stroke="#fffdf0" stroke-width="2.5" stroke-dasharray="4 8" stroke-linecap="round"/>
+
+  <!-- 森林岛：木屋、红蘑菇与穿过草坡的小溪。 -->
+  <g id="wm-forest" transform="translate(140 415)">
+    <ellipse cx="0" cy="65" rx="113" ry="23" fill="#abd5c5" opacity="0.32"/>
+    <ellipse cx="1" cy="66" rx="105" ry="18" stroke="#f6fcf0" stroke-width="2"/>
+    <path d="M-103 18C-111 39-84 64-61 66L-32 78 8 76 41 82 75 67C94 61 103 43 101 24Z" fill="url(#wm-cliff)" stroke="#779b7a" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="m-88 38 13 20 16 6-6-25m39 10 2 25 19 1 5-28m54-5-8 32 19-8 12-24" fill="#a1be8f"/>
+    <path d="m-53 53 4 12m31-9 1 11m53-9-3 12m35-23-6 12" stroke="#7c9f80" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M-105 9C-108-8-88-22-67-26-54-43-23-37-4-31 16-43 44-33 53-23 83-25 101-10 104 8 114 26 88 43 66 43 44 60 20 51-1 54-22 60-47 49-64 49-89 46-105 32-105 9Z" fill="url(#wm-grass)" stroke="#719a70" stroke-width="1.8"/>
+    <path d="M-97 12C-92-3-79-11-63-13m27-16q15-4 30 1M58-14q23-1 34 15" stroke="#e7f2c2" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-19-3C-28 13-10 20-21 32L-40 44" stroke="#e9d8a8" stroke-width="12" stroke-linecap="round"/>
+    <path d="M43-31C23-17 30-7 40 1S51 15 38 26C30 35 40 43 51 49L52 73 43 73 42 52C24 43 22 33 31 23S34 12 28 4 20-17 32-32Z" fill="url(#wm-lagoon)"/>
+    <path d="M38-27C25-15 28-6 36 0m6 15q1 7-7 12m8 24 4 17" stroke="#ecfff1" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="m44 75 12 0m-14 5 17 0" stroke="#e8f7e9" stroke-width="2" stroke-linecap="round"/>
+    <use href="#wm-pine" x="-89" y="-87" width="40" height="69"/>
+    <use href="#wm-tree" x="-111" y="-86" width="54" height="81"/>
+    <use href="#wm-tree" x="30" y="-108" width="65" height="98"/>
+    <use href="#wm-pine" x="72" y="-65" width="31" height="54"/>
+    <g stroke="#4e6d4c" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M-46-43H7V-7Q-19 2-43-6Z" fill="#dfc397"/>
+      <path d="M-39-39H0V-8h-39Z" fill="#f2dcb0" stroke="none"/>
+      <path d="M-43-32H5m-47 10H5m-45 10H3" stroke="#c7ab7c" stroke-width="1.1"/>
+      <path d="M-51-40-21-68 17-39 9-34-21-57-44-35Z" fill="url(#wm-roof)"/>
+      <path d="m-46-41 25-22 30 23" stroke="#f9c4a0" stroke-width="2"/>
+      <path d="M-2-55v-17h9v24" fill="#d7bc94"/>
+      <path d="M-5-73H10v5H-5Z" fill="#f1d8b0"/>
+      <path d="M-24-8v-20q0-12 12-12 10 0 10 12v23" fill="#8b9b70"/>
+      <path d="M-19-8v-21q0-6 5-7" stroke="#b6c48c" stroke-width="2"/>
+      <circle cx="-8" cy="-20" r="1.4" fill="#fbe3a0" stroke="none"/>
+      <path d="M-39-32h11v13h-11Z" fill="#b9ded0"/>
+      <path d="M-33.5-32v13m-5.5-6.5h11" stroke-width="1.1"/>
+      <path d="M-28-5H3l5 5h-39Z" fill="#c7b38a"/>
+    </g>
+    <path d="M3-82q-6-6-1-11m-2-7q-4-5 0-9" stroke="#c2d5be" stroke-width="3" stroke-linecap="round"/>
+    <path d="m20 5 29 3-1 7-29-3Z" fill="#c6a575" stroke="#688063" stroke-width="1.3"/>
+    <path d="m26 6-1 6m8-5-1 6m8-5-1 6" stroke="#eee0b7" stroke-width="1.4"/>
+    <use href="#wm-mushroom" x="-77" y="9" width="27" height="28"/>
+    <use href="#wm-mushroom" x="-52" y="24" width="16" height="17"/>
+    <use href="#wm-mushroom" x="67" y="1" width="22" height="23"/>
+    <use href="#wm-rock" x="56" y="29" width="26" height="17"/>
+    <use href="#wm-rock" x="-98" y="19" width="19" height="13"/>
+    <use href="#wm-flower" x="-88" y="-4" width="12" height="16"/>
+    <use href="#wm-flower" x="7" y="29" width="12" height="16"/>
+    <use href="#wm-flower" x="-3" y="32" width="9" height="12"/>
+    <use href="#wm-grass-tuft" x="-65" y="37" width="20" height="15"/>
+    <use href="#wm-grass-tuft" x="76" y="20" width="18" height="14"/>
+    <g fill="#e9f1bc"><ellipse cx="-9" cy="11" rx="3" ry="1.5"/><ellipse cx="5" cy="18" rx="2" ry="1.2"/><ellipse cx="-40" cy="15" rx="2.5" ry="1.3"/></g>
+  </g>
+
+  <!-- 风车小镇：屋顶、菜畦与弯曲的暖色小街。 -->
+  <g id="wm-town" transform="translate(290 215)">
+    <ellipse cx="5" cy="64" rx="100" ry="20" fill="#abd5c5" opacity="0.3"/>
+    <path d="M-87 18C-90 44-62 61-35 65-10 82 13 72 33 76 64 74 90 55 95 26Z" fill="url(#wm-cliff)" stroke="#779b7a" stroke-width="1.6"/>
+    <path d="m-65 41 9 17 15 6-3-20m48 7 2 23 15-1 8-23m32-8-8 24 17-10 8-17" fill="#a3bd8f"/>
+    <path d="M-90 10C-92-14-67-28-47-24-30-35-7-31 8-27 30-37 52-24 61-20 83-19 99-2 98 17 100 36 77 44 59 44 38 59 18 51-2 55-22 61-42 47-61 48-81 45-94 30-90 10Z" fill="url(#wm-grass)" stroke="#719a70" stroke-width="1.7"/>
+    <path d="M-83 4q6-15 25-19m69-5q17-4 30 2" stroke="#e9f2c4" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-72 28C-44 17-21 23 0 17S37 15 73 30M1 17 11-9M-34 21-48-1" stroke="#ead8ae" stroke-width="12" stroke-linecap="round"/>
+    <path d="m-72 28 19-5m30-1 17-4m28 0 17 3" stroke="#fff0cc" stroke-width="2" stroke-linecap="round"/>
+    <use href="#wm-tree" x="49" y="-73" width="42" height="63"/>
+    <g stroke="#4e6d4c" stroke-width="1.6" stroke-linejoin="round">
+      <path d="m-65-5 5-51 18 0 7 51Z" fill="#f9e9c4"/>
+      <path d="m-47-53 5 48h7l-7-51Z" fill="#e4d1aa" stroke="none"/>
+      <path d="m-68-54 16-22 18 22Z" fill="url(#wm-roof)"/>
+      <path d="M-58-5v-15q5-9 11 0v15" fill="#a4bc9b"/>
+      <path d="M-57-42h9v10h-9Z" fill="#a9d5ca"/>
+      <g transform="translate(-52 -51) rotate(19)">
+        <path d="M0-32V32M-32 0H32" stroke="#7f8e68" stroke-width="3"/>
+        <path d="M-8-30H0v25h-8ZM5-8h25V0H5ZM0 5h8v25H0ZM-30 0H-5v8h-25Z" fill="#fff5da"/>
+        <path d="M-8-22H0m-8 8H0M13-8v8m8-8v8M0 13h8m-8 8h8M-22 0v8m8-8v8" stroke="#a2aa83" stroke-width="1"/>
+      </g>
+      <circle cx="-52" cy="-51" r="4" fill="#e9bb80"/>
+      <path d="M-9-42h42V-4H-9Z" fill="#fff0cd"/>
+      <path d="M24-42h9V-4h-9Z" fill="#e1caa4" stroke="none"/>
+      <path d="m-16-40 27-25 29 25-6 5-23-19-21 19Z" fill="url(#wm-roof)"/>
+      <path d="m-9-43 20-17 22 18" stroke="#f9c6a1"/>
+      <path d="M1-4v-17q0-8 8-8 7 0 7 8v17" fill="#82b7a2"/>
+      <path d="M20-29h9v11h-9Z" fill="#a9d9cf"/>
+      <path d="M24.5-29v11m-4.5-5.5h9" stroke-width="1"/>
+      <path d="M14-57v-15h8v20" fill="#ebd3aa"/>
+      <path d="M12-74h12v5H12Z" fill="#fff0cd"/>
+      <path d="M36-24h32V9H36Z" fill="#f4d5b9"/>
+      <path d="m31-25 21-18 22 18-4 4-18-14-17 14Z" fill="#78b6a2"/>
+      <path d="M48 9V-8q5-7 11 0V9" fill="#c29f7a"/>
+      <path d="M40-15h8v9h-8Z" fill="#fff0c3"/>
+    </g>
+    <path d="M-27-48q19 12 42 5" stroke="#769c77" stroke-width="1.2"/>
+    <path d="m-23-46 6 2-5 6Zm12 3 6 1-4 6Zm12 1h6l-3 6Z" fill="#edaa8d"/>
+    <g transform="translate(-70 5) rotate(-8)">
+      <path d="M0 0h27v16H0Z" fill="#bcaa7c" stroke="#88a076" stroke-width="1.2"/>
+      <path d="M3 4h21M3 9h21M3 14h21" stroke="#e4d3a0" stroke-width="2"/>
+      <path d="m5 3 1-4m7 9 1-4m7 9 1-4m-9-6 1-4" stroke="#6fa273" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <path d="M-25 0v9m-5-7h10" stroke="#6f8563" stroke-width="1.6" stroke-linecap="round"/>
+    <ellipse cx="-25" cy="1" rx="7" ry="3" fill="#f4dfa9" stroke="#6f8563" stroke-width="1.2"/>
+    <use href="#wm-rock" x="65" y="25" width="21" height="14"/>
+    <use href="#wm-grass-tuft" x="-45" y="38" width="19" height="14"/>
+    <use href="#wm-flower" x="48" y="30" width="11" height="15"/>
+    <use href="#wm-flower" x="59" y="32" width="9" height="12"/>
+    <g fill="#8eae84"><circle cx="-10" cy="37" r="1.5"/><circle cx="-3" cy="40" r="1.4"/><circle cx="30" cy="34" r="1.5"/></g>
+  </g>
+
+  <!-- 珊瑚港湾：灯塔、近岸帆船、木栈桥与浅水沙滩。 -->
+  <g id="wm-harbor" transform="translate(460 380)">
+    <ellipse cx="3" cy="69" rx="112" ry="23" fill="#a8d5c6" opacity="0.32"/>
+    <path d="M-99 17C-101 45-80 62-55 70L-16 80 22 75 51 77C81 66 97 50 99 23Z" fill="url(#wm-sand-cliff)" stroke="#8da381" stroke-width="1.6"/>
+    <path d="m-83 42 14 18 12 5-4-24m33 9 5 26 18 2 2-25m48-2-6 25 15-6 10-23" fill="#c4bf8b"/>
+    <path d="M-104 7C-101-14-83-24-60-25-49-37-22-36-5-26 21-32 38-23 49-17 71-18 97-9 102 11 111 33 91 45 67 48 48 59 25 53 5 58-19 62-39 54-58 52-80 52-104 31-104 7Z" fill="url(#wm-sand)" stroke="#8aa17c" stroke-width="1.7"/>
+    <path d="M-101 3C-89-17-67-17-56-20-41-34-18-29-8-23 4-24 19-24 28-16 6-8-8-7-14 2-31 13-61 10-75 22L-95 21Z" fill="#b3d58c"/>
+    <path d="M-92-2q14-13 33-11m29-10 14 3" stroke="#ddecac" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M100 10C78 8 57 3 35 14 17 23 4 29 12 43 25 59 57 52 73 47 93 43 104 28 100 10Z" fill="url(#wm-lagoon)"/>
+    <path d="M95 13C73 10 53 9 35 19S12 31 17 40C23 48 35 49 45 48" stroke="#fff8df" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-32 1q14 11 20 27m-9-12q-19 2-29 13" stroke="#ecd49e" stroke-width="7" stroke-linecap="round"/>
+    <g stroke="#4c6b50" stroke-width="1.7" stroke-linejoin="round">
+      <path d="m-71-25 8-60h18l7 60Z" fill="#fff3d6"/>
+      <path d="m-48-85 3 60h7l-7-60Z" fill="#e2d8af" stroke="none"/>
+      <path d="m-67-65 2-14h20l2 14Z" fill="#ed9e84" stroke="none"/>
+      <path d="m-70-38 2-14h26l2 14Z" fill="#ed9e84" stroke="none"/>
+      <path d="M-66-86v-15h24v15" fill="#f6dda7"/>
+      <path d="M-62-99h16v12h-16Z" fill="#9dd4c7"/>
+      <path d="M-54-99v12" stroke-width="1.2"/>
+      <path d="M-71-101q17-18 34 0Z" fill="url(#wm-roof)"/>
+      <path d="M-69-85h30m-15-30v6" stroke-linecap="round"/>
+      <path d="M-61-25v-12q6-8 12 0v12" fill="#81a593"/>
+      <path d="M-76-24h43l4 5h-51Z" fill="#e4d3a4"/>
+    </g>
+    <path d="M-61-93-82-98m36 5 20-5" stroke="#f7e6ac" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+    <g stroke="#5c805b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-85 10q5-18 0-43" stroke="#a69667" stroke-width="5"/>
+      <path d="M-85-31q-15-12-26 1 15-2 24 3m2-4q-3-18 10-20-6 9-7 18m-3 2q10-14 25-5-15 1-22 7m-2-2q-15-7-18-19 14 4 18 16" fill="#83bc89"/>
+    </g>
+    <g transform="translate(56 17)" stroke="#4b7158" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M-27-5H28L17 8q-17 6-34-1Z" fill="#c89571"/>
+      <path d="M-22-1H22" stroke="#f4cf97" stroke-width="2.5"/>
+      <path d="M-2-6v-64" stroke="#9a8f69" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M-7-61-7-13h-26Z" fill="#fff9e6"/>
+      <path d="M3-58v45h25Z" fill="#f0aa90"/>
+      <path d="M-9-49-27-16h18m15-31 17 31" stroke="#e6d6b1" stroke-width="1.2"/>
+      <path d="M-2-71 12-66-2-62Z" fill="#82b6a1"/>
+    </g>
+    <g stroke="#6d8060" stroke-width="1.3" stroke-linejoin="round">
+      <path d="m-5 17 39 15-3 8-39-15Z" fill="#c5a77d"/>
+      <path d="m2 20-3 8m11-5-3 8m11-5-3 8m11-5-3 8" stroke="#f0dab0"/>
+      <path d="m-7 16-2 15m41 0-3 14" stroke="#899576" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <path d="m-66 32 5-3 5 3-5 7Z" fill="#f3b39a" stroke="#ac9d78" stroke-width="1"/>
+    <path d="m-61 31 0 5" stroke="#fff1c7" stroke-width="1.2"/>
+    <path d="m-22 47 3-5 3 5 6-1-4 5 2 5-6-3-5 3 1-6-4-3Z" fill="#e8a58d"/>
+    <use href="#wm-rock" x="-91" y="21" width="22" height="15"/>
+    <use href="#wm-grass-tuft" x="-45" y="9" width="16" height="12"/>
+    <use href="#wm-wave" x="38" y="41" width="43" height="11"/>
+    <g fill="#d7be87"><circle cx="-48" cy="36" r="1.5"/><circle cx="-41" cy="38" r="1"/><circle cx="-44" cy="42" r="1.3"/><circle cx="-6" cy="8" r="1.3"/><circle cx="0" cy="11" r="1"/></g>
+  </g>
+
+  <!-- 沙漠遗迹：风化石拱、台阶与分枝仙人掌。 -->
+  <g id="wm-desert" transform="translate(610 160)">
+    <ellipse cx="0" cy="63" rx="101" ry="20" fill="#b9d8c2" opacity="0.3"/>
+    <path d="M-89 17C-92 39-68 61-44 65-21 78 2 72 20 75 48 73 76 57 90 30Z" fill="url(#wm-sand-cliff)" stroke="#a59e76" stroke-width="1.6"/>
+    <path d="m-75 39 12 18 15 5-7-22m27 6 8 27 16 0 1-23m43-4-6 25 13-6 10-23" fill="#d1ba86"/>
+    <path d="M-91 8C-88-14-67-24-48-22-28-35-9-28 8-27 30-34 47-22 59-18 82-15 95 0 94 18 96 37 76 45 55 47 32 61 10 53-7 55-28 59-45 49-60 48-82 44-95 29-91 8Z" fill="url(#wm-sand)" stroke="#a6a077" stroke-width="1.7"/>
+    <path d="M-84 14C-57-3-33-2-10 7S40 22 81 6M-71 29q27-9 46-2m42 11q29 8 52-3" stroke="#e7c786" stroke-width="2" stroke-linecap="round"/>
+    <path d="M-77-4q14-12 31-10M14-19q19-3 33 5" stroke="#fff8d8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-32 0 22 1 26 8-37 8Z" fill="#d8bd8c" stroke="#9e9c73" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M-29-7 19-6 22 1-32 0Z" fill="#f6dfab" stroke="#9e9c73" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M-39-9V-52C-39-94 28-94 28-52V-9H10V-52C10-71-20-71-20-52V-9Z" fill="#e8cf98" stroke="#8f9470" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M-33-11v-40c0-20 14-30 28-30" stroke="#fff1c5" stroke-width="4" stroke-linecap="round"/>
+    <path d="M20-11v-42q0-27-22-29" stroke="#d0b782" stroke-width="5" stroke-linecap="round"/>
+    <g stroke="#a7a078" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M-39-29h19m-19-22h19m49 22H10m18-22H10M-34-69l16 9M-20-81l8 17M-2-86v18m18-13-9 16m17-2-13 9"/>
+      <path d="m-30-46 4 5-4 6m45 13 4-4-3-5"/>
+    </g>
+    <path d="m-61-3 3-24 12 2-2 25Z" fill="#dfc893" stroke="#999b73" stroke-width="1.5"/>
+    <path d="m-63-28 18 2 1 7-19-2Z" fill="#f4dfac" stroke="#999b73" stroke-width="1.4"/>
+    <path d="m-57-20-1 13m7-12-1 13" stroke="#b7ab7d" stroke-width="1.1"/>
+    <g stroke="#577e58" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M52 11v-45c0-9 13-9 13 0v14h5v-13c0-7 10-7 10 0v15q0 11-15 11v18Z" fill="#8bb889"/>
+      <path d="M53-10q-18 0-18-13v-10c0-7 10-7 10 0v9q0 4 8 4" fill="#8bb889"/>
+      <path d="M58 6v-39m16 0v14m-34-12v10" stroke="#c8dba4" stroke-width="1.5"/>
+      <path d="M-76 25V5c0-7 10-7 10 0v20m-10-8q-9 1-9-8" fill="#9bc18f"/>
+    </g>
+    <path d="M57-43q-1-7 5-8 7 3 2 9Z" fill="#efa58f" stroke="#a29273" stroke-width="1.1"/>
+    <g fill="#d2bc8e" stroke="#a39f78" stroke-width="1.2" stroke-linejoin="round">
+      <path d="m35 29 4-7 11 3 3 10-14 1Z"/><path d="m-47 34 10-4 7 7-5 5-13-2Z"/>
+    </g>
+    <path d="m-7 25 8 1m7 2 5 1m-68-17 5 1m77 2 6 0" stroke="#c8b07d" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="m27 2 4-7m0 8 6-3m-7 4 8 1" stroke="#b3b178" stroke-width="1.7" stroke-linecap="round"/>
+    <g fill="#c9b181"><circle cx="5" cy="43" r="1.4"/><circle cx="12" cy="45" r="1"/><circle cx="-58" cy="18" r="1.2"/><circle cx="-53" cy="21" r="1.2"/></g>
+  </g>
+
+  <!-- 云端群岛：雪线、薄荷山影、松树与珊瑚色热气球。 -->
+  <g id="wm-cloud-island" transform="translate(770 350)">
+    <ellipse cx="-1" cy="65" rx="110" ry="20" fill="#bddbd0" opacity="0.24"/>
+    <path d="M-76 15C-80 36-55 58-34 66L-10 77 16 69 39 72 64 56 77 26Z" fill="#aac8b2" stroke="#7ea28b" stroke-width="1.6"/>
+    <path d="m-54 39 15 20 10 4-5-24m33 2 1 31 13-9 9-26m28 0-8 24 12-7 9-23" fill="#94b8a4"/>
+    <path d="M-106 25C-122 17-115-1-98-1-101-22-73-29-62-14-48-30-21-23-18-7 7-23 27-12 30 4 49-13 73-3 76 12 95-1 115 12 107 29 115 44 91 51 76 45 60 65 34 57 27 48 6 66-17 58-25 48-23 67-62 65-72 49-97 54-113 42-106 25Z" fill="#fafff3" stroke="#d2e7d8" stroke-width="1.6"/>
+    <path d="M-82 3C-79-17-53-25-32-24-15-36 10-27 27-20 46-24 70-12 79 5 87 24 68 37 47 36 27 48 5 40-12 44-34 48-51 36-66 36-82 33-89 17-82 3Z" fill="#bde0b0" stroke="#7da989" stroke-width="1.6"/>
+    <path d="M-57-9-33-88 8-18Z" fill="#9bcac3" stroke="#729c8b" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="m-33-88-15 49 15-8 9 8 8-11Z" fill="url(#wm-snow)"/>
+    <path d="M-27-12 1-111 54-10Z" fill="#92c0b9" stroke="#668f80" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M1-111 8-22 54-10Z" fill="#abd5cb" stroke="none"/>
+    <path d="M1-111-14-60-2-65 8-51 17-62 26-61Z" fill="url(#wm-snow)" stroke="#d5ead9" stroke-width="1" stroke-linejoin="round"/>
+    <path d="m-10-35 6-14m24 13 7 11M-39-17l4-16" stroke="#c5e1d0" stroke-width="2" stroke-linecap="round"/>
+    <use href="#wm-pine" x="-72" y="-44" width="26" height="45"/>
+    <use href="#wm-pine" x="37" y="-36" width="25" height="43"/>
+    <path d="M-34 22q16-10 28-6t26 9" stroke="#e2eac5" stroke-width="9" stroke-linecap="round"/>
+    <g transform="translate(67 -83)" stroke="#5b7d63" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M-21-19C-22-49 21-49 22-19c1 16-12 27-17 32H-5C-11 7-21-4-21-19Z" fill="#f1aa91"/>
+      <path d="M-7 13C-17-3-17-27-7-39M7 13C17-3 17-27 7-39" stroke="#f9dcc0" stroke-width="6"/>
+      <path d="M0-41v54" stroke="#d88878" stroke-width="1.2"/>
+      <path d="m-7 14 2 12m12-12-2 12" stroke="#8d9675"/>
+      <path d="M-8 26H9L7 36H-6Z" fill="#d4b07f"/>
+      <path d="M-5 30H6" stroke="#f9dfb1" stroke-width="1.2"/>
+      <path d="M-5 13H5" stroke="#6e8d6c" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <use href="#wm-cloud" x="-111" y="-65" width="56" height="22"/>
+    <path d="M-81 35c1-12 20-15 26-6 9-13 30-8 31 4 13-6 25-1 27 8 16-11 35-2 36 8" fill="#fafff3" stroke="#d2e7d8" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M52 31q18-10 30 3m-61 13q11 6 25 1M-93 29q8 6 16 2" stroke="#e2eee0" stroke-width="2" stroke-linecap="round"/>
+    <use href="#wm-rock" x="17" y="22" width="21" height="14"/>
+    <use href="#wm-grass-tuft" x="-56" y="19" width="15" height="11"/>
+    <use href="#wm-flower" x="50" y="12" width="10" height="14"/>
+    <use href="#wm-star" x="-93" y="-88" width="11" height="14"/>
+  </g>
+
+  <!-- 薄荷城堡：蓝绿尖塔、花园与沿岩壁垂落的细瀑。 -->
+  <g id="wm-castle" transform="translate(880 145)">
+    <ellipse cx="7" cy="74" rx="98" ry="20" fill="#afd5c7" opacity="0.31"/>
+    <path d="M-75 31C-76 53-52 72-29 77L1 88 27 81 54 81C76 70 88 53 90 34Z" fill="url(#wm-cliff)" stroke="#779b7a" stroke-width="1.6"/>
+    <path d="m-57 52 12 16 14 7-4-23m29 7 8 26 13-4 6-26m34-4-9 27 12-6 12-26" fill="#9dbba0"/>
+    <path d="M-78 20C-79-3-60-16-39-15-21-27 1-20 15-19 39-26 61-11 69-5 88-2 99 17 94 32 92 50 68 58 50 55 29 69 9 61-10 64-29 68-48 54-62 53-79 47-83 33-78 20Z" fill="url(#wm-grass)" stroke="#779b7a" stroke-width="1.7"/>
+    <path d="M-69 17q3-13 18-18m80-7q21-2 35 13" stroke="#eaf2c4" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M0 7C-4 24 10 34 4 45L-8 61" stroke="#ecdfb7" stroke-width="18" stroke-linecap="round"/>
+    <path d="m-5 23 13-1M-3 35l12 1m-7 11-8-2" stroke="#c8c79b" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M65 39C62 51 68 62 62 75L59 86 66 86 70 76C76 61 69 49 72 39Z" fill="#a7dbd1"/>
+    <path d="M67 44q-2 12 1 18l-5 19m-7 9h16" stroke="#effbef" stroke-width="2" stroke-linecap="round"/>
+    <g stroke="#426a54" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M-53-24h104v40H-53Z" fill="#ece6c7"/>
+      <path d="M-47-24h14v-7h9v7h16v-7h9v7h15v-7h9v7h16v-7h10v7" fill="#f8f2d8"/>
+      <path d="M-29-57H27V13H-29Z" fill="#fff3d8"/>
+      <path d="M16-57H27V13H16Z" fill="#dedcc0" stroke="none"/>
+      <path d="M-35-57-1-106 34-57Z" fill="url(#wm-teal)"/>
+      <path d="m-25-61 23-35 24 35" stroke="#a8dbca" stroke-width="2"/>
+      <path d="M-2-106v-11m0 0 18 4-18 6Z" fill="#eda68c" stroke-width="1.4"/>
+      <path d="M-60-39h29V14h-29Z" fill="#f5ebce"/>
+      <path d="M-40-39h9V14h-9Z" fill="#d8dbc0" stroke="none"/>
+      <path d="M-65-39-46-74-26-39Z" fill="url(#wm-teal)"/>
+      <path d="m-58-42 12-24" stroke="#b5dfcd" stroke-width="2"/>
+      <path d="M35-49h29V14H35Z" fill="#f5ebce"/>
+      <path d="M56-49h8V14h-8Z" fill="#d8dbc0" stroke="none"/>
+      <path d="M29-49 49-88 70-49Z" fill="url(#wm-teal)"/>
+      <path d="m37-53 12-27" stroke="#b5dfcd" stroke-width="2"/>
+      <path d="M49-88v-14m0 0 16 4-16 6Z" fill="#edaa90" stroke-width="1.3"/>
+      <path d="M-11 15V-8q0-13 12-13T13-8v23" fill="#77a48d"/>
+      <path d="M-5 15V-6q0-7 6-9" stroke="#accbb1" stroke-width="2"/>
+      <path d="M-46-22q-5 0-5 6v8h10v-8q0-6-5-6Zm95-8q-5 0-5 6v9h10v-9q0-6-5-6Z" fill="#a0d4c6"/>
+      <path d="M-6-45q0-7 6-7t6 7v11H-6Z" fill="#a0d4c6"/>
+      <path d="M0-49v15m-6-6H6m-57 23h10m85-7h10" stroke-width="1.1"/>
+      <path d="M-65 15H69l4 6H-70Z" fill="#d4d7b4"/>
+    </g>
+    <g stroke="#a5b18a" stroke-width="1.1" stroke-linecap="round">
+      <path d="M-25-30h10m-9 16h7m34-12h8m12 27h9M-55 4h10m97 1h8M10-25h10"/>
+    </g>
+    <path d="M-57 14q-1-14 7-19m-5 9-7-5m9 0 7-2m-11 11-7-3" stroke="#7eab79" stroke-width="2" stroke-linecap="round"/>
+    <path d="M-45 37q-11-15-19-2 1 14 19 10 15 3 17-8-6-12-17 0Zm87 1q-9-14-17-2 1 12 15 10 15 4 18-7-3-10-16-1Z" fill="#8cbd8a" stroke="#70996e" stroke-width="1.3"/>
+    <g fill="#f0aa93"><circle cx="-53" cy="35" r="2.5"/><circle cx="-39" cy="40" r="2.2"/><circle cx="32" cy="38" r="2.5"/><circle cx="49" cy="40" r="2.2"/></g>
+    <use href="#wm-tree" x="-81" y="-22" width="26" height="39"/>
+    <use href="#wm-tree" x="68" y="-17" width="27" height="41"/>
+    <use href="#wm-flower" x="-31" y="46" width="10" height="13"/>
+    <use href="#wm-rock" x="39" y="57" width="20" height="13"/>
+  </g>
+
+  <!-- 水草与细小水纹收住画面边缘，避开六处关卡落点。 -->
+  <g transform="translate(18 599)" stroke="#6c9b7c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 7C15-20 6-28 4-43M17 7c7-21 7-42 22-58M18 7c7-12 17-18 31-22"/>
+    <path d="M9-20C-6-17-5-36 3-40c5 7 9 13 6 20Zm17-14c-6-11 0-24 11-25 1 13-2 20-11 25Zm-1 26c2-13 13-21 24-17-3 12-11 16-24 17Z" fill="#b2d3ac"/>
+    <path d="M15-2C-3 0-11-9-7-18c13 0 20 6 22 16Z" fill="#c4dda9"/>
+  </g>
+  <g transform="translate(970 607)" stroke="#78a184" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 1q3-34 17-59M0 1q-1-27-18-42M0 1q11-17 24-19"/>
+    <path d="M6-22q-6-20 10-33 4 21-10 33Zm-10 6q-18-1-18-22 17 4 18 22Zm10 8q4-18 20-16-1 15-20 16Z" fill="#b8d7b0"/>
+  </g>
+  <path d="M76 602q34-9 68-1m709 1q31-8 55-1" stroke="#a8cebd" stroke-width="1.7" stroke-linecap="round"/>
+</svg>

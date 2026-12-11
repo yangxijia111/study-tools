@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>英语阅读 · Study Tools</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./dictionary.js"></script>
+  <script src="./format.js"></script>
+</head>
+<body>
+  <div id="root">
+    <div class="fe-app" data-view="read">
+      <header class="fe-topbar">
+        <div class="fe-heading"><span class="fe-mark" aria-hidden="true">A</span><div><h1>英语阅读</h1><p>读文章 · 好句好段 · 收词句 · 间隔复习 · 本地保存</p></div></div>
+        <div class="fe-actions">
+          <button id="btn-reading-library" type="button" class="accent" title="离线浏览原创学习文章，预览并确认后加入阅读列表">精选阅读</button>
+          <button id="btn-pick-file" type="button" title="从本地 TXT / Markdown 文件导入文章">导入文章文件</button>
+          <button id="btn-new-article" type="button" class="primary" title="粘贴或输入文章">＋ 粘贴文章</button>
+          <button id="btn-new-excerpt" type="button" class="accent" title="录入一句话或一段话好句好段">＋ 录入摘录</button>
+          <button id="btn-export" type="button" title="导出全部文章、摘录、词句与译文">导出</button>
+          <button id="btn-import" type="button" title="从导出文件恢复">导入备份</button>
+          <button id="btn-task" type="button" title="在学习计划中创建阅读或复习任务">＋ 复习任务</button>
+        </div>
+      </header>
+
+      <nav class="fe-tabs" aria-label="英语模块视图">
+        <button id="tab-read" type="button" data-view="read" aria-selected="true">阅读</button>
+        <button id="tab-excerpts" type="button" data-view="excerpts" aria-selected="false">好句好段 <span id="excerpt-count" class="tab-badge" hidden></span></button>
+        <button id="tab-vocab" type="button" data-view="vocab" aria-selected="false">词句本 <span id="vocab-count" class="tab-badge" hidden></span></button>
+        <button id="tab-review" type="button" data-view="review" aria-selected="false">复习 <span id="review-count" class="tab-badge hot" hidden></span></button>
+        <button id="tab-trash" type="button" data-view="trash" aria-selected="false">回收站 <span id="trash-count" class="tab-badge" hidden></span></button>
+      </nav>
+
+      <!-- —— 阅读（文章与摘录共用阅读器） —— -->
+      <section id="panel-read" class="fe-panel" aria-label="阅读">
+        <aside class="fe-side">
+          <label class="fe-search"><span aria-hidden="true">⌕</span>
+            <input id="article-search" type="search" placeholder="搜索标题或标签…" aria-label="搜索文章">
+          </label>
+          <div id="article-list" class="fe-list" role="list"></div>
+          <div id="articles-empty" class="fe-empty" hidden>
+            <p class="fe-empty-title">还没有文章</p>
+            <p>点上方「精选阅读」预览原创学习文章，确认后加入阅读列表；也可粘贴文章或导入本地文件。</p>
+            <button id="empty-new-article" type="button" class="primary">＋ 粘贴第一篇文章</button>
+          </div>
+          <div id="articles-nomatch" class="fe-empty" hidden>
+            <p class="fe-empty-title">没有匹配的文章</p>
+            <p>换个关键词试试。</p>
+          </div>
+        </aside>
+        <section class="fe-reader-wrap">
+          <div id="reader-placeholder" class="fe-reader-empty"><div class="fe-reader-empty-card">
+            <p class="fe-empty-title">选择左侧的文章开始阅读</p>
+            <p>阅读时用鼠标划选单词、短语或句子即可收藏；<br>点击单词查看释义，全文翻译与检查建议在右上角。<br>阅读位置会自动保存，重启后从原处继续。</p>
+          </div></div>
+          <article id="reader" hidden aria-label="文章阅读区">
+            <header class="reader-head">
+              <div class="reader-head-main">
+                <h2 id="reader-title"></h2>
+                <div class="reader-tags"><span id="reader-kind" class="kind-chip" hidden>摘录</span><span id="reader-origin" class="origin-note" hidden></span></div>
+                <div id="reader-tags" class="reader-tags"></div>
+                <p id="reader-meta" class="reader-meta"></p>
+                <p id="reader-source" class="reader-meta" hidden></p>
+              </div>
+              <div class="reader-head-actions">
+                <button id="btn-translate" type="button" title="全文 / 整段翻译（使用助手当前模型）">翻译</button>
+                <button id="btn-suggest" type="button" title="用当前模型检查拼写、语法与表达">AI 建议</button>
+                <button id="prepare-status" type="button" class="prepare-chip" hidden title="后台词义准备：点击暂停 / 继续"></button>
+                <button id="btn-font-down" type="button" title="减小正文字号">A−</button>
+                <button id="btn-font-up" type="button" title="增大正文字号">A＋</button>
+                <button id="btn-edit-article" type="button" title="编辑标题、标签与正文">编辑</button>
+                <button id="btn-delete-article" type="button" class="danger" title="移入回收站">删除</button>
+              </div>
+            </header>
+            <div class="reader-progress" aria-hidden="true"><div id="reader-progress-bar"></div></div>
+            <p id="progress-status" class="reader-meta" role="status"></p>
+            <div class="reader-learning" aria-label="本篇词句学习">
+              <span id="reader-learning-status" class="reader-meta"></span>
+              <div class="reader-learning-actions">
+                <button id="btn-article-vocab" type="button">本篇词句</button>
+                <button id="btn-article-review" type="button" title="包含未到期词句；反馈会更新复习排期">自由复习本篇</button>
+              </div>
+            </div>
+
+            <!-- 全文翻译面板：原文始终保留，译文逐段落盘，可取消与重试失败段 -->
+            <section id="translate-panel" class="tr-panel" hidden aria-label="全文翻译">
+              <header class="tr-head">
+                <strong>全文翻译</strong>
+                <label class="field-inline">译文语言
+                  <select id="tr-lang" aria-label="译文语言">
+                    <option value="zh-CN" selected>简体中文</option>
+                    <option value="en">英语</option>
+                    <option value="ja">日语</option>
+                    <option value="ko">韩语</option>
+                    <option value="fr">法语</option>
+                    <option value="de">德语</option>
+                    <option value="es">西班牙语</option>
+                    <option value="ru">俄语</option>
+                  </select>
+                </label>
+                <span id="tr-progress" class="tr-progress"></span>
+                <span id="tr-model" class="tr-model"></span>
+                <div class="tr-actions">
+                  <button id="tr-mode" type="button" title="切换对照 / 仅译文">对照</button>
+                  <button id="tr-start" type="button" class="primary">开始翻译</button>
+                  <button id="tr-retry" type="button" hidden>重试失败段</button>
+                  <button id="tr-cancel" type="button" hidden>取消</button>
+                  <button id="tr-close" type="button" class="plain">收起</button>
+                </div>
+              </header>
+              <p id="tr-note" class="tr-note"></p>
+              <div id="tr-body" class="tr-body"></div>
+            </section>
+
+            <!-- 检查建议面板：逐条采用 / 忽略，批量采用可撤销 -->
+            <section id="suggest-panel" class="sg-panel" hidden aria-label="检查建议">
+              <header class="sg-head">
+                <strong>检查建议</strong>
+                <span id="sg-model" class="tr-model"></span>
+                <div class="sg-actions">
+                  <button id="sg-recheck" type="button">重新检查</button>
+                  <button id="sg-batch" type="button" class="primary">采用全部语言类建议</button>
+                  <button id="sg-undo" type="button" hidden>撤销本次采用</button>
+                  <button id="sg-close" type="button" class="plain">收起</button>
+                </div>
+              </header>
+              <p id="sg-note" class="tr-note"></p>
+              <div id="sg-list" class="sg-list"></div>
+            </section>
+
+            <div id="reader-body" class="reader-body" tabindex="0"></div>
+          </article>
+        </section>
+      </section>
+
+      <!-- —— 好句好段 —— -->
+      <section id="panel-excerpts" class="fe-panel" hidden aria-label="好句好段">
+        <div class="vocab-toolbar">
+          <label class="fe-search grow"><span aria-hidden="true">⌕</span>
+            <input id="excerpt-search" type="search" placeholder="搜索正文、标题、作者、来源或标签…" aria-label="搜索摘录">
+          </label>
+        </div>
+        <div id="excerpt-list" class="excerpt-list" role="list"></div>
+        <div id="excerpt-empty" class="fe-empty" hidden>
+          <p class="fe-empty-title">还没有摘录</p>
+          <p>把喜欢的一句话或一段话记下来：正文必填，标题、作者与出处可以之后再补。<br>阅读文章时划选文字也可以直接“存为摘录”。</p>
+          <button id="empty-new-excerpt" type="button" class="primary">＋ 录入第一条摘录</button>
+        </div>
+        <div id="excerpt-nomatch" class="fe-empty" hidden>
+          <p class="fe-empty-title">没有匹配的摘录</p>
+          <p>换个关键词试试。</p>
+        </div>
+      </section>
+
+      <!-- —— 词句本 —— -->
+      <section id="panel-vocab" class="fe-panel" hidden aria-label="词句本">
+        <div class="vocab-toolbar">
+          <label class="fe-search grow"><span aria-hidden="true">⌕</span>
+            <input id="vocab-search" type="search" placeholder="搜索词句、释义、备注或原句…" aria-label="搜索词句">
+          </label>
+          <select id="vocab-tag-filter" aria-label="按标签筛选"></select>
+          <select id="vocab-source-filter" aria-label="按来源文章筛选"></select>
+        </div>
+        <div id="vocab-list" class="vocab-list" role="list"></div>
+        <div id="vocab-empty" class="fe-empty" hidden>
+          <p class="fe-empty-title">词句本还是空的</p>
+          <p>在阅读时划选文字收藏，词句会连同原句与出处一起保存到这里。</p>
+        </div>
+        <div id="vocab-nomatch" class="fe-empty" hidden>
+          <p class="fe-empty-title">没有匹配的词句</p>
+          <p>换个关键词，或清空筛选。</p>
+        </div>
+      </section>
+
+      <!-- —— 复习 —— -->
+      <section id="panel-review" class="fe-panel review-panel" hidden aria-label="复习">
+        <div id="review-home">
+          <div class="review-entries">
+            <button id="entry-due" class="review-entry" type="button">
+              <span class="entry-num" id="entry-due-num">0</span><span class="entry-label">今日到期</span>
+              <span class="entry-hint">含逾期，最该先复习</span>
+            </button>
+            <button id="entry-overdue" class="review-entry" type="button">
+              <span class="entry-num" id="entry-overdue-num">0</span><span class="entry-label">逾期</span>
+              <span class="entry-hint">到期日早于今天的词句</span>
+            </button>
+            <button id="entry-all" class="review-entry" type="button">
+              <span class="entry-num" id="entry-all-num">0</span><span class="entry-label">全部词句</span>
+              <span class="entry-hint">自由复习，不限到期日</span>
+            </button>
+          </div>
+          <div class="review-mode">
+            <p class="mode-caption">复习方式</p>
+            <div class="view-switch" role="tablist" aria-label="复习方式">
+              <button id="mode-flip" type="button" role="tab" aria-selected="true">翻卡回忆</button>
+              <button id="mode-spell" type="button" role="tab" aria-selected="false">拼写自测</button>
+            </div>
+            <p class="mode-hint" id="mode-hint">正面是词句与原句，先主动回忆，再翻面查看释义并反馈。</p>
+            <p class="review-stats" id="review-stats"></p>
+          </div>
+          <p id="review-empty-hint" class="fe-empty" hidden>
+            <span class="fe-empty-title">今天没有到期的词句</span><br>
+            可以从「全部词句」自由复习，或继续阅读收藏新词句。
+          </p>
+          <div class="review-rules">
+            <p class="mode-caption">间隔规则（可解释）</p>
+            <p class="rules-text">记住：间隔翻倍推进（1→2→4→7→15→30→60→120 天封顶）；模糊：保持当前间隔；忘记：回到 1 天后重来。新建词句当天到期。</p>
+          </div>
+        </div>
+        <div id="review-session" hidden>
+          <div class="session-head">
+            <button id="btn-session-exit" type="button" title="结束本次复习">结束</button>
+            <span id="session-progress" class="session-progress"></span>
+            <span id="session-mode-label" class="session-mode"></span>
+          </div>
+          <div id="session-card" class="session-card" tabindex="0">
+            <div id="card-front">
+              <p id="card-text" class="card-text"></p>
+              <p id="card-context" class="card-context"></p>
+              <div id="spell-area" hidden>
+                <label class="spell-label" for="spell-input">拼写回忆</label>
+                <input id="spell-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入对应的英文…">
+                <button id="btn-spell-check" type="button" class="primary">检查</button>
+              </div>
+              <button id="btn-reveal" type="button" class="primary reveal-btn">显示答案（空格）</button>
+            </div>
+            <div id="card-back" hidden>
+              <p id="card-text-back" class="card-text"></p>
+              <div id="card-answer" class="card-answer"></div>
+              <p id="card-note" class="card-note"></p>
+              <p id="spell-result" class="spell-result" hidden></p>
+              <div class="grade-row" role="group" aria-label="复习反馈">
+                <button id="grade-forgot" type="button" class="grade forgot">忘记 <kbd>1</kbd><small>明天再来</small></button>
+                <button id="grade-fuzzy" type="button" class="grade fuzzy">模糊 <kbd>2</kbd><small>保持间隔</small></button>
+                <button id="grade-remember" type="button" class="grade remember">记得 <kbd>3</kbd><small>间隔翻倍</small></button>
+              </div>
+              <p id="next-due-hint" class="reader-meta"></p>
+            </div>
+          </div>
+        </div>
+        <div id="review-done" hidden>
+          <div class="done-card">
+            <p class="fe-empty-title">本次复习完成 🎉</p>
+            <p id="done-summary" class="rules-text"></p>
+            <button id="btn-done-back" type="button" class="primary">返回复习首页</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- —— 回收站 —— -->
+      <section id="panel-trash" class="fe-panel" hidden aria-label="回收站">
+        <div class="trash-section">
+          <h3 class="trash-heading">文章与摘录</h3>
+          <div id="trash-articles" class="fe-list"></div>
+          <p id="trash-articles-empty" class="reader-meta">回收站中没有文章或摘录。</p>
+        </div>
+        <div class="trash-section">
+          <h3 class="trash-heading">词句</h3>
+          <div id="trash-items" class="fe-list"></div>
+          <p id="trash-items-empty" class="reader-meta">回收站中没有词句。</p>
+        </div>
+        <div class="trash-footer">
+          <button id="btn-purge-all" type="button" class="danger">清空回收站</button>
+          <span class="reader-meta">清空会同时删除相关词句的出处记录，不可恢复。</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- 选中浮动按钮：收藏词句 / 存为摘录 -->
+    <div id="select-buttons" hidden>
+      <button id="select-button" type="button">⭐ 收藏词句</button>
+      <button id="select-excerpt-button" type="button">✎ 存为摘录</button>
+    </div>
+
+    <!-- 点击单词弹出的释义卡（内置词典 + 缓存 + 模型补缺 + 本句义） -->
+    <div id="word-card" hidden role="dialog" aria-label="单词释义">
+      <div class="wc-head">
+        <span id="wc-word"></span><span id="wc-base" hidden></span>
+        <button id="wc-close" type="button" title="关闭（Esc）">×</button>
+      </div>
+      <div id="wc-dict-section" class="wc-section" hidden>
+        <p class="wc-section-label">词典释义 <span class="wc-src" id="wc-dict-src">内置词典</span></p>
+        <div id="wc-senses" class="wc-senses"></div>
+      </div>
+      <div id="wc-context-section" class="wc-section" hidden>
+        <p class="wc-section-label">本句义 <span class="wc-src">模型 · 当前句子</span></p>
+        <p id="wc-context-text" class="wc-sense"></p>
+      </div>
+      <p id="wc-missing" class="wc-missing" hidden></p>
+      <p id="wc-status" class="wc-status" hidden></p>
+      <div class="wc-actions">
+        <button id="wc-context-btn" type="button" hidden>查看本句义</button>
+        <button id="wc-collect" type="button">⭐ 收藏该词</button>
+      </div>
+    </div>
+
+    <!-- 文章对话框（新建 / 编辑，含排版与智能检查） -->
+    <dialog id="dlg-article" class="dialog" aria-labelledby="dlg-article-title">
+      <form method="dialog">
+        <h2 id="dlg-article-title">粘贴文章</h2>
+        <label class="field">标题<input id="article-title" type="text" maxlength="200" placeholder="留空则取正文首行"></label>
+        <label class="field">标签（用空格或逗号分隔）<input id="article-tags" type="text" placeholder="例如：VOA 生态"></label>
+        <div class="dialog-grid">
+          <label class="field">作者（可选）<input id="article-author" type="text" maxlength="120" placeholder="原创内容可填“原创学习短文”"></label>
+          <label class="field">作品 / 来源（可选）<input id="article-source" type="text" maxlength="200" placeholder="来源名称或改写说明"></label>
+        </div>
+        <label class="field">链接（可选）<input id="article-link" type="text" maxlength="500" placeholder="来源网页或资料链接"></label>
+        <label class="field grow">正文
+          <textarea id="article-text" rows="12" placeholder="粘贴英文文章正文…&#10;支持直接粘贴，或点击上方「导入文章文件」选择本地 TXT / Markdown。"></textarea>
+        </label>
+        <div id="article-tidy-mount"></div>
+        <p id="article-file-hint" class="dialog-note" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" id="article-cancel" class="plain">取消</button>
+          <button type="submit" value="ok" id="article-confirm" class="primary">保存文章</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- 摘录对话框（独立录入好句好段） -->
+    <dialog id="dlg-excerpt" class="dialog" aria-labelledby="dlg-excerpt-title">
+      <form method="dialog">
+        <h2 id="dlg-excerpt-title">录入摘录</h2>
+        <label class="field grow">正文（一句话或一段话，必填）
+          <textarea id="excerpt-text" rows="7" placeholder="把喜欢的那句话记下来…" maxlength="400000"></textarea>
+        </label>
+        <div class="dialog-grid">
+          <label class="field">标题（可选）<input id="excerpt-title" type="text" maxlength="200" placeholder="留空则取正文开头"></label>
+          <label class="field">标签<input id="excerpt-tags" type="text" placeholder="例如：名句 励志"></label>
+        </div>
+        <div class="dialog-grid">
+          <label class="field">作者（可选）<input id="excerpt-author" type="text" maxlength="120" placeholder="不确定就先留空"></label>
+          <label class="field">作品 / 来源（可选）<input id="excerpt-source" type="text" maxlength="200" placeholder="不确定就先留空"></label>
+        </div>
+        <label class="field">链接（可选）<input id="excerpt-link" type="text" maxlength="500" placeholder="来源网页或资料链接"></label>
+        <p id="excerpt-origin-note" class="dialog-note" hidden></p>
+        <div id="excerpt-tidy-mount"></div>
+        <div class="dialog-actions">
+          <button type="button" id="excerpt-cancel" class="plain">取消</button>
+          <button type="submit" value="ok" id="excerpt-confirm" class="primary">保存摘录</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- 词句对话框（收藏 / 编辑） -->
+    <dialog id="dlg-item" class="dialog" aria-labelledby="dlg-item-title">
+      <form method="dialog">
+        <h2 id="dlg-item-title">收藏词句</h2>
+        <label class="field">词句（单词 / 短语 / 句子）<input id="item-text" type="text" maxlength="500"></label>
+        <label class="field">释义（自行填写，可留空）<input id="item-meaning" type="text" maxlength="2000" placeholder="例如：n. 生态系统的平衡"></label>
+        <label class="field">译文 / 你的理解（可留空）<input id="item-translation" type="text" maxlength="2000" placeholder="用你自己的话解释这个用法"></label>
+        <label class="field">备注（可留空）<input id="item-note" type="text" maxlength="2000" placeholder="搭配、近义词、易错点…"></label>
+        <label class="field">标签<input id="item-tags" type="text" placeholder="例如：高频 词组"></label>
+        <label class="field">原句语境（自动截取，可修改）<textarea id="item-sentence" rows="3" maxlength="1000"></textarea></label>
+        <p id="item-source" class="dialog-note"></p>
+        <p id="item-duplicate" class="dialog-note warn" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" id="item-cancel" class="plain">取消</button>
+          <button type="button" id="item-force" class="plain" hidden>仍要收藏</button>
+          <button type="submit" value="ok" id="item-confirm" class="primary">收藏</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- 智能辅助开启说明 -->
+    <dialog id="dlg-smart-consent" class="dialog" aria-labelledby="dlg-smart-consent-title">
+      <h2 id="dlg-smart-consent-title">开启智能辅助？</h2>
+      <p class="dialog-note">开启后，整理完的文本会在输入稳定时发送给助手当前选择的模型（<b id="smart-consent-model"></b>），用于拼写、语法与表达建议；建议由你逐条决定是否采用。文本内容只作为待检查资料，不会被执行其中的指令。本地排版、词典与已缓存释义不需要联网。此选择会被记住，可随时在录入框中关闭。</p>
+      <div class="dialog-actions">
+        <button id="smart-consent-cancel" type="button" class="plain">暂不开启</button>
+        <button id="smart-consent-ok" type="button" class="primary">开启智能辅助</button>
+      </div>
+    </dialog>
+
+    <!-- 复习任务对话框 -->
+    <dialog id="dlg-task" class="dialog" aria-labelledby="dlg-task-title">
+      <form method="dialog">
+        <h2 id="dlg-task-title">添加学习任务</h2>
+        <p class="dialog-note">将保存到「学习计划」的收件箱视图，由学习计划统一管理。保存后会自动切换到学习计划。</p>
+        <label class="field">任务标题<input id="task-title" type="text" maxlength="200"></label>
+        <div class="dialog-grid">
+          <label class="field">优先级
+            <select id="task-priority">
+              <option value="0">P0 · 无标记</option>
+              <option value="1" selected>P1 · 重要（默认）</option>
+              <option value="2">P2 · 较高</option>
+              <option value="3">P3 · 紧急</option>
+            </select>
+          </label>
+          <label class="field">截止日期（可选）<input id="task-due" type="date"></label>
+        </div>
+        <label class="field">标签（可选）<input id="task-tags" type="text" placeholder="英语 阅读"></label>
+        <div class="dialog-actions">
+          <button type="button" id="task-cancel" class="plain">取消</button>
+          <button type="submit" value="ok" id="task-confirm" class="primary">确认并保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- 精选阅读仅展示离线目录；用户预览并确认后才导入学习库。 -->
+    <dialog id="dlg-reading-library" class="dialog reading-library-dialog" aria-labelledby="dlg-reading-library-title">
+      <h2 id="dlg-reading-library-title">精选阅读</h2>
+      <p class="dialog-note">原创学习文章与配套词句卡。难度为教学估计；来源用于核验事实，不代表官方译文或官方难度评级。</p>
+      <p class="dialog-note">浏览不写入学习库；点击「预览导入」核对内容，再由你确认加入阅读列表。再次导入会新增副本，不会自动跳过；也可继续用「导入备份」手动选择阅读包。</p>
+      <div id="reading-library-list" class="reading-library-list"></div>
+      <div class="dialog-actions"><button id="reading-library-close" type="button" class="plain">关闭</button></div>
+    </dialog>
+
+    <!-- 导入预览对话框 -->
+    <dialog id="dlg-import" class="dialog" aria-labelledby="dlg-import-title">
+      <h2 id="dlg-import-title">导入备份</h2>
+      <p id="import-summary" class="dialog-note"></p>
+      <p id="import-duplicates" class="dialog-note warn" hidden></p>
+      <ul id="import-titles" class="import-titles"></ul>
+      <p class="dialog-note warn">导入只新增内容，不会覆盖或删除现有文章、摘录与词句；编号冲突的内容会保存为新副本。</p>
+      <div class="dialog-actions">
+        <button id="import-cancel" type="button" class="plain">取消</button>
+        <button id="import-confirm" type="button" class="primary">确认导入</button>
+      </div>
+    </dialog>
+
+    <!-- 通用确认对话框 -->
+    <dialog id="dlg-confirm" class="dialog" aria-labelledby="dlg-confirm-title">
+      <h2 id="dlg-confirm-title">确认操作</h2>
+      <p id="confirm-message" class="dialog-note"></p>
+      <label id="confirm-option-row" class="check-row" hidden>
+        <input id="confirm-option" type="checkbox">
+        <span id="confirm-option-text"></span>
+      </label>
+      <div class="dialog-actions">
+        <button id="confirm-cancel" type="button" class="plain">取消</button>
+        <button id="confirm-ok" type="button" class="primary">确认</button>
+      </div>
+    </dialog>
+
+    <div id="toast" role="status" hidden></div>
+  </div>
+  <script src="./route.js" defer></script>
+  <script src="./content/reading-library.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

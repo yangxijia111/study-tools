@@ -1,0 +1,61 @@
+import {act,fireEvent,render,screen} from '@testing-library/react';
+import {beforeEach,expect,it,vi} from 'vitest';
+import {useStore} from 'zustand';
+import {MAX_RIEMANN_PARTITIONS} from '@/domain/integral';
+import {createLabStore} from '@/stores/lab-store';
+import {IntegralPanel} from './IntegralPanel';
+let store:ReturnType<typeof createLabStore>;
+vi.mock('@/stores/LabProvider',()=>({useLab:<T,>(selector:(state:ReturnType<typeof store.getState>)=>T)=>useStore(store,selector)}));
+beforeEach(()=>{
+ store=createLabStore();
+ const s=store.getState();s.draft('expression-1','x^2');s.commit('expression-1','x^2');s.integralTo({enabled:true});
+});
+it('切换取样、反向区间及开关保留设置',()=>{
+ render(<IntegralPanel/>);
+ expect(screen.getByLabelText('黎曼和')).toHaveTextContent('2.65625');
+ fireEvent.change(screen.getByLabelText('积分取样方式'),{target:{value:'left'}});expect(screen.getByLabelText('黎曼和')).toHaveTextContent('2.1875');
+ fireEvent.click(screen.getByText('交换积分方向'));expect(screen.getByLabelText('黎曼和')).toHaveTextContent('-2.1875');
+ act(()=>{store.getState().integralTo({enabled:false});});
+ act(()=>{store.getState().integralTo({enabled:true});});expect(store.getState().integral.a).toBe(2);
+});
+it('a、b、n 的数值输入即时更新积分与滑块，交换方向同步两个输入',()=>{
+ render(<IntegralPanel/>);
+ fireEvent.change(screen.getByRole('spinbutton',{name:'积分起点 a数值'}),{target:{value:'-1'}});
+ fireEvent.change(screen.getByRole('spinbutton',{name:'积分终点 b数值'}),{target:{value:'1'}});
+ fireEvent.change(screen.getByRole('spinbutton',{name:'积分分割数 n数值'}),{target:{value:'4'}});
+ expect(store.getState().integral).toMatchObject({a:-1,b:1,n:4});
+ expect(screen.getByLabelText('黎曼和')).toHaveTextContent('0.625');
+ expect(screen.getByRole('slider',{name:'积分起点 a'})).toHaveValue('-1');
+ expect(screen.getByRole('slider',{name:'积分终点 b'})).toHaveValue('1');
+ expect(screen.getByRole('slider',{name:'积分分割数 n'})).toHaveValue('4');
+ fireEvent.click(screen.getByText('交换积分方向'));
+ expect(screen.getByRole('spinbutton',{name:'积分起点 a数值'})).toHaveValue(1);
+ expect(screen.getByRole('spinbutton',{name:'积分终点 b数值'})).toHaveValue(-1);
+ expect(screen.getByLabelText('黎曼和')).toHaveTextContent('-0.625');
+});
+it('空起点不改变积分，失焦恢复；分割数提交为安全整数',()=>{
+ render(<IntegralPanel/>);
+ const a=screen.getByRole('spinbutton',{name:'积分起点 a数值'});
+ const n=screen.getByRole('spinbutton',{name:'积分分割数 n数值'});
+ const before=store.getState().integral;
+ fireEvent.focus(a);fireEvent.change(a,{target:{value:''}});
+ expect(a).toHaveValue(null);expect(store.getState().integral).toEqual(before);
+ fireEvent.blur(a);expect(a).toHaveValue(before.a);
+ fireEvent.change(n,{target:{value:'4.7'}});fireEvent.keyDown(n,{key:'Enter'});
+ expect(store.getState().integral.n).toBe(5);expect(n).toHaveValue(5);
+ fireEvent.change(n,{target:{value:'999999'}});fireEvent.blur(n);
+ expect(store.getState().integral.n).toBe(MAX_RIEMANN_PARTITIONS);
+ fireEvent.change(n,{target:{value:'0'}});fireEvent.blur(n);
+ expect(store.getState().integral.n).toBe(1);
+});
+it('外部重置及新课程数据替换同步数值框，拖动仍即时更新',()=>{
+ render(<IntegralPanel/>);
+ const a=screen.getByRole('spinbutton',{name:'积分起点 a数值'});
+ fireEvent.focus(a);fireEvent.change(a,{target:{value:''}});
+ act(()=>{store.getState().integralTo({a:-2,b:3,n:16});});
+ expect(a).toHaveValue(-2);
+ expect(screen.getByRole('spinbutton',{name:'积分终点 b数值'})).toHaveValue(3);
+ expect(screen.getByRole('spinbutton',{name:'积分分割数 n数值'})).toHaveValue(16);
+ fireEvent.change(screen.getByRole('slider',{name:'积分起点 a'}),{target:{value:'-1.5'}});
+ expect(a).toHaveValue(-1.5);expect(store.getState().integral.a).toBe(-1.5);
+});

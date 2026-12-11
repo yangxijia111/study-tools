@@ -1,0 +1,33 @@
+import {act,fireEvent,render,screen} from '@testing-library/react';
+import {beforeEach,expect,it,vi} from 'vitest';
+import {useStore} from 'zustand';
+import {createLabStore} from '@/stores/lab-store';
+import {DerivativePanel} from './DerivativePanel';
+let store:ReturnType<typeof createLabStore>;
+vi.mock('@/stores/LabProvider',()=>({useLab:<T,>(selector:(state:ReturnType<typeof store.getState>)=>T)=>useStore(store,selector)}));
+beforeEach(()=>{store=createLabStore();});
+it('数值输入观察点与实际接近距离，换侧后输入保留负方向',()=>{
+ const s=store.getState();s.draft('expression-1','x^2');s.commit('expression-1','x^2');s.derivativeTo({enabled:true});
+ render(<DerivativePanel/>);
+ fireEvent.change(screen.getByRole('spinbutton',{name:'观察点 x0数值'}),{target:{value:'2.25'}});
+ expect(store.getState().derivative.x0).toBe(2.25);
+ expect(screen.getByLabelText('切线斜率')).toHaveTextContent('4.5');
+ fireEvent.change(screen.getByRole('spinbutton',{name:'减小 Delta x数值'}),{target:{value:'0.02'}});
+ expect(store.getState().derivative.dx).toBeCloseTo(0.02);
+ fireEvent.click(screen.getByText('切换到左侧'));
+ expect(store.getState().derivative.dx).toBeCloseTo(-0.02);
+ fireEvent.change(screen.getByRole('spinbutton',{name:'减小 Delta x数值'}),{target:{value:'0.003'}});
+ expect(store.getState().derivative.dx).toBeCloseTo(-0.003);
+ fireEvent.change(screen.getByRole('slider',{name:'减小 Delta x'}),{target:{value:'4'}});
+ expect(store.getState().derivative.dx).toBeCloseTo(-0.0001);
+ expect(screen.getByRole('spinbutton',{name:'减小 Delta x数值'})).toHaveValue(0.0001);
+});
+it('开启实验显示斜率、切换方向和关闭后保留控制值',()=>{
+ const s=store.getState();s.draft('expression-1','x^2');s.commit('expression-1','x^2');s.derivativeTo({enabled:true});
+ render(<DerivativePanel/>);
+ expect(screen.getByLabelText('切线斜率')).toHaveTextContent('2');expect(screen.getByLabelText('割线斜率')).toHaveTextContent('3');
+ fireEvent.click(screen.getByText('切换到左侧'));expect(screen.getByLabelText('割线斜率')).toHaveTextContent('1');
+ act(()=>{store.getState().derivativeTo({enabled:false});});
+ act(()=>{store.getState().derivativeTo({enabled:true});});
+ expect(store.getState().derivative.dx).toBe(-1);
+});

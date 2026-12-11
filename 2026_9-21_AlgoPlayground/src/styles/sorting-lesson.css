@@ -1,0 +1,63 @@
+.sorting-lesson .editor-card .card-head {
+  flex-wrap: wrap;
+}
+
+.sorting-lesson-route {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  font-size: 13px;
+  color: var(--color-text-dim);
+}
+
+.sorting-lesson-route > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  text-decoration: none;
+}
+
+.sorting-lesson-route > a:hover {
+  text-decoration: underline;
+}
+
+.sorting-lesson-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin: 0 0 10px;
+  color: var(--color-text-dim);
+  font-size: 13px;
+}
+
+.sorting-lesson-prompt > strong {
+  color: var(--color-text);
+}
+
+.sorting-lesson-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sorting-lesson-next {
+  margin-inline-start: auto;
+}
+
+.sorting-lesson-next > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  text-decoration: none;
+}
+
+@media (max-width: 420px) {
+  .sorting-lesson .focus-toolbar-actions {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+}

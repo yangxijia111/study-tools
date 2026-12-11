@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" fill="none" role="img" aria-labelledby="fx-title fx-desc">
+  <title id="fx-title">词境漫游的狐狸向导</title>
+  <desc id="fx-desc">一只圆润微笑的橘色狐狸，戴着薄荷绿探险领巾，衬着浅奶油圆盘。</desc>
+  <defs>
+    <radialGradient id="fx-disc" cx="0.36" cy="0.25" r="0.85">
+      <stop stop-color="#fffbed"/><stop offset="1" stop-color="#f3ebd5"/>
+    </radialGradient>
+    <linearGradient id="fx-fur" x1="48" y1="45" x2="143" y2="153" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f5b169"/><stop offset="0.55" stop-color="#ed9854"/><stop offset="1" stop-color="#d97b49"/>
+    </linearGradient>
+    <linearGradient id="fx-ear" x1="47" y1="21" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e7995b"/><stop offset="1" stop-color="#cc764c"/>
+    </linearGradient>
+    <linearGradient id="fx-cream" x1="100" y1="93" x2="100" y2="159" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff9e9"/><stop offset="1" stop-color="#f5e8cd"/>
+    </linearGradient>
+    <linearGradient id="fx-scarf" x1="66" y1="147" x2="139" y2="177" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9bc99b"/><stop offset="0.5" stop-color="#7ab38a"/><stop offset="1" stop-color="#55967b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 圆盘之外保持透明，柔软的轮廓便于在小尺寸头像中辨识。 -->
+  <circle cx="100" cy="100" r="93" fill="url(#fx-disc)"/>
+  <path d="M24 80A79 79 0 0 1 38 53m119 101q-9 11-21 17" stroke="#fffdf3" stroke-width="3" stroke-linecap="round"/>
+  <path d="M24 117c0 5 1 6 6 7-5 0-6 2-6 7 0-5-2-7-6-7 4-1 6-2 6-7Zm150-48c0 5 1 6 5 7-4 0-5 2-5 6 0-4-1-6-5-6 4-1 5-2 5-7Z" fill="#dbcc95"/>
+  <circle cx="32" cy="143" r="2" fill="#c7d7ac"/><circle cx="169" cy="105" r="2.2" fill="#c7d7ac"/>
+  <ellipse cx="101" cy="182" rx="48" ry="8" fill="#b7bb8d" opacity="0.2"/>
+
+  <!-- 耳尖与身体先绘制，使围巾自然环绕颈部。 -->
+  <path d="M53 81C44 64 40 36 47 20c1-3 4-4 7-2 16 5 30 18 36 35Z" fill="url(#fx-ear)" stroke="#43644a" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M147 81c9-17 13-45 6-61-1-3-4-4-7-2-16 5-30 18-36 35Z" fill="#e3965d" stroke="#43644a" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M54 62c-5-12-7-25-3-34 10 5 20 13 24 23Z" fill="#fbe3c2"/>
+  <path d="M146 62c5-12 7-25 3-34-10 5-20 13-24 23Z" fill="#fbe3c2"/>
+  <path d="M58 54q-6-13-5-19 10 8 15 15Zm84 0q6-13 5-19-10 8-15 15Z" fill="#eca58d"/>
+  <path d="M70 150q30-18 60 0c7 10 12 23 10 31-20 13-58 13-79 0-1-10 3-22 9-31Z" fill="url(#fx-fur)" stroke="#43644a" stroke-width="2.2"/>
+  <path d="M83 154q18-8 36 0l8 29q-26 8-51-1Z" fill="#f9ebce"/>
+  <path d="M65 145q35 13 71-1l6 17c-8 13-23 16-39 18-15-2-30-7-42-17Z" fill="url(#fx-scarf)" stroke="#43644a" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M69 153q28 12 55 5m-51 8q12 6 24 7" stroke="#b6d6a5" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="m135 161 17 10 5 15-12-5-7 10-10-24Z" fill="#78af89" stroke="#43644a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="m137 168 10 11m-14-10 6 12" stroke="#b7d6a5" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M128 153q11-3 15 6 1 9-10 12-10-4-9-11Z" fill="#93bf92" stroke="#43644a" stroke-width="2"/>
+  <path d="m130 157 6 8" stroke="#c6dda9" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- 双颊收成柔软的奶油色毛尖，鼻梁保留狐狸的橘色楔形。 -->
+  <path d="M100 48c-22-6-45 5-51 25-6 8-9 18-9 28l-5 10 8 2-6 8 11 2c9 17 29 31 52 35 23-4 43-18 52-35l11-2-6-8 8-2-5-10c0-10-3-20-9-28-6-20-29-31-51-25Z" fill="url(#fx-fur)" stroke="#43644a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 80C59 63 76 57 88 59m28 0q15 0 26 15" stroke="#f9c785" stroke-width="4" stroke-linecap="round"/>
+  <path d="m91 55 9 10 6-10m-9 11 4 7" stroke="#d5834d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 100c10-1 13-13 25-13 15 0 23 17 31 25 8-8 16-25 31-25 12 0 15 12 25 13l-6 12 7 3-8 5 4 3c-11 17-28 27-53 33-25-6-42-16-53-33l4-3-8-5 7-3Z" fill="url(#fx-cream)"/>
+  <path d="M51 127q15 18 40 23m18 0q26-7 40-23" stroke="#ead8b9" stroke-width="2" stroke-linecap="round"/>
+  <path d="M64 91q8-6 15-1m42 0q7-5 15 1" stroke="#8d673e" stroke-width="2.2" stroke-linecap="round"/>
+  <ellipse cx="74" cy="108" rx="5.1" ry="7.6" fill="#365643"/>
+  <ellipse cx="126" cy="108" rx="5.1" ry="7.6" fill="#365643"/>
+  <ellipse cx="72.5" cy="105.5" rx="1.6" ry="2.1" fill="#fffdf2"/>
+  <ellipse cx="124.5" cy="105.5" rx="1.6" ry="2.1" fill="#fffdf2"/>
+  <ellipse cx="59" cy="120" rx="6.4" ry="3.8" fill="#efb29a" opacity="0.65"/>
+  <ellipse cx="141" cy="120" rx="6.4" ry="3.8" fill="#efb29a" opacity="0.65"/>
+  <path d="M93 120q7-4 14 0c3 2 0 5-2 7l-4 3q-1 1-3-1l-5-5q-2-2 0-4Z" fill="#365643"/>
+  <path d="M97 121q3-1 6 0" stroke="#71917b" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M100 130v4m-12-1q6 8 12 1 6 7 12-1" stroke="#42604a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m57 131 5 2m76 0 5-2" stroke="#d8c8a9" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

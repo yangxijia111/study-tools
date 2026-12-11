@@ -1,0 +1,48 @@
+/* Scoped experiment controls: retain the shared glass theme and native labels. */
+.lab-page.lab-refined .lab-ops { display: block; padding: 12px; }
+.lab-refined .lab-ops-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; padding: 1px 3px 11px; }
+.lab-refined .lab-ops-heading > div { display: flex; align-items: center; gap: 10px; }
+.lab-refined .lab-ops-heading strong { color: var(--text); font-size: 13px; }
+.lab-refined .lab-ops-heading span, .lab-refined .lab-ops-heading p { color: var(--text-dim); font-size: 11px; margin: 0; }
+.lab-refined .lab-ops-heading kbd { padding: 2px 4px; border: 1px solid var(--border); border-radius: 4px; font-size: 10px; }
+.lab-refined .lab-operation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 8px; }
+.lab-page.lab-refined .lab-op { position: relative; display: flex; align-items: stretch; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; padding: 9px 11px; border: 1px solid color-mix(in srgb, var(--border) 75%, transparent); background: color-mix(in srgb, var(--bg-panel-2) 70%, transparent); border-radius: 11px; transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+.lab-page.lab-refined .lab-op:hover, .lab-page.lab-refined .lab-op:focus-within { border-color: color-mix(in srgb, var(--accent) 60%, var(--border)); background: color-mix(in srgb, var(--accent) 7%, var(--bg-panel-2)); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--accent) 16%, transparent); }
+.lab-page.lab-refined .lab-op-recent { border-color: color-mix(in srgb, var(--accent) 65%, var(--border)); }
+.lab-refined .lab-op .lab-op-trigger { position: relative; display: flex; align-items: baseline; flex-wrap: wrap; justify-content: flex-start; gap: 3px 7px; width: 100%; min-height: 24px; padding: 1px 17px 2px 0; text-align: left; background: none; border: none; box-shadow: none; }
+.lab-refined .lab-op-name { color: var(--text); font-size: 12px; font-weight: 650; line-height: 1.5; overflow-wrap: anywhere; }
+.lab-refined .lab-op-signature { color: var(--accent); font-family: var(--mono); font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+.lab-refined .lab-op-arrow { position: absolute; right: 0; top: 1px; color: var(--accent); opacity: .55; transition: transform 180ms ease, opacity 180ms ease; }
+.lab-refined .lab-op-trigger:hover .lab-op-arrow, .lab-refined .lab-op-trigger:focus-visible .lab-op-arrow { transform: translate(2px, -2px); opacity: 1; }
+.lab-refined .lab-op-params { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; }
+.lab-refined .lab-param { min-width: 0; flex: 1 1 auto; justify-content: space-between; gap: 5px; font-size: 10px; }
+.lab-refined .lab-param input { width: 58px; min-width: 44px; min-height: 26px; padding: 4px 6px; border-radius: 6px; }
+.lab-refined .lab-param-text { flex-basis: 100%; }
+.lab-refined .lab-param-text input { flex: 1; width: 90px; }
+.lab-refined .lab-op-recent-tag { align-self: flex-start; color: var(--accent); font-size: 9px; line-height: 1; }
+.lab-refined .lab-init:focus-within { border-color: var(--accent); }
+.viz-shell .playback-bar.pb-refined { gap: 9px 14px; padding: 10px 13px; }
+.pb-refined .pb-progress { flex: 1 1 170px; min-width: 130px; }
+.pb-refined .pb-count strong { color: var(--text); font-size: 14px; font-weight: 650; }
+.pb-refined .pb-progress input { min-width: 60px; }
+.pb-refined .pb-speed { padding: 3px; border: 1px solid var(--border); border-radius: 9px; background: color-mix(in srgb, var(--bg) 40%, transparent); }
+.pb-refined .pb-speed-btn { padding: 4px 6px; border-color: transparent; }
+.pb-refined .pb-speed-btn.active { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.pb-refined .pb-desc { display: flex; flex-direction: row; flex: 1 1 100%; align-items: flex-start; gap: 11px; min-width: 0; max-height: none; overflow: visible; border-top: 1px solid var(--border); padding-top: 9px; }
+.pb-refined .pb-status { display: inline-flex; align-items: center; flex: none; gap: 5px; border: 1px solid var(--border); border-radius: 20px; padding: 3px 8px; color: var(--text-dim); font-size: 10px; line-height: 1.4; }
+.pb-refined .pb-status::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.pb-refined .pb-status.is-playing { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); background: var(--accent-soft); }
+.pb-refined .pb-status.is-complete { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
+.pb-refined .pb-desc.error .pb-status { color: var(--danger); }
+.pb-refined .pb-step-copy { min-width: 0; display: flex; flex-direction: column; gap: 3px; color: var(--text-dim); line-height: 1.6; font-size: 12px; overflow-wrap: anywhere; }
+.pb-refined .pb-step-copy strong { color: var(--text); font-size: 12px; }
+.pb-refined .pb-desc.error .pb-step-copy strong { color: var(--danger); }
+@media (max-width: 700px) {
+  .lab-page.lab-refined .lab-ops { padding: 10px; }
+  .lab-refined .lab-operation-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+  .pb-refined .pb-speed { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-page.lab-refined .lab-op, .lab-refined .lab-op-arrow { transition: none; }
+  .lab-refined .lab-op-trigger:hover .lab-op-arrow, .lab-refined .lab-op-trigger:focus-visible .lab-op-arrow { transform: none; }
+}

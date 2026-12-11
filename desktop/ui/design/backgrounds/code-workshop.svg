@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600" fill="none">
+  <defs>
+    <radialGradient id="halo"><stop stop-color="#cc9650" stop-opacity=".26"/><stop offset="1" stop-color="#cc9650" stop-opacity="0"/></radialGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3f3b39" stop-opacity=".85"/><stop offset="1" stop-color="#111d31" stop-opacity=".9"/></linearGradient>
+  </defs>
+  <ellipse cx="1230" cy="290" rx="450" ry="310" fill="url(#halo)"/>
+  <g transform="translate(970 117) rotate(-5 240 160)">
+    <rect x="17" y="19" width="466" height="294" rx="17" fill="#111c2b" stroke="#a8906d" stroke-opacity=".3"/>
+    <rect width="466" height="294" rx="17" fill="url(#screen)" stroke="#d8b582" stroke-opacity=".7"/>
+    <path d="M0 43H466M52 43V294" stroke="#d6b98f" stroke-opacity=".25"/>
+    <g fill="#e7bf83" fill-opacity=".6"><circle cx="23" cy="22" r="4"/><circle cx="40" cy="22" r="4"/><circle cx="57" cy="22" r="4"/></g>
+    <g stroke-linecap="round" stroke-width="6"><path d="M81 79H126M140 79H214M100 108H153M168 108H265M100 137H132M147 137H240M81 196H129M145 196H223M100 225H160M81 254H112" stroke="#a4b1ca" stroke-opacity=".5"/><path d="M100 166H179M195 166H249M176 225H238" stroke="#e2bb80" stroke-opacity=".8"/></g>
+    <g fill="#c4ab8a" fill-opacity=".5"><circle cx="28" cy="79" r="2"/><circle cx="28" cy="108" r="2"/><circle cx="28" cy="137" r="2"/><circle cx="28" cy="166" r="2"/><circle cx="28" cy="196" r="2"/><circle cx="28" cy="225" r="2"/><circle cx="28" cy="254" r="2"/></g>
+    <path d="M336 113L305 144L336 175M392 113L423 144L392 175M377 97L351 192" stroke="#f3cb92" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+    <path d="M308 224H421M308 244H382" stroke="#c9b491" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <rect x="1103" y="409" width="353" height="68" rx="12" fill="#172a32" stroke="#b9d3ad" stroke-opacity=".5"/>
+  <path d="M1126 433L1136 443L1126 453M1151 454H1167" stroke="#e4c18d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1202 439H1352M1202 453H1292" stroke="#a9cfb5" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="1419" cy="443" r="15" fill="#94d8b1" fill-opacity=".1" stroke="#94d8b1" stroke-opacity=".65"/>
+  <path d="M1411 443L1417 449L1427 436" stroke="#bce8c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="title desc">
+  <title id="title">学习机器人</title>
+  <desc id="desc">原创几何图形：暖白圆形机身、绿色显示屏、橙色提示灯与两个滚轮。</desc>
+  <ellipse cx="500" cy="921" rx="235" ry="28" fill="#12382e" opacity=".13"/>
+  <rect x="367" y="822" width="90" height="98" rx="40" fill="#234b40"/>
+  <rect x="543" y="822" width="90" height="98" rx="40" fill="#234b40"/>
+  <path d="M500 150v-40" stroke="#234b40" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="500" cy="87" r="32" fill="#ed9b39"/>
+  <rect x="165" y="470" width="98" height="196" rx="49" fill="#65ad8f"/>
+  <rect x="737" y="470" width="98" height="196" rx="49" fill="#65ad8f"/>
+  <circle cx="500" cy="514" r="335" fill="#fff4db" stroke="#234b40" stroke-width="18"/>
+  <rect x="275" y="345" width="450" height="255" rx="105" fill="#173d31"/>
+  <rect x="360" y="427" width="55" height="76" rx="27" fill="#b2f2be"/>
+  <rect x="585" y="427" width="55" height="76" rx="27" fill="#b2f2be"/>
+  <path d="M466 535q34 28 68 0" fill="none" stroke="#b2f2be" stroke-width="14" stroke-linecap="round"/>
+  <rect x="379" y="681" width="242" height="93" rx="24" fill="#65ad8f"/>
+  <path d="M411 706h60q18 0 29 13 11-13 29-13h60v42h-60q-18 0-29 12-11-12-29-12h-60z" fill="#fff4db"/>
+  <path d="M500 719v41" stroke="#234b40" stroke-width="7"/>
+</svg>

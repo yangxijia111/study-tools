@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/MerZlin/dsh-pet-indesktop",
+  "revision": "34d810b1eadd98d00e7cb9b3b51428a45b5bf03e",
+  "license": "MIT",
+  "sourceDirectory": "vendor/dsh-pet-indesktop",
+  "excluded": ["assets/characters", "assets/big_blue_fat_fish", "android", "docs/screenshots"],
+  "integration": "Original PySide6 application with workspace-scoped bootstrap and static Agnes fallback"
+}

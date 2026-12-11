@@ -1,0 +1,42 @@
+import {expect,test} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+test('超长公式不会破坏刷新恢复，缩短后继续自动保存',async({page})=>{
+ await page.goto('/lab');const field=page.locator('math-field').first();await expect(field).toBeVisible();
+ const edit=async(value:string):Promise<void>=>{await field.evaluate((el,value)=>{
+  (el as HTMLElement&{value:string}).value=value;el.dispatchEvent(new Event('input',{bubbles:true}));
+ },value);};
+ const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mathviz.snapshot.v1')??'null')?.expressions[0]?.rawLatex);
+ await edit('x^2');await expect.poll(saved).toBe('x^2');
+ await edit('x'.repeat(2100));await expect(page.getByText(/公式草稿过长，暂未保存/)).toBeVisible();
+ expect(await saved()).toBe('x^2');
+ await edit('x+1');await expect.poll(saved).toBe('x+1');
+ await expect(page.getByText(/公式草稿过长，暂未保存/)).toHaveCount(0);
+ await edit('x'.repeat(2100));await expect(page.getByText(/公式草稿过长，暂未保存/)).toBeVisible();
+ await page.reload();await expect(field).toBeVisible();
+ await expect.poll(()=>field.evaluate(el=>(el as HTMLElement&{value:string}).value)).toBe('x+1');
+ await expect(page.locator('[data-expression-id]')).toHaveCount(1);
+});
+test('参数范围校验、重新解析及刷新保留，无障碍扫描',async({page},info)=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/lab');
+ const field=page.locator('math-field').first();await expect(field).toBeVisible();
+ await field.evaluate(el=>{(el as HTMLElement&{value:string}).value='a x';el.dispatchEvent(new Event('input',{bubbles:true}));});
+ await expect(page.locator('[data-expression-id]')).toHaveCount(1);
+ await page.getByText('a · 范围设置').click();
+ await page.getByLabel('最小值',{exact:true}).fill('6');await page.getByRole('button',{name:'应用范围'}).click();
+ await expect(page.getByText('最小值必须小于最大值，且范围必须为有限数值。')).toBeVisible();
+ await page.getByLabel('最小值',{exact:true}).fill('2');
+ await page.getByLabel('最大值',{exact:true}).fill('8');
+ await page.getByLabel('步长',{exact:true}).fill('0.5');
+ await page.getByRole('button',{name:'应用范围'}).click();
+ const slider=page.getByRole('slider',{name:'参数 a',exact:true});await expect(slider).toHaveValue('2');await slider.fill('3.5');
+ await field.evaluate(el=>{(el as HTMLElement&{value:string}).value='a x^2';el.dispatchEvent(new Event('input',{bubbles:true}));});
+ await expect(page.getByText('范围已更新，当前值已对齐步长。')).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>JSON.stringify(localStorage))).toContain('a x^2');
+ await page.reload();await expect(slider).toHaveValue('3.5');await expect(slider).toHaveAttribute('min','2');await expect(slider).toHaveAttribute('step','0.5');
+ await page.getByText('a · 范围设置').click();
+ const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+ expect(result.violations).toEqual([]);
+ expect(errors).toEqual([]);
+ await page.screenshot({path:info.outputPath('acceptance.png'),fullPage:true});
+});

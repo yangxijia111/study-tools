@@ -1,0 +1,81 @@
+/* Applied by the host to every module document, including later route loads.
+   Only surfaces change alpha; text, charts and images retain their own opacity. */
+html[data-workbench-page] {
+  --workbench-ui-alpha: .8;
+  --workbench-ui-percent: 80%;
+  --workbench-page-base: var(--suite-page);
+  --workbench-panel-base: var(--suite-panel);
+  background: transparent !important;
+}
+html[data-workbench-page] body {
+  min-height: 100vh;
+  font-family: var(--suite-font);
+  background: color-mix(in srgb, var(--workbench-page-base) var(--workbench-ui-percent), transparent) !important;
+}
+html[data-workbench-page] :is(#root,#app,.app,.app-shell,.app-layout,.main-area,.app-main,.content,.main-content,.notes-app,.notes-layout,.fe-app,.fe-panel,.po-app,.po-main,.lab-shell,.space-lab) {
+  background: transparent !important;
+}
+html[data-workbench-page] :is(.sidebar,.app-header,.topbar,.bottombar,.player-bar,.playback-bar,.notes-topbar,.notes-side,.fe-topbar,.fe-tabs,.po-topbar,.editor-heading,.editor-toolbar,.panel-title,.lab-sidebar) {
+  background-color: color-mix(in srgb, var(--workbench-panel-base) var(--workbench-ui-percent), transparent) !important;
+}
+html[data-workbench-page] :is(.card,.panel,.panel-card,.home-card,.chapter-card,.ds-card,.filter-bar,.problem-item,.editor-wrap,.lab-ops,.coding-list,.notes-editor,.note-item,.note-preview,.fe-reader,.fe-reading,.fe-article,.fe-card,.fe-sidebar,.po-card,.po-stat,.po-recall-card,.po-material-text,.po-hint-level,.native-input,.cm-editor,.cm-scroller,.cm-gutters,.monaco-editor,.monaco-editor-background,.overflow-guard,.explore-launcher,.exploration-card,.explore-dialog,.control-panel,.controls-panel,.lesson-panel,.formula-panel,.workbench-note,.task-card,.reminder-card-item,.membership-card,.goal-card) {
+  background-color: color-mix(in srgb, var(--workbench-panel-base) var(--workbench-ui-percent), transparent) !important;
+}
+html[data-workbench-page] :is(textarea,input[type='text'],input[type='search'],input[type='number'],.note-editor-body,.fe-reader-body,.po-order-item) {
+  background-color: color-mix(in srgb, var(--suite-input) var(--workbench-ui-percent), transparent) !important;
+}
+html[data-workbench-page='notes'] .note-item[aria-current='true'] {
+  background-color: color-mix(in srgb, var(--suite-selected) var(--workbench-ui-percent), transparent) !important;
+}
+html[data-workbench-page='c-library'] :is(.top,#library-navigation,.reader-bar) {
+  background-color: color-mix(in srgb, var(--workbench-panel-base) var(--workbench-ui-percent), transparent) !important;
+}
+html[data-workbench-page] :is(.sidebar,.app-header,.topbar,.bottombar,.notes-topbar,.notes-side,.fe-topbar,.po-topbar,.lab-sidebar) {
+  background-image: none !important;
+}
+html[data-workbench-page] :is(button,input,select,textarea,a,[tabindex]):focus-visible {
+  outline-color: var(--suite-focus) !important;
+}
+html[data-workbench-page] :is(.theme-toggle,.theme-switch,#btn-toggle-theme,#btn-toggle-theme-sidebar,[data-standalone-appearance]) {
+  display: none !important;
+}
+html[data-workbench-page='math'] .app-header { color: var(--suite-text); }
+html[data-workbench-page='math'] :is(.learning-catalog,.lesson-card,.space-lesson-card,.workspace > aside,.formula-card,.lesson-readouts,.lesson-guide,.graph-panel,.graph-toolbar,.graph-overlay,.graph-empty,.graph-readout,.viewport-readout,.math-keyboard,.space-learning-guide,.space-observation-card,.space-layout section,.explore-launcher,.exploration-card,.explore-dialog) {
+  background-color: color-mix(in srgb, var(--workbench-panel-base) var(--workbench-ui-percent), transparent) !important;
+}
+
+/* Atelier polish across all embedded modules: hairline borders, subtle elevation, slim scrollbars. */
+html[data-suite-skin] ::selection {
+  background: color-mix(in srgb, var(--suite-solid) 28%, transparent);
+  color: var(--suite-text);
+}
+html[data-suite-skin] * {
+  scrollbar-width: auto !important;
+}
+html[data-suite-skin] ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+html[data-suite-skin] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+html[data-suite-skin] ::-webkit-scrollbar-thumb {
+  background: var(--suite-line-strong, rgba(160, 175, 200, 0.24));
+  border-radius: 999px;
+}
+html[data-suite-skin] ::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--suite-muted) 55%, transparent);
+}
+html[data-workbench-page] :is(.card,.panel,.panel-card,.home-card,.chapter-card,.ds-card,.filter-bar,.problem-item,.editor-wrap,.lab-ops,.coding-list,.notes-editor,.note-item,.note-preview,.fe-reader,.fe-reading,.fe-article,.fe-card,.fe-sidebar,.po-card,.po-stat,.po-recall-card,.po-material-text,.po-hint-level,.explore-launcher,.exploration-card,.explore-dialog,.control-panel,.controls-panel,.lesson-panel,.formula-panel,.workbench-note,.task-card,.reminder-card-item,.membership-card,.goal-card) {
+  border-radius: var(--suite-panel-radius) !important;
+  border-color: var(--suite-line) !important;
+  box-shadow: var(--suite-shadow);
+}
+html[data-workbench-page] :is(button,a,.nav-item,.sidebar-link,.problem-item,.note-item,.task-card) {
+  transition: background-color 150ms cubic-bezier(.2,.75,.25,1), border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-workbench-page] :is(button,a,.nav-item,.sidebar-link,.problem-item,.note-item,.task-card) {
+    transition: none !important;
+  }
+}

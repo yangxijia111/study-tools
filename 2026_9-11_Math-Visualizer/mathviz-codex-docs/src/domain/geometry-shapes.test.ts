@@ -1,0 +1,6 @@
+import {expect,it} from 'vitest';
+import {createLabStore} from '@/stores/lab-store';
+import {parseGeometry} from './geometry';
+import {snapshot,migrateSnapshot,restore} from '@/stores/persistence';
+it('圆、向量依赖与旧版本兼容',()=>{const store=createLabStore(),s=store.getState();expect(s.geometryAddCircle('geo-p1','geo-p2')).toBeNull();expect(s.geometryAddCircle('geo-p1','geo-p2')).toBeTruthy();expect(s.geometryAddLine('geo-p1','geo-p2','vector')).toBeNull();const target=createLabStore();restore(target,migrateSnapshot(JSON.parse(JSON.stringify(snapshot(store.getState()))))!);expect(target.getState().geometry).toEqual(store.getState().geometry);const legacy={...store.getState().geometry,circles:undefined};expect(parseGeometry(legacy)?.circles).toEqual([]);expect(parseGeometry({...legacy,circles:null})).toBeNull();s.geometryRemove('geo-p1');expect(store.getState().geometry.circles).toHaveLength(0);expect(store.getState().geometry.lines).toHaveLength(0);});
+it('圆拒绝非法依赖、零半径、超额对象',()=>{const store=createLabStore(),s=store.getState();expect(s.geometryAddCircle('missing','geo-p2')).toBeTruthy();s.geometryMove('geo-p1',2,3);expect(s.geometryAddCircle('geo-p1','geo-p2')).toBeTruthy();expect(parseGeometry({...s.geometry,circles:Array(21).fill({})})).toBeNull();});

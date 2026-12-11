@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173e43">
+  <meta name="description" content="和机械伙伴小栈探索八个城区，亲手调整数据结构、修桥开路、寻找二十四只宝箱，建设自己的维护员基地。">
+  <title>重启数据城 · 数据结构探索冒险</title>
+  <link rel="icon" href="assets/city-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/adventure.css">
+  <!-- 本地经典脚本按依赖加载，探索与训练使用各自的界面引擎。 -->
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/core/daily.js"></script>
+  <script defer src="js/core/progress.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/art.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/games/array.js"></script>
+  <script defer src="js/games/linkedlist.js"></script>
+  <script defer src="js/games/stack.js"></script>
+  <script defer src="js/games/queue.js"></script>
+  <script defer src="js/games/tree.js"></script>
+  <script defer src="js/games/graph.js"></script>
+  <script defer src="js/games/hash.js"></script>
+  <script defer src="js/games/heap.js"></script>
+  <script defer src="js/adventure/facilities.js"></script>
+  <script defer src="js/adventure/content.js"></script>
+  <script defer src="js/adventure/world.js"></script>
+  <script defer src="js/adventure/store.js"></script>
+  <script defer src="js/adventure/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#world-viewport">进入探索街区</a>
+  <div class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="重启数据城，当前探索页面"><span class="brand-mark" aria-hidden="true">栈</span><span>重启数据城<small>维护员的城市冒险</small></span></a>
+      <div class="player-hud" aria-label="维护员成长">
+        <div class="player-info"><strong id="player-level">Lv. 1</strong><span id="player-rank">见习维护员</span></div>
+        <div class="xp-track" role="progressbar" aria-label="当前等级经验进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="xp-fill"></span></div>
+      </div>
+      <div class="wallet"><span><i class="coin-icon" aria-hidden="true"></i><strong id="player-coins">0</strong><small>数据币</small></span><span><i class="score-icon" aria-hidden="true">✦</i><strong id="player-score">0</strong><small>探索积分</small></span></div>
+      <nav class="topnav" aria-label="冒险菜单">
+        <button type="button" data-action="map" aria-label="城市地图" title="城市地图"><span aria-hidden="true">▦</span><small>地图</small></button>
+        <button type="button" data-action="bag" aria-label="背包与伙伴" title="背包与伙伴"><span aria-hidden="true">▣</span><small>背包</small></button>
+        <button type="button" data-action="camp" aria-label="基地建设" title="基地建设"><span aria-hidden="true">⌂</span><small>基地</small></button>
+        <button type="button" data-action="journal" aria-label="维护日志" title="维护日志"><span aria-hidden="true">▤</span><small>日志</small></button>
+        <button type="button" data-action="settings" aria-label="游戏设置" title="游戏设置"><span aria-hidden="true">⚙</span><small>设置</small></button>
+      </nav>
+    </header>
+    <main id="main-content" class="adventure-main">
+      <section id="world-viewport" class="world-viewport" tabindex="0" aria-label="城市探索。方向键或WASD移动，E交互；也可点击地面寻路。" aria-describedby="movement-help">
+        <div class="world-grid" aria-hidden="true"></div>
+        <div id="world-scene" class="world-scene">
+          <div id="terrain-layer" class="world-layer" aria-hidden="true"></div>
+          <div id="gate-layer" class="world-layer" aria-hidden="true"></div>
+          <div id="decor-layer" class="world-layer" aria-hidden="true"></div>
+          <div id="entity-layer" class="world-layer"></div>
+          <div id="player" class="player" aria-hidden="true"><span class="sprite sprite--explorer"></span><span class="player-pointer"></span></div>
+          <div id="companion" class="companion" aria-hidden="true"><span class="sprite sprite--companion companion-look"></span></div>
+          <div id="fog-layer" class="world-layer" aria-hidden="true"></div>
+        </div>
+        <div class="scene-vignette" aria-hidden="true"></div>
+      </section>
+      <section class="district-card" aria-label="当前城区与目标">
+        <div class="eyebrow"><span class="live-dot"></span>城市复苏计划 <span id="district-index">01 / 08</span></div>
+        <h1 id="district-name">仓库调度</h1><p id="district-subtitle">从一座桥开始，让城市重新流动。</p>
+        <div class="quest"><span class="quest-symbol" aria-hidden="true">!</span><div><strong id="quest-title">寻找铺板台</strong><p id="quest-body">沿着街道走近装置，看看断桥缺少什么。</p></div></div>
+        <div class="district-progress"><span id="facility-count">0 / 24 修复</span><span id="chest-count">0 / 24 宝箱</span></div>
+      </section>
+      <aside class="minimap" aria-label="当前城区小地图"><div><strong>街区缩影</strong><span id="explored-label">探索 0%</span></div><svg id="minimap-svg" viewBox="0 0 280 200" role="img" aria-label="已探索街道与当前位置"></svg><p id="radar-text"></p></aside>
+      <aside id="companion-message" class="companion-message"><span class="sprite sprite--companion companion-look" aria-hidden="true"></span><div><strong>小栈 · 你的机械伙伴</strong><p id="companion-text">先去铺板台看看。每一次调整，都能让这座城市发生变化。</p></div></aside>
+      <div id="interaction-bar" class="interaction-bar" hidden><div><small>就在你身旁</small><strong id="interaction-name"></strong></div><button type="button" data-action="interact"><kbd>E</kbd><span id="interaction-verb">交互</span></button></div>
+      <div class="touch-controls" aria-label="方向控制"><button type="button" data-move="up" aria-label="向上移动">▲</button><button type="button" data-move="left" aria-label="向左移动">◀</button><button type="button" data-move="down" aria-label="向下移动">▼</button><button type="button" data-move="right" aria-label="向右移动">▶</button></div>
+      <details class="nearby"><summary>附近可交互对象</summary><div id="nearby-list"></div></details>
+      <p id="movement-help" class="movement-help"><kbd>W A S D</kbd> / 方向键移动 <span>·</span> <kbd>E</kbd> 互动 <span>·</span> 点地面寻路</p>
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    </main>
+    <footer class="statusbar"><span class="status-light" aria-hidden="true"></span><span id="save-status">正在读取维护员档案…</span><a href="practice.html">进入训练中心 ↗</a></footer>
+  </div>
+  <div id="panel-root"></div>
+  <div id="particles" class="particles" aria-hidden="true"></div>
+  <p id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+  <noscript><div class="noscript">启用 JavaScript 即可开始探索。游戏无需账号，可离线游玩。</div></noscript>
+</body>
+</html>

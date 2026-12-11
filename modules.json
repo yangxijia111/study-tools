@@ -1,0 +1,191 @@
+[
+  {
+    "id": "algorithms",
+    "subject": "编程",
+    "name": "算法动画",
+    "original": "AlgoPlayground",
+    "directory": "2026_9-21_AlgoPlayground",
+    "entry": "out-suite/index.html",
+    "symbol": "↗",
+    "color": "#97b5ff",
+    "description": "用动画理解算法，预测下一步，再用挑战检验理解。",
+    "features": ["排序与查找", "树、图与动态规划", "单步回看与多算法比较", "测验、挑战与学习记录"],
+    "shortcuts": [
+      { "label": "学习路线", "route": "/learn" },
+      { "label": "排序动画", "route": "/sorting/bubble-sort" },
+      { "label": "算法挑战", "route": "/challenges" },
+      { "label": "学习进度", "route": "/progress" }
+    ]
+  },
+  {
+    "id": "c-visualizer",
+    "subject": "编程",
+    "name": "C 执行可视化",
+    "original": "C Visualizer",
+    "directory": "2026_9-21_C-Visualizer",
+    "entry": "out-suite/index.html",
+    "symbol": "{ }",
+    "color": "#7edbc2",
+    "description": "逐语句执行 C 代码，看清变量、指针、内存和函数调用。",
+    "features": ["C 代码编辑与示例", "运行与单步调试", "变量、内存与指针", "调用栈、执行轨迹与输出"],
+    "shortcuts": []
+  },
+  {
+    "id": "codebench",
+    "subject": "编程",
+    "name": "编程练习",
+    "original": "CuinCodeBench",
+    "directory": "2026_9-21_CuinCodeBench",
+    "entry": "out-suite/renderer/index.html",
+    "symbol": "</>",
+    "color": "#e7bb83",
+    "description": "编写 C、C++、Python，运行代码、自动判题并复盘错题。",
+    "features": ["多文件代码编辑", "本地编译与自动判题", "题库与学习路线", "错题、复习、统计与备份"],
+    "shortcuts": [
+      { "label": "题库", "route": "/problems" },
+      { "label": "学习路线", "route": "/learning" },
+      { "label": "间隔复习", "route": "/review" },
+      { "label": "工具链与设置", "route": "/settings" }
+    ]
+  },
+  {
+    "id": "structures",
+    "subject": "编程",
+    "name": "C 数据结构",
+    "original": "CuinCStructLab",
+    "directory": "2026_9-21_CuinCStructLab",
+    "entry": "out-suite/index.html",
+    "symbol": "⋈",
+    "color": "#c4a7ed",
+    "description": "沿课程学习数据结构，把讲解、动画、实验和 C 编程连起来。",
+    "features": ["完整章节课程", "链表、树、图等交互实验", "题库与 C 编程判题", "笔记、错题本与学习统计"],
+    "shortcuts": [
+      { "label": "系统课程", "route": "/course" },
+      { "label": "可视化实验", "route": "/lab" },
+      { "label": "编程练习", "route": "/coding" },
+      { "label": "章节题库", "route": "/bank" }
+    ]
+  },
+  {
+    "id": "math",
+    "subject": "数学",
+    "name": "数学实验室",
+    "original": "MathViz",
+    "directory": "2026_9-11_Math-Visualizer/mathviz-codex-docs",
+    "entry": "out-suite/lab.html",
+    "routing": "document",
+    "defaultRoute": "/lab",
+    "routes": ["/lab", "/space"],
+    "symbol": "∿",
+    "color": "#8edbdf",
+    "description": "输入公式、拖动参数，把函数、微积分与空间几何变成可观察的图像。",
+    "features": ["按章节学习与自由探索", "二维函数与参数曲线", "导数、积分、极限与几何实验", "三维曲面、空间点与向量"],
+    "shortcuts": [
+      { "label": "章节与二维实验", "route": "/lab" },
+      { "label": "三维空间", "route": "/space" }
+    ]
+  },
+  {
+    "id": "planner",
+    "kind": "tool",
+    "subject": "学习管理",
+    "name": "学习计划",
+    "original": "FlowTask",
+    "directory": "2026_8-3_TODOList",
+    "entry": "out-suite/index.html",
+    "routing": "view",
+    "routes": ["/today", "/upcoming", "/inbox", "/deadlines", "/matrix", "/reminders", "/memberships", "/someday", "/completed"],
+    "symbol": "✓",
+    "color": "#b1d8a0",
+    "description": "把学习目标拆成具体行动，安排今天、管理截止日，在完成中积累进步。",
+    "features": ["今日待办、日期计划与四象限", "目标拆解、子任务与周期打卡", "快速录入、图片备注与回收站", "本地保存、自动备份与预览恢复"],
+    "shortcuts": [
+      { "label": "今天的任务", "route": "/today" },
+      { "label": "安排计划", "route": "/upcoming" },
+      { "label": "目标与截止日", "route": "/deadlines" },
+      { "label": "收件箱", "route": "/inbox" }
+    ]
+  },
+  {
+    "id": "notes",
+    "kind": "tool",
+    "subject": "学习管理",
+    "name": "随心记",
+    "original": "QuickNotes",
+    "directory": "2026_10-24_QuickNotes",
+    "entry": "index.html",
+    "symbol": "✎",
+    "color": "#ffd479",
+    "description": "跨学科的随手笔记：导入 AI 生成的 Markdown，边编辑边预览，随手关联正在学的内容。",
+    "features": ["Markdown 导入、单篇导出与 JSON 备份", "编辑 / 双栏 / 预览，支持标题、表格和代码", "粘贴 / 拖入 / 选择图片，自动保存", "标签与学科、关联学习内容、一键复习任务"],
+    "shortcuts": [
+      { "label": "全部笔记", "route": "/" },
+      { "label": "回收站", "route": "/trash" }
+    ]
+  },
+  {
+    "id": "english",
+    "subject": "英语",
+    "name": "英语阅读",
+    "original": "FlashEnglish",
+    "directory": "2026_10-24_FlashEnglish",
+    "entry": "index.html",
+    "symbol": "A",
+    "color": "#f2a4b8",
+    "description": "读文章、记好句好段、点词查义、全文翻译与智能检查，到期卡片复习记得更牢。",
+    "features": ["粘贴或导入文章，本地排版与断行建议", "好句好段摘录：独立录入与文章划选，可回到原文出处", "点词中文释义：内置词典 + 当前模型补缺与本句义", "全文分段翻译与检查建议（复用助手当前模型连接）", "到期复习、拼写自测与学习计划联动"],
+    "shortcuts": [
+      { "label": "阅读文章", "route": "/read" },
+      { "label": "好句好段", "route": "/excerpts" },
+      { "label": "词句本", "route": "/vocab" },
+      { "label": "今日复习", "route": "/review" }
+    ]
+  },
+  {
+    "id": "politics",
+    "subject": "政治",
+    "name": "政治理论",
+    "original": "PoliticsLab",
+    "directory": "2026_10_25_Politics",
+    "entry": "index.html",
+    "symbol": "国",
+    "color": "#e8b15c",
+    "description": "广东普通专升本政治理论学习：毛概、习概考点先闭卷回忆再对照来源，到期复习与材料训练。",
+    "features": ["毛概新民主主义革命理论、习概中国式现代化两章试点", "考点可回溯学习概述、来源与版本状态", "闭卷回忆、客观题辨析与结构重建", "到期复习、随心记与学习计划联动"],
+    "shortcuts": [
+      { "label": "学习首页", "route": "/home" },
+      { "label": "闭卷复习", "route": "/review" },
+      { "label": "专项练习", "route": "/practice" },
+      { "label": "来源与版本", "route": "/about" }
+    ]
+  },
+  {
+    "id": "c-library",
+    "subject": "编程",
+    "name": "学习资料库",
+    "original": "C 语言学习资料",
+    "directory": "c-library",
+    "entry": "index.html",
+    "symbol": "C",
+    "color": "#8bcfe8",
+    "description": "按学科阅读本地 C 语言与数据结构笔记，检索正文和代码并定位到页。",
+    "features": ["PDF 原版式逐页阅读", "按学科切换全部 / C 语言 / 数据结构", "文件名、正文与代码检索", "专题索引：讲解、例题与易错点", "页码跳转、放大和分科续读"],
+    "shortcuts": [{ "label": "打开资料目录", "route": "/" }]
+  },
+  {
+    "id": "mini-games",
+    "subject": "小游戏",
+    "name": "小游戏大厅",
+    "original": "词境漫游 Wordwild / 浮岛远征 / 重启数据城",
+    "directory": "mini-games",
+    "entry": "index.html",
+    "routing": "document",
+    "defaultRoute": "/",
+    "routes": ["/", "/english", "/c/index.html", "/data-structures/index.html", "/data-structures/practice.html"],
+    "symbol": "✦",
+    "color": "#90dab1",
+    "description": "在英语、C 语言和数据结构小游戏中练词汇、修复设施、重启数据城。",
+    "features": ["英语小游戏 · 故事关卡与原创示例词汇", "C 语言小游戏 · 七座浮岛的设施修复挑战", "数据结构小游戏 · 八个城区与训练中心", "进度保存在本机"],
+    "shortcuts": []
+  }
+]

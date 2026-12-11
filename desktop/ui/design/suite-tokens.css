@@ -1,0 +1,54 @@
+/* Embedded pages share their palette with the workbench. Standalone pages keep theirs. */
+:root[data-suite-skin] {
+  color-scheme: dark !important;
+  --suite-page: #0b0e14;
+  --suite-underlay: #0d1118;
+  --suite-panel: #131823;
+  --suite-raised: #1a2130;
+  --suite-input: #0f141e;
+  --suite-line: rgba(212, 224, 248, 0.10);
+  --suite-line-strong: rgba(212, 224, 248, 0.19);
+  --suite-highlight: rgba(255, 255, 255, 0.06);
+  --suite-text: #f0f4fc;
+  --suite-muted: #8e9db5;
+  --suite-accent: #8cb4ff;
+  --suite-solid: #4f7df3;
+  --suite-solid-hover: #628cf7;
+  --suite-on-solid: #ffffff;
+  --suite-selected: #1d2b44;
+  --suite-hover: #1c2435;
+  --suite-focus: #8cb4ff;
+  --suite-danger: #ff94a2;
+  --suite-success: #6ee7b7;
+  --suite-warning: #f6c977;
+  --suite-panel-radius: 16px;
+  --suite-control-radius: 10px;
+  --suite-font: 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif;
+  --suite-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --suite-shadow-lg: 0 24px 64px -16px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+:root[data-suite-skin='light'] {
+  color-scheme: light !important;
+  --suite-page: #f5f6f9;
+  --suite-underlay: #eceff5;
+  --suite-panel: #ffffff;
+  --suite-raised: #f1f4fa;
+  --suite-input: #f8f9fc;
+  --suite-line: rgba(20, 32, 56, 0.09);
+  --suite-line-strong: rgba(20, 32, 56, 0.17);
+  --suite-highlight: rgba(255, 255, 255, 0.88);
+  --suite-text: #141c2c;
+  --suite-muted: #5a6880;
+  --suite-accent: #3159c4;
+  --suite-solid: #3762d4;
+  --suite-solid-hover: #2c52bb;
+  --suite-on-solid: #ffffff;
+  --suite-selected: #e8f0fe;
+  --suite-hover: #eef2fa;
+  --suite-focus: #3762d4;
+  --suite-danger: #c42b43;
+  --suite-success: #157347;
+  --suite-warning: #945d0a;
+  --suite-shadow: 0 4px 18px -4px rgba(17, 29, 53, 0.07), 0 1px 3px rgba(17, 29, 53, 0.04);
+  --suite-shadow-lg: 0 20px 56px -12px rgba(17, 29, 53, 0.16), 0 4px 14px rgba(17, 29, 53, 0.06);
+}

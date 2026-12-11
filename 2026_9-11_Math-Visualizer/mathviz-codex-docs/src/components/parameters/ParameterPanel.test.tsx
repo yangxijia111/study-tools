@@ -1,0 +1,44 @@
+import { fireEvent,render,screen } from '@testing-library/react';
+import { beforeEach,expect,it,vi } from 'vitest';
+import { useStore } from 'zustand';
+import { createLabStore } from '@/stores/lab-store';
+import { ParameterPanel } from './ParameterPanel';
+let store:ReturnType<typeof createLabStore>;
+vi.mock('@/stores/LabProvider',()=>({useLab:<T,>(selector:(state:ReturnType<typeof store.getState>)=>T)=>useStore(store,selector)}));
+beforeEach(()=>{store=createLabStore();store.getState().draft('expression-1','a x');store.getState().commit('expression-1','a x');});
+it('数值框即时控制函数参数，并按新范围同步步长和数值',()=>{
+ render(<ParameterPanel/>);
+ const input=screen.getByRole('spinbutton',{name:'参数 a数值'});
+ fireEvent.change(input,{target:{value:'2.5'}});
+ expect(store.getState().parameters.a.value).toBe(2.5);
+ expect(screen.getByRole('slider',{name:'参数 a'})).toHaveValue('2.5');
+ fireEvent.click(screen.getByText('a · 范围设置'));
+ fireEvent.change(screen.getByLabelText('最小值'),{target:{value:'0'}});
+ fireEvent.change(screen.getByLabelText('最大值'),{target:{value:'2'}});
+ fireEvent.change(screen.getByLabelText('步长'),{target:{value:'0.25'}});
+ fireEvent.click(screen.getByText('应用范围'));
+ expect(input).toHaveValue(2);
+ expect(screen.getByRole('slider',{name:'参数 a'})).toHaveAttribute('step','0.25');
+ fireEvent.change(input,{target:{value:'1.25'}});
+ expect(store.getState().parameters.a.value).toBe(1.25);
+});
+it('大数读数显示步长产生的实际变化',()=>{
+ store.getState().parameterRange('a',1e15,1e15+10,1);
+ store.getState().parameter('a',1e15+5);
+ render(<ParameterPanel/>);
+ expect(screen.getByLabelText('参数 a 当前值')).toHaveTextContent('1,000,000,000,000,005');
+});
+it('非法设置保留状态，合法设置更新范围和精确读数',()=>{
+ render(<ParameterPanel/>);
+ fireEvent.click(screen.getByText('a · 范围设置'));
+ fireEvent.change(screen.getByLabelText('最小值'),{target:{value:'6'}});
+ fireEvent.click(screen.getByText('应用范围'));
+ expect(screen.getByText('最小值必须小于最大值，且范围必须为有限数值。')).toHaveAttribute('role','status');
+ expect(store.getState().parameters.a.min).toBe(-5);
+ fireEvent.change(screen.getByLabelText('最小值'),{target:{value:'0'}});
+ fireEvent.change(screen.getByLabelText('最大值'),{target:{value:'0.000003'}});
+ fireEvent.change(screen.getByLabelText('步长'),{target:{value:'0.000001'}});
+ fireEvent.click(screen.getByText('应用范围'));
+ expect(screen.getByLabelText('参数 a 当前值')).toHaveTextContent('0.000003');
+ expect(screen.getByRole('slider')).toHaveAttribute('step','0.000001');
+});

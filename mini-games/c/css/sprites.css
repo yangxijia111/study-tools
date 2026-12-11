@@ -1,0 +1,45 @@
+/* 《浮岛远征》原创像素图集：每帧六十四像素，按固定顺序横向排列。 */
+.sprite {
+  display: block;
+  width: 64px;
+  height: 64px;
+  background-image: url('../assets/sprites.svg');
+  background-size: 2048px 64px;
+  image-rendering: pixelated;
+  pointer-events: none;
+  flex: none;
+}
+
+/* 帧编号从零开始；角色运动及场景定位由主程序负责。 */
+.sprite--explorer       { background-position: 0px 0; }
+.sprite--explorer-step  { background-position: -64px 0; }
+.sprite--companion      { background-position: -128px 0; }
+.sprite--companion-up   { background-position: -192px 0; }
+.sprite--tree           { background-position: -256px 0; }
+.sprite--pine           { background-position: -320px 0; }
+.sprite--palm           { background-position: -384px 0; }
+.sprite--rock           { background-position: -448px 0; }
+.sprite--shrub          { background-position: -512px 0; }
+.sprite--flower         { background-position: -576px 0; }
+.sprite--crystal        { background-position: -640px 0; }
+.sprite--crate          { background-position: -704px 0; }
+.sprite--machine        { background-position: -768px 0; }
+.sprite--machine-on     { background-position: -832px 0; }
+.sprite--chest          { background-position: -896px 0; }
+.sprite--chest-open     { background-position: -960px 0; }
+.sprite--beacon         { background-position: -1024px 0; }
+.sprite--beacon-on      { background-position: -1088px 0; }
+.sprite--workshop       { background-position: -1152px 0; }
+.sprite--workshop-up    { background-position: -1216px 0; }
+.sprite--dock           { background-position: -1280px 0; }
+.sprite--boat           { background-position: -1344px 0; }
+.sprite--npc            { background-position: -1408px 0; }
+.sprite--sign           { background-position: -1472px 0; }
+.sprite--portal         { background-position: -1536px 0; }
+.sprite--portal-on      { background-position: -1600px 0; }
+.sprite--ruin           { background-position: -1664px 0; }
+.sprite--flag           { background-position: -1728px 0; }
+.sprite--lantern        { background-position: -1792px 0; }
+.sprite--gear           { background-position: -1856px 0; }
+.sprite--scroll         { background-position: -1920px 0; }
+.sprite--star           { background-position: -1984px 0; }

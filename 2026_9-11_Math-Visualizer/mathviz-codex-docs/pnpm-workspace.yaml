@@ -1,0 +1,9 @@
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+storeDir: .pnpm-store
+cacheDir: .pnpm-cache
+
+fetchTimeout: 600000
+minimumReleaseAgeExclude:
+  - '@cortex-js/compute-engine@0.128.4'

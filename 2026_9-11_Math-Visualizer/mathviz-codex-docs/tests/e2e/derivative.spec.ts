@@ -1,0 +1,22 @@
+import {expect,test} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+test('导数实验：切线割线、尖点恢复和开关',async({page},info)=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/lab');const field=page.locator('math-field').first();await expect(field).toBeVisible();
+ const set=async(value:string):Promise<void>=>{await field.evaluate((e,v)=>{(e as HTMLElement&{value:string}).value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},value);};
+ await set('x^2');await page.getByRole('button', { name: '导数', exact: true }).click();
+ await expect(page.getByLabel('切线斜率')).toHaveText('2');await expect(page.getByLabel('割线斜率')).toHaveText('3');
+ await expect(page.locator('[data-lesson-point]')).toHaveCount(2);
+ await page.getByLabel('显示导函数（点线）').check();await expect(page.locator('[data-expression-id="lesson:derivative"]')).toHaveCount(1);
+ await page.getByLabel('减小 Delta x').fill('4');await expect(page.getByLabel('割线斜率')).toHaveText('2.0001');
+ await page.getByLabel('观察点 x0').fill('0');await set(String.raw`\left|x\right|`);
+ await expect(page.getByLabel('切线斜率')).toHaveText('不可用');await expect(page.locator('[data-expression-id="lesson:tangent"]')).toHaveCount(0);
+ await set('x^2');await expect(page.getByLabel('切线斜率')).toHaveText('0');
+ await page.getByRole('button', { name: '函数绘图', exact: true }).click();await expect(page.locator('[data-lesson-point]')).toHaveCount(0);
+ await page.getByRole('button', { name: '导数', exact: true }).click();await expect(page.getByLabel('显示导函数（点线）')).toBeChecked();
+ expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([]);
+ expect(errors).toEqual([]);
+ await page.getByLabel('观察点 x0').fill('1');await page.getByLabel('减小 Delta x').fill('0');
+ await page.locator('.graph-board').focus();
+ await page.screenshot({path:info.outputPath('derivative.png'),fullPage:true});
+});

@@ -1,0 +1,56 @@
+{
+  "format": "cuincodebench.problems",
+  "version": 1,
+  "problems": [
+    {
+      "title": "自写示例 02 · 连续亮灯记录",
+      "description": "一块演示面板记录 n 次观察结果，每次亮灯记为1，灭灯记为0。求连续亮灯的最长次数。n为1至100，记录只含0和1。\n\n### 解题思路\n遇到1时增加当前连续长度，遇到0时清零；每次维护最大值。\n\n### 参考程序\n\n```c\n#include <stdio.h>\nint main(void) {\n    int n, value, current = 0, best = 0;\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    for (int i = 0; i < n; ++i) {\n        if (scanf(\"%d\", &value) != 1 || (value != 0 && value != 1)) return 1;\n        current = value ? current + 1 : 0;\n        if (current > best) best = current;\n    }\n    printf(\"%d\\n\", best);\n    return 0;\n}\n```\n\n### 来源\n2026-12-11为公开版功能演示独立编写（AI辅助）的原创示例；题干、程序与用例均在本次编写，不依据教材题号或公开答案改写。",
+      "difficulty": "medium",
+      "tags": [
+        "公开版自写示例"
+      ],
+      "inputDesc": "第一行 n；第二行 n 个以空格分隔的0或1。",
+      "outputDesc": "输出最长连续1的个数和换行。",
+      "samples": [
+        {
+          "input": "6\n1 1 0 1 1 1\n",
+          "output": "3\n"
+        },
+        {
+          "input": "1\n0\n",
+          "output": "0\n"
+        }
+      ],
+      "initialCode": {
+        "c": "#include <stdio.h>\nint main(void) {\n    // 请根据示例题意完成程序。\n    return 0;\n}\n",
+        "cpp": "#include <iostream>\nint main() { return 0; }\n",
+        "python": "# 请根据示例题意完成程序。\n"
+      },
+      "testCases": [
+        {
+          "stdin": "6\n1 1 0 1 1 1\n",
+          "expectedStdout": "3\n",
+          "timeoutMs": 5000
+        },
+        {
+          "stdin": "1\n0\n",
+          "expectedStdout": "0\n",
+          "timeoutMs": 5000
+        },
+        {
+          "stdin": "1\n1\n",
+          "expectedStdout": "1\n",
+          "timeoutMs": 5000
+        },
+        {
+          "stdin": "5\n1 0 1 0 1\n",
+          "expectedStdout": "1\n",
+          "timeoutMs": 5000
+        }
+      ],
+      "referenceSolution": {
+        "c": "#include <stdio.h>\nint main(void) {\n    int n, value, current = 0, best = 0;\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    for (int i = 0; i < n; ++i) {\n        if (scanf(\"%d\", &value) != 1 || (value != 0 && value != 1)) return 1;\n        current = value ? current + 1 : 0;\n        if (current > best) best = current;\n    }\n    printf(\"%d\\n\", best);\n    return 0;\n}\n"
+      }
+    }
+  ]
+}

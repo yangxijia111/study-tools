@@ -1,0 +1,11 @@
+html[data-workbench='planner'] .workbench-note { margin: 0 28px 12px; padding: 10px 12px; display: flex; align-items: center; gap: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-elevated); color: var(--text-secondary); font-size: 12px; line-height: 1.7; flex-shrink: 0; }
+html[data-workbench='planner'] .workbench-note span { flex: 1; }
+html[data-workbench='planner'] .workbench-note button { flex-shrink: 0; }
+html[data-workbench='planner'] [hidden] { display: none !important; }
+html[data-workbench='planner'] .main:has(.plan-toolbar:not([hidden])) > .workbench-note {
+  width: var(--plan-content-width);
+  margin: 0 auto;
+  padding: 6px 10px;
+}
+@media(max-width:680px) { html[data-workbench='planner'] .workbench-note { margin: 0 16px 10px; flex-wrap: wrap; gap: 6px; } html[data-workbench='planner'] .workbench-note span { flex-basis: 100%; } }
+@media(max-width:680px) { html[data-workbench='planner'] .main:has(.plan-toolbar:not([hidden])) > .workbench-note span { flex-basis: min(100%, 150px); } }

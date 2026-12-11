@@ -1,0 +1,27 @@
+import {expect,test} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+test('积分实验：取样、方向、跨轴、奇点恢复和图层',async({page},info)=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+ await page.goto('/lab');const field=page.locator('math-field').first();await expect(field).toBeVisible();
+ const latex=async(value:string):Promise<void>=>{await field.evaluate((e,v)=>{(e as HTMLElement&{value:string}).value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},value);};
+ await latex('x^2');await page.getByRole('button', { name: '积分', exact: true }).click();
+ await expect(page.getByLabel('黎曼和',{exact:true})).toHaveText('2.65625');
+ await page.getByLabel('积分分割数 n').fill('4');await page.getByLabel('积分取样方式').selectOption('left');
+ await expect(page.getByLabel('黎曼和',{exact:true})).toHaveText('1.75');
+ await expect(page.locator('[data-integral-shape="rectangle"]')).toHaveCount(4);
+ await expect(page.locator('[data-integral-shape="area"]')).toHaveCount(1);
+ await page.getByLabel('积分取样方式').selectOption('right');await expect(page.getByLabel('黎曼和',{exact:true})).toHaveText('3.75');
+ await page.getByRole('button',{name:'交换积分方向'}).click();await expect(page.getByLabel('黎曼和',{exact:true})).toHaveText('-3.75');
+ await page.getByLabel('积分起点 a').fill('-1');await page.getByLabel('积分终点 b').fill('1');await page.getByLabel('积分取样方式').selectOption('midpoint');
+ await latex('x');await expect(page.getByLabel('黎曼和',{exact:true})).toHaveText('0');await expect(page.locator('[data-integral-shape="area"]')).toHaveCount(2);
+ await latex('1/x');await expect(page.getByLabel('数值积分参考值',{exact:true})).toHaveText('不可用');await expect(page.locator('[data-integral-shape="area"]')).toHaveCount(0);
+ await latex('x');await expect(page.getByLabel('数值积分参考值',{exact:true})).toHaveText('0');
+ await latex('x+');await expect(page.getByText('当前使用上次合法公式进行积分实验。')).toBeVisible();await expect(page.getByLabel('黎曼和',{exact:true})).toHaveText('0');
+ await latex('x');await page.getByLabel('显示黎曼矩形',{exact:true}).uncheck();await expect(page.locator('[data-integral-shape="rectangle"]')).toHaveCount(0);
+ await page.getByRole('button', { name: '导数', exact: true }).click();await expect(page.getByRole('button', { name: '积分', exact: true })).toHaveAttribute('aria-pressed', 'false');await expect(page.locator('[data-integral-shape]')).toHaveCount(0);
+ await page.getByRole('button', { name: '积分', exact: true }).click();await expect(page.getByLabel('积分起点 a')).toHaveValue('-1');await page.getByLabel('显示黎曼矩形',{exact:true}).check();
+ for(const d of await page.locator('[data-integral-shape]').evaluateAll(es=>es.map(e=>e.getAttribute('d'))))expect(d).not.toMatch(/NaN|Infinity/);
+ expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([]);
+ expect(errors).toEqual([]);
+ await page.getByLabel('积分分割数 n').focus();await page.screenshot({path:info.outputPath('integral.png'),fullPage:true});
+});

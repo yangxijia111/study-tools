@@ -1,0 +1,127 @@
+/* The overview owns the decorative backdrop. */
+[data-ui-module='hub'][data-wallpaper] {
+  --ui-accent: #e5b0c3;
+  --ui-solid: #9d3c59;
+  --wallpaper-dim: .25;
+}
+.workspace-wallpaper {
+  position: fixed; inset: 82px 0 0; z-index: -1;
+  pointer-events: none; user-select: none; overflow: hidden;
+  background: var(--suite-page, #0b0e14) url('../assets/wallpapers/crimson-night.svg') center 22% / cover no-repeat;
+}
+/* 原创 SVG 构成背景，独立图层只在允许动态效果时缓慢移动。 */
+.workspace-wallpaper::before {
+  content: ''; position: absolute; inset: -3%;
+  background: var(--wallpaper-image) center 22% / cover no-repeat;
+}
+.workspace-wallpaper[data-mode='animated']::before { animation: wallpaper-drift 24s ease-in-out infinite alternate; }
+@keyframes wallpaper-drift { from { transform: scale(1) translateX(-.5%); } to { transform: scale(1.035) translateX(.5%); } }
+@media (prefers-reduced-motion: reduce) { .workspace-wallpaper::before { animation: none; } }
+.workspace-wallpaper video { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; opacity: 0; transition: opacity 260ms ease; }
+.workspace-wallpaper[data-mode='video'] video { opacity: 1; }
+.workspace-wallpaper::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(95deg, #0b0e14f2 0%, #0b0e14c4 36%, #0b0e1454 64%, #0b0e1418 100%),
+    linear-gradient(180deg, #0b0e1485 0%, transparent 18%, transparent 56%, #0b0e14f5 96%, #0b0e14 100%),
+    rgb(6 9 16 / var(--wallpaper-dim));
+}
+html[data-suite-skin='light'] .workspace-wallpaper::after {
+  background:
+    linear-gradient(95deg, rgba(245, 246, 249, 0.96) 0%, rgba(245, 246, 249, 0.86) 35%, rgba(245, 246, 249, 0.34) 68%, rgba(245, 246, 249, 0.14) 100%),
+    linear-gradient(180deg, rgba(245, 246, 249, 0.72) 0%, transparent 18%, transparent 52%, rgba(245, 246, 249, 0.94) 94%, #f5f6f9 100%),
+    rgb(245 246 249 / calc(var(--wallpaper-dim) * 0.45));
+}
+[data-ui-module='hub'][data-wallpaper] .welcome {
+  --ui-overview-art: none;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding-inline: 8px;
+}
+[data-ui-module='hub'][data-wallpaper] .welcome::after {
+  content: none;
+}
+[data-ui-module='hub'][data-wallpaper] .welcome .hero-copy { max-width: 56%; }
+html[data-suite-skin='dark'][data-ui-module='hub'][data-wallpaper] .welcome .hero-copy { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); }
+[data-ui-module='hub'][data-wallpaper] .welcome h1 span { color: var(--suite-accent, #8cb4ff); }
+[data-ui-module='hub'][data-wallpaper] .welcome .hero-corner { display: none; }
+[data-ui-module='hub'][data-wallpaper] .section-head,
+[data-ui-module='hub'][data-wallpaper] .subject-heading { text-shadow: none; }
+[data-ui-module='hub'][data-wallpaper] .search { background: color-mix(in srgb, var(--suite-panel, #131823) 82%, transparent); }
+[data-ui-module='hub'][data-wallpaper] .search input::placeholder { color: var(--suite-muted, #8e9db5); }
+[data-ui-module='hub'][data-wallpaper] .guide {
+  background: color-mix(in srgb, var(--suite-panel, #131823) 78%, transparent);
+  border: 1px solid var(--suite-line, var(--ui-line));
+  border-radius: 16px;
+  padding: 14px 20px;
+}
+.wallpaper-preferences {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; margin: 26px 0 8px;
+  padding: 18px 22px; border: 1px solid var(--ui-line); border-radius: 16px;
+  background: #101a2de8; color: #d5deef; font-size: 12px;
+}
+.wallpaper-preferences > div { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+.wallpaper-symbol { color: #e3a2bd; font-size: 26px; }
+.wallpaper-preferences small { display: block; margin-top: 5px; color: #9fadc2; font-size: 11px; }
+.wallpaper-preferences label { display: flex; align-items: center; gap: 8px; }
+.wallpaper-preferences input { accent-color: #d799b2; }
+.wallpaper-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.wallpaper-choice {
+  position: relative; min-width: 0; overflow: hidden; padding: 0 0 11px; text-align: left;
+  border: 1px solid var(--suite-line, #a5b6d12e); border-radius: 14px;
+  background: var(--suite-raised, #152034); color: var(--suite-text, #c6d0e2);
+  transition: transform 180ms cubic-bezier(.2,.75,.25,1), border-color 180ms ease, box-shadow 180ms ease;
+}
+.wallpaper-choice img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 280ms cubic-bezier(.2,.75,.25,1); }
+.wallpaper-choice:hover img { transform: scale(1.035); }
+.wallpaper-choice > span { display: block; padding: 10px 12px 0; font-size: 12.5px; font-weight: 500; }
+.wallpaper-choice > small {
+  position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 999px;
+  background: rgba(11, 14, 20, 0.72); backdrop-filter: blur(8px);
+  color: #f4e6ec; font-size: 10.5px; font-weight: 500; border: 1px solid rgba(255,255,255,0.14);
+}
+.wallpaper-choice[aria-pressed='true'] { border-color: var(--suite-focus, #8cb4ff); box-shadow: 0 0 0 2px color-mix(in srgb, var(--suite-focus, #8cb4ff) 28%, transparent); }
+.wallpaper-choice:hover { border-color: var(--suite-line-strong, #e6a6c299); transform: translateY(-1px); }
+.wallpaper-choice:focus-visible { outline: 2px solid var(--suite-focus, #8cb4ff); outline-offset: 3px; }
+.wallpaper-custom-card { min-width: 0; }
+.wallpaper-custom-card .wallpaper-choice { width: 100%; }
+.wallpaper-custom-card .wallpaper-choice > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wallpaper-custom-actions { display: flex; justify-content: flex-end; gap: 12px; padding: 7px 3px 0; }
+.wallpaper-custom-actions button { padding: 2px; background: transparent; border: 0; color: #cdb3c2; font-size: 11px; cursor: pointer; }
+.wallpaper-custom-actions button:hover { color: #fff; text-decoration: underline; }
+.wallpaper-upload-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
+.wallpaper-upload-row span, .wallpaper-upload-status { color: #98a9c2; font-size: 11px; line-height: 1.6; }
+.wallpaper-upload-status { margin: 8px 0 0; }
+.wallpaper-upload-status:empty { display: none; }
+.wallpaper-upload-status.error { color: #ffb4c5; }
+#wallpaper-crop { width: min(720px, calc(100vw - 36px)); max-width: none; max-height: calc(100vh - 36px); box-sizing: border-box; overflow: auto; padding: 22px; border: 1px solid #b5c9ed55; border-radius: 18px; background: #111b2c; color: #e9edf6; box-shadow: 0 28px 100px #000b; }
+#wallpaper-crop::backdrop { background: #050912bf; }
+.wallpaper-crop-header { display: flex; justify-content: space-between; gap: 16px; }
+.wallpaper-crop-header h2 { margin: 0; font-size: 18px; }
+.wallpaper-crop-header p { margin: 8px 0 16px; color: #aab9ce; font-size: 12px; line-height: 1.6; }
+.wallpaper-crop-close { align-self: flex-start; padding: 0 5px; border: 0; background: transparent; color: #c2cee0; font-size: 24px; cursor: pointer; }
+#wallpaper-crop-preview { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #09101c; border-radius: 10px; cursor: grab; touch-action: none; }
+#wallpaper-crop-preview:active { cursor: grabbing; }
+#wallpaper-crop-preview:focus-visible { outline: 2px solid #e6a6c2; outline-offset: 3px; }
+.wallpaper-crop-zoom { display: flex; align-items: center; gap: 12px; margin-top: 16px; color: #dce4f3; font-size: 12px; }
+.wallpaper-crop-zoom input { flex: 1; accent-color: #d799b2; }
+.wallpaper-crop-zoom output { min-width: 38px; text-align: right; }
+#wallpaper-crop-error { color: #ffb4c5; font-size: 12px; }
+#wallpaper-crop-error:empty { display: none; }
+.wallpaper-crop-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.wallpaper-crop-actions button { padding: 9px 16px; border-radius: 8px; border: 1px solid #a1c1f04d; background: #26344b; color: #e9edf6; cursor: pointer; }
+.wallpaper-crop-actions #wallpaper-crop-save { background: #9d3c59; border-color: #d799b2; }
+.wallpaper-crop-actions button:disabled { opacity: .6; }
+@media (max-width: 480px) { .wallpaper-choices { grid-template-columns: minmax(0, 1fr); } }
+.wallpaper-dim-label input { width: 100px; }
+.wallpaper-dim-label output { min-width: 30px; font-variant-numeric: tabular-nums; }
+[data-ui-module='hub'][data-wallpaper] .boot-preferences { background: #101a2de8; }
+[data-ui-module='hub'][data-wallpaper] .assistant-open .workspace-wallpaper { right: var(--assistant-width, 420px); }
+@media (max-width: 1100px) {
+  [data-ui-module='hub'][data-wallpaper] .welcome .hero-copy { max-width: 75%; }
+}
+@media (max-width: 850px) {
+  [data-ui-module='hub'][data-wallpaper] .welcome .hero-copy { max-width: 100%; }
+  .workspace-wallpaper::after { background: linear-gradient(0deg, #0a101ce8, #0a101c80), rgb(5 8 16 / var(--wallpaper-dim)); }
+}

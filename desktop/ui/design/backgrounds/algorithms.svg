@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600" fill="none">
+  <defs>
+    <radialGradient id="halo"><stop stop-color="#407af4" stop-opacity=".28"/><stop offset="1" stop-color="#407af4" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6fbcff" stop-opacity=".6"/><stop offset="1" stop-color="#3154b1" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="route"><stop stop-color="#87b8ff"/><stop offset="1" stop-color="#81ebeb"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#739bd9" stroke-opacity=".09"/></pattern>
+  </defs>
+  <ellipse cx="1220" cy="290" rx="440" ry="310" fill="url(#halo)"/>
+  <path d="M800 80H1600V530H800Z" fill="url(#grid)"/>
+  <g stroke="#6b91cc" stroke-opacity=".25"><path d="M880 446H1550M915 140V466M915 368H1525M915 288H1525M915 208H1525"/><path d="M940 474H1540" stroke-dasharray="3 9"/></g>
+  <g fill="url(#bar)" stroke="#8ebfff" stroke-opacity=".65">
+    <rect x="960" y="342" width="51" height="104" rx="7"/><rect x="1039" y="300" width="51" height="146" rx="7"/>
+    <rect x="1118" y="256" width="51" height="190" rx="7"/><rect x="1197" y="218" width="51" height="228" rx="7"/>
+    <rect x="1276" y="173" width="51" height="273" rx="7"/><rect x="1355" y="129" width="51" height="317" rx="7"/>
+  </g>
+  <g stroke="#b5d8ff" stroke-opacity=".3"><path d="M973 357H998M1052 315H1077M1131 271H1156M1210 233H1235M1289 188H1314M1368 144H1393"/></g>
+  <path d="M985 315L1064 273L1143 229L1222 191L1301 146L1380 102" stroke="url(#route)" stroke-width="2.5"/>
+  <g fill="#122b51" stroke="#a1d9ff" stroke-width="2"><circle cx="985" cy="315" r="6"/><circle cx="1064" cy="273" r="6"/><circle cx="1143" cy="229" r="6"/><circle cx="1222" cy="191" r="6"/><circle cx="1301" cy="146" r="6"/><circle cx="1380" cy="102" r="6"/></g>
+  <g stroke="#8bb8fb" stroke-linecap="round" stroke-linejoin="round"><path d="M967 280C967 242 1048 234 1064 253M1055 244L1064 253L1068 240" opacity=".5"/><path d="M1125 191C1125 153 1206 145 1222 164M1213 155L1222 164L1226 151" opacity=".4"/></g>
+  <g fill="#122b47" stroke="#7cb3ed" stroke-opacity=".6"><rect x="1452" y="218" width="54" height="42" rx="8"/><rect x="1452" y="316" width="54" height="42" rx="8"/><path d="M1479 260V316M1473 308L1479 316L1485 308"/></g>
+  <path d="M1468 238H1490M1468 336H1490" stroke="#a1dcff" stroke-opacity=".65"/>
+</svg>

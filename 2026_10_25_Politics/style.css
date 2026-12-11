@@ -1,0 +1,229 @@
+/* 政治理论模块：与工作台一致的暗色长文阅读风格，优先保证可读性与窄窗口布局。 */
+* { box-sizing: border-box; }
+:root {
+  --bg: var(--suite-page, #0d111b);
+  --panel: var(--suite-panel, #151b28);
+  --panel-2: var(--suite-raised, #1b2334);
+  --line: var(--suite-line, #2a3448);
+  --text: var(--suite-text, #e6edf5);
+  --muted: var(--suite-muted, #9aa7bd);
+  --accent: var(--suite-accent, #e8b15c);
+  --accent-2: var(--suite-accent, #7ea7e8);
+  --ok: var(--suite-success, #7dd6a5);
+  --bad: var(--suite-danger, #ef8f8f);
+  --warn: var(--suite-warning, #ecc07a);
+  --radius: var(--suite-panel-radius, 12px);
+}
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+body {
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 15px; line-height: 1.75;
+}
+.po-app { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* 顶栏 */
+.po-topbar {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 10px 18px; background: var(--panel); border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 20;
+}
+.po-brand {
+  background: none; border: none; color: var(--accent); font-size: 17px; font-weight: 700;
+  cursor: pointer; padding: 4px 8px; border-radius: 8px;
+}
+.po-brand:hover { background: var(--panel-2); }
+.po-brand-sub { color: var(--muted); font-size: 12px; font-weight: 400; margin-left: 8px; }
+.po-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.po-subtabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 10px 0; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.po-subtabs button {
+  background: none; border: none; color: var(--muted); padding: 6px 12px; border-radius: 8px;
+  cursor: pointer; font-size: 14px;
+}
+.po-subtabs button:hover { color: var(--text); background: var(--panel-2); }
+.po-subtabs button[aria-current="page"] { color: var(--text); background: var(--panel-2); font-weight: 600; }
+.po-tabs button {
+  background: none; border: none; color: var(--muted); padding: 6px 12px; border-radius: 8px;
+  cursor: pointer; font-size: 14px;
+}
+.po-tabs button:hover { color: var(--text); background: var(--panel-2); }
+.po-tabs button[aria-current="page"] { color: var(--text); background: var(--panel-2); font-weight: 600; }
+.po-actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+#global-search {
+  background: var(--bg); border: 1px solid var(--line); color: var(--text);
+  border-radius: 8px; padding: 6px 12px; width: 230px; font-size: 14px;
+}
+
+/* 主区 */
+.po-main { flex: 1; padding: 22px 26px 60px; max-width: 1080px; width: 100%; margin: 0 auto; }
+.po-main h1 { font-size: 22px; margin: 8px 0 14px; }
+.po-main h2 { font-size: 18px; margin: 26px 0 10px; color: var(--accent-2); }
+.po-main h3 { font-size: 16px; margin: 18px 0 8px; }
+.po-textbook-nav { margin: 18px 0; }
+.po-textbook-nav select { max-width: min(100%, 500px); padding: 8px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; }
+.po-textbook-sections { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
+.po-textbook-body { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(16px, 4vw, 38px); line-height: 2; overflow-wrap: anywhere; }
+.po-textbook-body p { white-space: pre-wrap; }
+.po-textbook-body h2, .po-textbook-body h3, .po-textbook-body h4, .po-textbook-body span[id] { scroll-margin-top: 150px; }
+.po-textbook-body figure { margin: 20px 0; text-align: center; }
+.po-textbook-body img { max-width: 100%; height: auto; }
+
+button { font-family: inherit; }
+.po-primary {
+  background: var(--accent); color: #14100a; border: none; border-radius: 8px;
+  padding: 8px 18px; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.po-primary:hover { filter: brightness(1.08); }
+.po-primary:disabled { opacity: .5; cursor: default; }
+.po-ghost {
+  background: none; color: var(--text); border: 1px solid var(--line); border-radius: 8px;
+  padding: 7px 14px; font-size: 14px; cursor: pointer;
+}
+.po-ghost:hover { background: var(--panel-2); }
+.po-small { font-size: 13px; padding: 4px 10px; }
+
+/* 卡片与列表 */
+.po-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 18px; margin: 12px 0;
+}
+.po-card.clickable { cursor: pointer; }
+.po-card.clickable:hover { border-color: var(--accent-2); }
+.po-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.po-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.po-muted { color: var(--muted); font-size: 13px; }
+.po-tag {
+  display: inline-block; background: var(--panel-2); border-radius: 6px; color: var(--muted);
+  font-size: 12px; padding: 1px 8px; margin: 0 4px 4px 0;
+}
+.po-badge-original { color: var(--warn); border: 1px solid var(--warn); border-radius: 6px; font-size: 12px; padding: 0 6px; }
+.po-badge-review { color: var(--muted); border: 1px dashed var(--muted); border-radius: 6px; font-size: 12px; padding: 0 6px; }
+.po-status-pending { color: var(--muted); }
+.po-state-ok { color: var(--ok); }
+.po-state-bad { color: var(--bad); }
+
+/* 考点学习页 */
+.po-point-question {
+  background: linear-gradient(135deg, #1d2536, #151b28); border-left: 4px solid var(--accent);
+  padding: 12px 16px; border-radius: 10px; margin: 12px 0;
+}
+.po-keypoint { margin: 10px 0; padding-left: 12px; border-left: 3px solid var(--line); }
+.po-keypoint .po-locator { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.po-source-label { color: var(--accent-2); font-size: 12.5px; cursor: pointer; background: none; border: none; padding: 0; }
+.po-source-label:hover { text-decoration: underline; }
+details > summary { cursor: pointer; color: var(--accent-2); font-size: 14px; margin: 8px 0; }
+details[open] > summary { color: var(--accent); }
+.po-block { margin: 14px 0; }
+
+/* 闭卷回忆 */
+.po-recall-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin: 14px 0; background: var(--panel-2); }
+.po-recall-card textarea, .po-field textarea, .po-field input, .po-field select {
+  width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; font-size: 14px; font-family: inherit; line-height: 1.7;
+}
+.po-hint-level { background: var(--panel); border: 1px dashed var(--line); border-radius: 8px; padding: 8px 12px; margin: 8px 0; color: var(--warn); }
+.po-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+@media (max-width: 760px) { .po-compare { grid-template-columns: 1fr; } }
+.po-compare .po-mine { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; white-space: pre-wrap; }
+.po-compare .po-ref { background: var(--bg); border: 1px solid var(--accent-2); border-radius: 8px; padding: 10px; white-space: pre-wrap; }
+.po-grade-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+/* 客观题 */
+.po-option {
+  display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; margin: 6px 0;
+  border: 1px solid var(--line); border-radius: 8px; cursor: pointer; background: var(--panel-2);
+}
+.po-option:hover { border-color: var(--accent-2); }
+.po-option.selected { border-color: var(--accent); background: #2a2318; }
+.po-option.correct { border-color: var(--ok); }
+.po-option.wrong-pick { border-color: var(--bad); }
+.po-option .key { font-weight: 700; color: var(--accent-2); }
+.po-option .why { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
+.po-option input { margin-top: 5px; }
+
+/* 范围筛选与分页延续既有表单风格。 */
+.po-filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
+.po-filter-grid .po-field { margin: 0; min-width: 0; }
+.po-filter-grid select { min-width: 0; }
+.po-pagination { margin: 18px 0; }
+.po-card textarea { width: 100%; min-width: 0; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; }
+button:disabled { cursor: default; opacity: .55; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+/* 复习页 */
+.po-review-item { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding: 10px 2px; }
+.po-review-item .reason { color: var(--muted); font-size: 12.5px; flex-basis: 100%; }
+
+/* 材料训练 */
+.po-steps { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.po-steps button { border-radius: 999px; }
+.po-steps button[aria-current="step"] { background: var(--accent); color: #14100a; border: none; font-weight: 600; }
+.po-material-text { background: var(--panel-2); border-radius: 8px; padding: 12px 14px; white-space: pre-wrap; border: 1px solid var(--line); }
+
+/* 对照表 */
+table.po-table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 14px; }
+.po-table th, .po-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.po-table th { background: var(--panel-2); color: var(--accent-2); font-weight: 600; }
+
+/* 结构练习 */
+.po-order-item { display: flex; gap: 10px; align-items: center; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 6px 0; }
+.po-order-item select { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+.po-order-item.locked-ok { border-color: var(--ok); }
+.po-order-item.locked-bad { border-color: var(--bad); }
+
+/* 提示与状态 */
+.po-toast {
+  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+  background: #26304a; color: var(--text); border: 1px solid var(--line);
+  padding: 10px 18px; border-radius: 10px; z-index: 100; max-width: 80vw; box-shadow: 0 6px 24px rgba(0,0,0,.4);
+}
+.po-hint { color: var(--muted); font-size: 13px; margin: 6px 0; }
+.po-banner {
+  border: 1px dashed var(--warn); color: var(--warn); border-radius: 10px;
+  padding: 10px 14px; margin: 12px 0; font-size: 13.5px;
+}
+.po-banner.info { border-color: var(--accent-2); color: var(--accent-2); }
+.po-dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; max-width: 560px; width: 92vw; }
+.po-dialog::backdrop { background: rgba(4, 8, 16, .65); }
+.po-dialog h3 { margin-top: 0; }
+.po-dialog-message { white-space: pre-wrap; }
+.po-dialog-row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.po-field { display: block; margin: 10px 0; font-size: 14px; }
+.po-field input, .po-field select, .po-field textarea { margin-top: 4px; }
+.po-check { display: flex; gap: 8px; align-items: center; font-size: 14px; margin: 8px 0; }
+
+/* 统计 */
+.po-stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin: 12px 0; }
+.po-stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.po-stat b { display: block; font-size: 22px; color: var(--accent); }
+.po-stat span { color: var(--muted); font-size: 12.5px; }
+
+/* 窄窗口：顶栏换行后搜索框占满 */
+@media (max-width: 860px) {
+  .po-main { padding: 16px 14px 60px; }
+  #global-search { width: 100%; }
+  .po-actions { width: 100%; }
+}
+
+/* 工作台外观只改变界面层，题目作答状态仍按各自含义配色。 */
+html[data-suite-skin] .po-topbar { min-height: 64px; padding-inline: 22px; }
+html[data-suite-skin] .po-brand { color: var(--text); }
+html[data-suite-skin] :is(.po-tabs, .po-subtabs) button[aria-current="page"] {
+  background: var(--suite-selected);
+  color: var(--accent);
+}
+html[data-suite-skin] :is(.po-primary, .po-ghost, .po-tabs button, .po-subtabs button, input, textarea, select) {
+  border-radius: var(--suite-control-radius);
+}
+html[data-suite-skin] :is(.po-primary, .po-steps button[aria-current="step"]) {
+  background: var(--suite-solid);
+  color: var(--suite-on-solid);
+}
+html[data-suite-skin] :is(#global-search, .po-field input, .po-field textarea, .po-field select, .po-card textarea, .po-recall-card textarea) {
+  background: var(--suite-input);
+}
+html[data-suite-skin] :is(.po-point-question, .po-dialog, .po-stat) { border-radius: var(--radius); }
+html[data-suite-skin] .po-point-question { background: var(--suite-raised); }
+html[data-suite-skin] .po-option.selected { background: var(--suite-selected); }
+html[data-suite-skin] .po-toast { background: var(--suite-raised); }
+html[data-suite-skin] :focus-visible { outline-color: var(--suite-focus); }

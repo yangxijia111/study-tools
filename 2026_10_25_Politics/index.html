@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>政治理论 · 学习工作台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="po-app">
+  <header class="po-topbar">
+    <button class="po-brand" data-route="#/home">政治理论<span class="po-brand-sub">广东普通专升本</span></button>
+    <nav class="po-tabs" aria-label="政治学习导航">
+      <button data-route="#/home">学习首页</button>
+      <button data-route="#/courses">系统学习</button>
+      <button data-route="#/textbooks">教材阅读</button>
+      <button data-route="#/review">闭卷复习</button>
+      <button data-route="#/practice">专项练习</button>
+      <button data-route="#/materials">材料训练</button>
+      <button data-route="#/records">学习记录</button>
+      <button data-route="#/about">来源与版本</button>
+    </nav>
+    <div class="po-actions">
+      <input id="global-search" type="search" placeholder="检索考点、教材关键词…" aria-label="检索考点与教材">
+      <button id="btn-export" class="po-ghost" title="导出学习记录">导出</button>
+      <button id="btn-import" class="po-ghost" title="导入学习记录">导入</button>
+    </div>
+  </header>
+
+  <main id="view" class="po-main" aria-live="polite"></main>
+
+  <div id="toast" class="po-toast" hidden></div>
+
+  <!-- 通用确认对话框 -->
+  <dialog id="dlg-confirm" class="po-dialog">
+    <form method="dialog">
+      <h3 id="confirm-title">确认</h3>
+      <p id="confirm-message" class="po-dialog-message"></p>
+      <label id="confirm-option-wrap" class="po-check"><input type="checkbox" id="confirm-option"> <span id="confirm-option-label"></span></label>
+      <div class="po-dialog-row">
+        <button value="cancel" class="po-ghost">取消</button>
+        <button value="ok" id="confirm-ok" class="po-primary">确定</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 导入预览对话框 -->
+  <dialog id="dlg-import" class="po-dialog">
+    <form method="dialog">
+      <h3>导入政治学习数据</h3>
+      <p id="import-summary" class="po-dialog-message"></p>
+      <p class="po-hint">冲突处理：现有考点状态与作答记录保留不动，导入内容作为补充写入；同 ID 的作答会生成新编号。</p>
+      <div class="po-dialog-row">
+        <button value="cancel" class="po-ghost">取消</button>
+        <button value="ok" id="import-confirm-btn" class="po-primary">确认导入</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 存为随心记对话框 -->
+  <dialog id="dlg-note" class="po-dialog">
+    <form method="dialog">
+      <h3>存为随心记</h3>
+      <label class="po-field">标题<input id="note-title" required maxlength="200"></label>
+      <label class="po-field">正文（可改写）<textarea id="note-body" rows="6"></textarea></label>
+      <label class="po-field">标签（空格分隔）<input id="note-tags" placeholder="政治 毛概"></label>
+      <p class="po-hint" id="note-context-hint"></p>
+      <div class="po-dialog-row">
+        <button value="cancel" class="po-ghost">取消</button>
+        <button value="ok" id="note-confirm" class="po-primary">保存笔记</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 加入学习计划对话框 -->
+  <dialog id="dlg-task" class="po-dialog">
+    <form method="dialog">
+      <h3>加入学习计划</h3>
+      <label class="po-field">任务标题<input id="task-title" required maxlength="200"></label>
+      <label class="po-field">优先级
+        <select id="task-priority">
+          <option value="0">无</option>
+          <option value="1" selected>低</option>
+          <option value="2">中</option>
+          <option value="3">高</option>
+        </select>
+      </label>
+      <label class="po-field">截止日期<input id="task-due" type="date"></label>
+      <p class="po-hint">确认后在学习计划中创建一条待办；取消不会写入。细粒度的考点复习仍由本模块的复习队列管理。</p>
+      <div class="po-dialog-row">
+        <button value="cancel" class="po-ghost">取消</button>
+        <button value="ok" id="task-confirm" class="po-primary">创建任务</button>
+      </div>
+    </form>
+  </dialog>
+</div>
+
+<script src="content/sources.js"></script>
+<script src="content/courses.js"></script>
+<script src="content/exam-config.js"></script>
+<script src="content/points-maodang.js"></script>
+<script src="content/points-xigai.js"></script>
+<script src="content/questions-maodang.js"></script>
+<script src="content/questions-xigai.js"></script>
+<script src="content/shortanswers.js"></script>
+<script src="content/materials.js"></script>
+<script src="content/contrasts.js"></script>
+<script src="content/structures.js"></script>
+<script src="content/foundations-maodang.js"></script>
+<script src="content/foundations-xigai.js"></script>
+<script src="content/expansion-maodang.js"></script>
+<script src="content/expansion-xigai.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

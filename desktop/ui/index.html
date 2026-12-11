@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN" data-suite-skin="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学习工作台 · Study Tools</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./design/atmosphere.css">
+  <link rel="stylesheet" href="./design/hub.css">
+  <link rel="stylesheet" href="./design/wallpaper.css">
+  <link rel="stylesheet" href="./design/settings.css">
+  <link rel="stylesheet" href="./learning.css">
+  <link rel="stylesheet" href="./design/feedback.css">
+  <link rel="stylesheet" href="./design/suite-tokens.css">
+  <link rel="stylesheet" href="./design/suite-shell.css">
+  <script type="module" src="./design/hub.js"></script>
+  <script src="./learning.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="./settings.js" defer></script>
+</head>
+<body>
+  <div id="workspace-wallpaper" class="workspace-wallpaper" aria-hidden="true" hidden>
+    <video id="workspace-wallpaper-video" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture poster="./assets/wallpapers/crimson-night.svg" hidden></video>
+  </div>
+  <header class="topbar">
+    <button class="brand" id="brand" aria-label="学习工作台首页"><span class="brand-icon">S<span>t</span></span><span>学习工作台<small>STUDY TOOLS</small></span></button>
+    <nav class="module-nav" aria-label="学习模块">
+      <button type="button" id="module-tabs-prev" class="module-nav-step" aria-label="向左查看模块" title="向左查看模块" aria-controls="module-tab-viewport" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 4-4 4 4 4"/></svg>
+      </button>
+      <div id="module-tab-viewport">
+        <div id="tabs">
+          <button type="button" data-module="home" aria-current="page">总览</button>
+          <button type="button" id="computer-menu-toggle" aria-haspopup="dialog" aria-controls="computer-menu-dialog" aria-expanded="false">计算机<span id="computer-menu-current" class="computer-menu-current"></span><span class="computer-menu-chevron" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <button type="button" id="module-tabs-next" class="module-nav-step" aria-label="向右查看模块" title="向右查看模块" aria-controls="module-tab-viewport" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
+      </button>
+    </nav>
+    <div class="topbar-actions">
+      <div class="history"><button id="back" title="模块内后退 · Alt + ←" aria-label="后退"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 8H3.5M7.5 4 3.5 8l4 4"/></svg></button><button id="forward" title="模块内前进 · Alt + →" aria-label="前进"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></button><button id="reload" title="重新加载当前模块" aria-label="重新加载"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.35-3.42"/><path d="M13 2.75v2.75h-2.75"/></svg></button></div>
+      <button type="button" id="global-search-toggle" class="learning-utility-button" aria-label="快速搜索学科与内容" title="快速搜索 · /" aria-haspopup="dialog" aria-controls="global-search-dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.4 10.4 3.1 3.1"/></svg></button>
+      <button type="button" id="global-help-toggle" class="learning-utility-button" aria-label="打开使用帮助" title="使用帮助" aria-haspopup="dialog" aria-controls="global-help-dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M6.3 6.2a1.8 1.8 0 0 1 3.4.7c0 1.1-1.7 1.4-1.7 2.4"/><circle cx="8" cy="11.6" r=".6" fill="currentColor" stroke="none"/></svg></button>
+      <button type="button" id="feedback-toggle" class="learning-utility-button" aria-label="提交使用反馈" title="提交反馈" aria-haspopup="dialog" aria-controls="feedback-dialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 2.6a1.6 1.6 0 0 1 2.2 2.2L6.2 12.4l-3.2.8.8-3.2 7.8-7.4Z"/><path d="M9.9 4.3 11.7 6.1"/></svg></button>
+      <button id="settings-toggle" class="settings-toggle" title="工作台设置 · Ctrl + ," aria-label="工作台设置" aria-haspopup="dialog" aria-controls="workbench-settings" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 3-.6 2.4-2 .9-2.2-.7-2 3.4 1.6 1.8v2.4L2.2 15l2 3.4 2.2-.7 2 .9L9 21h4l.6-2.4 2-.9 2.2.7 2-3.4-1.6-1.8v-2.4L19.8 9l-2-3.4-2.2.7-2-.9L13 3z"/><circle cx="11" cy="12" r="3"/></svg><span>设置</span></button>
+      <button id="agnes-toggle" class="agnes-toggle" title="与 cuin 对话 · 也可右键顶部" aria-label="与 cuin 对话" aria-expanded="false"><span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.2 9.6 6.4 14.8 8 9.6 9.6 8 14.8 6.4 9.6 1.2 8 6.4 6.4 8 1.2Z"/></svg></span> <b id="assistant-toggle-name">cuin</b></button>
+    </div>
+  </header>
+  <main id="home">
+    <section class="welcome silicon-hero">
+      <div class="hero-copy"><span class="hero-kicker">STUDY TOOLS / YOUR LOCAL LEARNING SPACE</span><h1>从代码到数学，<br>看见思考的力量<span>。</span></h1><p class="intro">观察算法的运行，探索函数的变化。<br>安排今天的学习，沿着好奇建立理解。</p><div class="hero-actions"><button class="btn btn-primary" data-open="planner" data-route="/today">安排今天的学习 ↗</button><button class="btn" id="explore-modules">探索学科与工具 ↓</button></div><div class="hero-meta"><span>本地优先</span><span>学习进度自动保存</span><span>AI 随时相伴</span></div></div>
+      <span class="hero-corner" aria-hidden="true">0x0000 → LIMITLESS POSSIBILITIES</span>
+    </section>
+    <section id="learning-snapshot" class="learning-snapshot" aria-label="学习概览" aria-live="polite">
+      <article class="learning-snapshot-card">
+        <div class="learning-snapshot-heading"><div><p class="eyebrow">最近一次学习</p><h2>继续学习</h2></div><button type="button" id="learning-profile-open" class="learning-quiet-button">设置学习档案</button></div>
+        <div id="learning-last-location" class="learning-snapshot-content"><p class="learning-empty">正在读取最近的学习位置…</p></div>
+      </article>
+      <article class="learning-snapshot-card">
+        <div class="learning-snapshot-heading"><div><p class="eyebrow">今天的安排</p><h2>今日任务</h2></div><span id="learning-today-count" class="learning-count" aria-label="今日任务数">—</span></div>
+        <div id="learning-today-list" class="learning-snapshot-content"><p class="learning-empty">正在读取今日安排…</p></div>
+      </article>
+      <article class="learning-snapshot-card">
+        <div class="learning-snapshot-heading"><div><p class="eyebrow">巩固已学内容</p><h2>到期复习</h2></div><span id="learning-due-count" class="learning-count" aria-label="英语到期复习数">—</span></div>
+        <div id="learning-due-list" class="learning-snapshot-content"><p class="learning-empty">正在读取复习安排…</p></div>
+      </article>
+    </section>
+    <section aria-labelledby="modules-heading">
+      <div class="section-head"><div><p class="eyebrow">EXPLORE YOUR SUBJECTS</p><h2 id="modules-heading">学科学习</h2></div><label class="search"><span aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.4 10.4 3.1 3.1"/></svg></span><input id="search" type="search" maxlength="100" placeholder="搜索学科、笔记或英语内容…" aria-label="搜索学习功能与本地内容" aria-controls="content-search-results"><kbd>/</kbd></label></div>
+      <div class="module-grid" id="module-grid"></div>
+      <p id="no-results" hidden>没有匹配的功能，请试试“代码”“课程”或“动画”。</p>
+      <section id="content-search" class="content-search" aria-labelledby="content-search-title" aria-live="polite" hidden>
+        <div class="content-search-heading"><div><p class="eyebrow">本机学习内容</p><h3 id="content-search-title">笔记与英语内容</h3></div><span id="content-search-status" role="status">输入关键词搜索随心记和英语阅读</span></div>
+        <button type="button" id="content-search-retry" class="learning-inline-link" hidden>重试搜索</button>
+        <div id="content-search-results" class="content-search-results"></div>
+      </section>
+    </section>
+    <section class="bottom-grid">
+      <section id="learning-tools" class="learning-tools" aria-labelledby="tools-heading"><div class="section-head"><div><p class="eyebrow">PLAN YOUR NEXT STEP</p><h2 id="tools-heading">学习管理</h2></div></div><div id="tool-grid" class="module-grid"></div></section>
+      <article class="path-card">
+        <h2>计算机学习路线</h2>
+        <ol class="learning-path">
+          <li><button data-open="c-visualizer">理解 C 执行<small>运行一个示例，再单步看变量</small></button></li>
+          <li><button data-open="structures" data-route="/course">学习数据结构<small>先读章节，再做交互实验</small></button></li>
+          <li><button data-open="algorithms" data-route="/learn">观察算法<small>按路线学习，单步看变化</small></button></li>
+          <li><button data-open="codebench" data-route="/problems">编程练习<small>用样例验证代码，再提交判题</small></button></li>
+        </ol>
+        <button type="button" class="text-button" data-open="c-library">查阅讲义与例题 ↗</button>
+      </article>
+      <article class="local-card"><p class="eyebrow">ON YOUR COMPUTER</p><h2><span class="local-dot"></span>学习数据留在本机</h2><p id="environment-status">正在检查本地编程环境…</p><button id="data-folder" class="text-button">打开学习数据目录 ↗</button></article>
+    </section>
+    <details class="guide" id="guide">
+      <summary>使用说明与快捷键</summary>
+      <div id="guide-content" class="guide-content">
+        <section><h3>导航与快捷键</h3><p>顶部标签可随时切换模块，切换时保留代码、页面与播放状态。后退、前进仅作用于当前模块。</p><p><kbd>Alt</kbd> + <kbd>1</kbd>～<kbd>9</kbd> 切换模块，<kbd>Alt</kbd> + <kbd>5</kbd> 打开数学实验室，<kbd>Alt</kbd> + <kbd>6</kbd> 打开学习计划，<kbd>Alt</kbd> + <kbd>7</kbd> 打开随心记，<kbd>Alt</kbd> + <kbd>8</kbd> 打开英语阅读，<kbd>Alt</kbd> + <kbd>0</kbd> 回到总览。<kbd>/</kbd> 从总览打开快速搜索，<kbd>Ctrl</kbd> + <kbd>,</kbd> 打开设置，<kbd>Esc</kbd> 关闭弹窗。</p></section>
+        <section><h3>学习计划</h3><p>学习计划支持任务、目标、周期事项与图片备注。按 Enter 可快速创建普通任务，需设置优先级时再展开完整设置。旧清单可在设置中导入 JSON，先预览再确认。退出工作台前，请保存或取消未提交的任务及打开的编辑面板。</p></section>
+        <section><h3>英语阅读</h3><p>支持粘贴或导入 TXT / Markdown 文章。阅读进度自动保存，重启后从原位继续。划选单词、短语或句子即可收藏释义、译文、备注与原句，并可一键定位回原文。词句本支持搜索、标签与编辑。复习提供翻卡回忆与拼写自测，按记得 / 模糊 / 忘记反馈并自动计算下次到期日。也可把词句存为随心记，或在学习计划中创建阅读或复习任务。数据支持整体导出和预览后导入。</p></section>
+        <section><h3>随心记</h3><p>正文支持公式块与代码块，可粘贴、拖入或选择图片并自动保存。笔记可关联正在学习的章节并一键跳转，也能在确认后生成学习计划里的复习任务。删除的笔记先进回收站，可恢复或彻底删除。笔记支持整体导出与导入。</p></section>
+        <section><h3>数学实验室</h3><p>支持章节学习、二维函数、微积分与几何实验，以及三维曲面。二维公式、参数和视口自动保存。三维实验保存为命名快照后可恢复，可在关闭页面前先保存快照。</p></section>
+        <section><h3>编程练习与 C 执行</h3><p>编程练习支持本机的 C / C++ / Python 工具链。数据结构中的 C 判题使用本机 C 编译器，可在模块设置中指定路径。C 执行可视化可选择教学解释器或本机原生执行，分别支持页面说明的 C 子集和本机编译器与调试环境。程序结束后，界面保留结束前最后一帧快照，可回看变量及调用帧。</p></section>
+        <section><h3>学习记录与备份</h3><p>各模块的学习记录存放在项目的数据目录中。旧版应用的数据可通过原有导出、导入功能转入。窗口关闭前会等待学习记录保存，长期保留的数据可在各模块内定期导出备份。</p></section>
+      </div>
+    </details>
+    <footer><span>STUDY TOOLS · 编程与数学，在这里连接</span><span>本地学习 · AI 按需联网</span></footer>
+  </main>
+  <dialog id="computer-menu-dialog" class="learning-dialog" aria-label="计算机模块">
+    <div class="computer-menu-heading">
+      <h2>计算机学习</h2>
+      <p>刚开始学 C，可以先运行一个示例。</p>
+    </div>
+    <div id="computer-menu-items"></div>
+  </dialog>
+  <dialog id="global-help-dialog" class="learning-dialog utility-help-dialog" aria-labelledby="global-help-title">
+    <div class="learning-dialog-header"><h2 id="global-help-title">使用说明与快捷键</h2><button type="button" id="global-help-close" class="learning-dialog-close" aria-label="关闭使用帮助" title="关闭 · Esc"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+    <div class="learning-dialog-body" id="global-help-body"></div>
+  </dialog>
+  <dialog id="global-search-dialog" class="learning-dialog utility-search-dialog" aria-labelledby="global-search-title">
+    <div class="learning-dialog-header"><h2 id="global-search-title">快速搜索</h2><button type="button" id="global-search-close" class="learning-dialog-close" aria-label="关闭搜索" title="关闭 · Esc"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+    <div class="learning-dialog-body" id="global-search-body">
+      <label class="search utility-search-field"><span aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.4 10.4 3.1 3.1"/></svg></span><input id="global-search-input" type="search" maxlength="100" placeholder="搜索学科、笔记或英语内容…" aria-label="搜索学习模块与本地内容" autofocus><kbd>Esc</kbd></label>
+      <div class="utility-module-search" id="utility-module-search" hidden><h3>学习模块</h3><div id="utility-module-results"></div></div>
+      <p class="utility-search-empty" id="utility-search-hint">输入关键词，查找学习模块、随心记和英语内容。</p>
+    </div>
+  </dialog>
+  <dialog id="workbench-settings" aria-labelledby="settings-title" aria-describedby="settings-description">
+    <div class="settings-header"><div><p class="settings-eyebrow">MAKE IT YOURS</p><h2 id="settings-title">工作台设置</h2><p id="settings-description">调整你的学习空间，修改后自动保存。</p></div><button id="settings-close" class="settings-close" aria-label="关闭设置" title="关闭 · Esc"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+    <div class="settings-body">
+      <section class="settings-section" aria-labelledby="settings-appearance-title">
+        <div class="settings-section-heading"><h3 id="settings-appearance-title">界面外观</h3><span>01 / APPEARANCE</span></div>
+        <div class="settings-row"><div><label for="settings-theme">工作台主题</label><p>总览、学习板块和助手使用同一套深浅配色。</p></div><select class="settings-own" id="settings-theme"><option value="dark">深色</option><option value="light">浅色</option></select></div>
+        <div class="settings-row"><div><label for="settings-transparency">UI 透明度</label><p>对所有页面生效，文字保持清晰。拖动时只保留滑条，松手后保存并恢复设置。</p></div><div class="settings-range"><input class="settings-own" id="settings-transparency" type="range" min="0" max="70" step="5" value="20"><output id="settings-transparency-value" for="settings-transparency">20%</output></div></div>
+        <div class="settings-row"><div><label for="settings-zoom">界面缩放</label><p>调整工作台和各学习模块的文字、控件大小。</p></div><select class="settings-own" id="settings-zoom"><option value="90">90%</option><option value="95">95%</option><option value="100">100% · 默认</option><option value="105">105%</option><option value="110">110%</option><option value="115">115%</option><option value="120">120%</option><option value="125">125%</option></select></div>
+        <div class="settings-row"><div><label for="settings-text-size">文字尺寸</label><p>单独调整工作台、学习模块和助手的文字大小，保留标题与正文的层次。</p></div><select class="settings-own" id="settings-text-size"><option value="80">80% · 较小</option><option value="90">90% · 小</option><option value="100">100% · 默认</option><option value="110">110% · 大</option><option value="120">120% · 较大</option><option value="130">130% · 很大</option><option value="140">140% · 特大</option></select></div>
+        <button id="settings-reset-appearance" class="settings-link settings-own">恢复默认外观</button>
+      </section>
+      <section class="settings-section" aria-labelledby="settings-background-title">
+        <div class="settings-section-heading"><h3 id="settings-background-title">总览背景</h3><span>02 / BACKGROUND</span></div>
+        <div id="wallpaper-choices" class="wallpaper-choices" role="group" aria-label="选择工作台背景"></div>
+        <div class="wallpaper-upload-row"><button type="button" class="btn" id="wallpaper-upload">＋ 上传图片</button><input id="wallpaper-file" type="file" accept="image/jpeg,image/png,image/webp" hidden><span>支持 JPG、PNG、WebP；非 16:9 图片可自行裁剪</span></div>
+        <p id="wallpaper-upload-status" class="wallpaper-upload-status" role="status" aria-live="polite"></p>
+    <div class="wallpaper-preferences" aria-label="工作台背景设置">
+      <div><span class="wallpaper-symbol" aria-hidden="true">◈</span><span><span id="wallpaper-name">绯樱凝眸 · 默认背景</span><small id="wallpaper-status" role="status">静音循环 · 窗口失焦或打开设置时暂停</small></span></div>
+      <label><input id="wallpaper-motion" type="checkbox" checked> 播放背景动效</label>
+      <label class="wallpaper-dim-label" for="wallpaper-dim">背景压暗 <input id="wallpaper-dim" type="range" min="10" max="75" step="5" value="25"><output id="wallpaper-dim-value" for="wallpaper-dim">25%</output></label>
+    </div>
+      </section>
+      <section class="settings-section" aria-labelledby="settings-window-title">
+        <div class="settings-section-heading"><h3 id="settings-window-title">窗口与启动</h3><span>03 / WORKSPACE</span></div>
+        <div class="settings-row"><div><label for="settings-always-on-top">窗口始终置顶</label><p>切换到其他应用时，让学习工作台保持在前面。</p></div><label class="settings-switch"><input class="settings-own" id="settings-always-on-top" type="checkbox" aria-labelledby="settings-always-on-top-label"><span aria-hidden="true"></span><b id="settings-always-on-top-label" class="settings-sr-only">窗口始终置顶</b></label></div>
+        <div class="settings-row"><div><label for="settings-startup">启动后打开</label><p>选择总览、上次使用的模块或固定学习模块。</p></div><select class="settings-own" id="settings-startup"><option value="home">工作台总览</option><option value="last">上次使用的模块</option></select></div>
+        <div class="boot-preferences" aria-label="开屏动画设置"><div><span class="boot-preferences-spark" aria-hidden="true">✦</span><span>全息开屏<small id="boot-state-label">每次启动，开启新的探索</small></span></div><label><input id="boot-settings-enabled" type="checkbox" checked> 启动时播放</label><label><input id="settings-boot-muted" type="checkbox"> 开屏静音</label><button class="btn" id="boot-replay">重播开屏 ↗</button></div>
+      </section>
+      <section class="settings-section settings-utilities" aria-label="学习数据与快捷键"><div><h3>学习数据</h3><p>各学习模块中的记录保存在本机。</p><button id="settings-data-folder" class="settings-link">打开学习数据目录 ↗</button></div><div><h3>快捷操作</h3><p><kbd>Ctrl</kbd> + <kbd>,</kbd> 打开设置<br><kbd>Esc</kbd> 关闭设置<br><kbd>Alt</kbd> + <kbd>0</kbd> 返回总览</p></div></section>
+    </div>
+    <div class="settings-footer"><span id="settings-save-status" role="status">设置保存在本机</span><button id="settings-done" class="btn btn-primary">完成</button></div>
+  </dialog>
+  <dialog id="wallpaper-crop" aria-labelledby="wallpaper-crop-title" aria-describedby="wallpaper-crop-help">
+    <div class="wallpaper-crop-header"><div><h2 id="wallpaper-crop-title">调整背景图片</h2><p id="wallpaper-crop-help">拖动图片选择位置，也可用方向键微调。画框内为 16:9 背景。</p></div><button type="button" class="wallpaper-crop-close" id="wallpaper-crop-close" aria-label="取消裁剪"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+    <canvas id="wallpaper-crop-preview" width="960" height="540" tabindex="0" aria-label="裁剪预览，拖动图片或使用方向键调整位置"></canvas>
+    <label class="wallpaper-crop-zoom" for="wallpaper-crop-zoom">缩放 <input type="range" id="wallpaper-crop-zoom" min="1" max="3" step="0.01" value="1"><output id="wallpaper-crop-zoom-value">100%</output></label>
+    <p id="wallpaper-crop-error" role="alert"></p>
+    <div class="wallpaper-crop-actions"><button type="button" id="wallpaper-crop-cancel">取消</button><button type="button" id="wallpaper-crop-save">保存并使用</button></div>
+  </dialog>
+    <dialog id="learning-profile-dialog" class="learning-dialog" aria-labelledby="learning-profile-title" aria-describedby="learning-profile-description">
+      <div class="learning-dialog-header"><div><p class="learning-dialog-eyebrow">按自己的节奏学习</p><h2 id="learning-profile-title">本地学习档案</h2><p id="learning-profile-description">可跳过，也可随时修改。只用于给出简单、透明的学习时间建议。</p></div><button type="button" id="learning-profile-close" class="learning-dialog-close" aria-label="关闭学习档案" title="关闭 · Esc"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+      <div class="learning-dialog-body">
+        <label class="learning-field" for="learning-exam">考试或学习目标<input id="learning-exam" maxlength="80" placeholder="例如：期末复习、备考"></label>
+        <fieldset class="learning-subjects"><legend>近期科目（可多选）</legend><label><input type="checkbox" name="learning-subject" value="数学"> 数学</label><label><input type="checkbox" name="learning-subject" value="英语"> 英语</label><label><input type="checkbox" name="learning-subject" value="算法"> 算法</label><label><input type="checkbox" name="learning-subject" value="数据结构"> 数据结构</label><label><input type="checkbox" name="learning-subject" value="C 语言"> C 语言</label><label><input type="checkbox" name="learning-subject" value="其他"> 其他</label></fieldset>
+        <label class="learning-field" for="learning-chapter">当前章节或主题<input id="learning-chapter" maxlength="120" placeholder="例如：函数与导数"></label>
+        <label class="learning-field" for="learning-minutes">今天可用时间（分钟）<input id="learning-minutes" type="number" min="0" max="1440" step="5" inputmode="numeric" placeholder="可留空"></label>
+        <p id="learning-profile-suggestion" class="learning-explanation">建议仅用于安排今天的节奏；跳过也不会影响使用任何模块。</p>
+        <p id="learning-profile-status" class="learning-dialog-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="learning-dialog-actions"><button type="button" id="learning-profile-skip" class="learning-secondary-button">跳过设置</button><button type="button" id="learning-profile-save" class="learning-primary-button">保存档案</button></div>
+    </dialog>
+    <dialog id="feedback-dialog" class="learning-dialog feedback-dialog" aria-labelledby="feedback-title" aria-describedby="feedback-description">
+      <div class="learning-dialog-header">
+        <div>
+          <h2 id="feedback-title">使用反馈</h2>
+          <p id="feedback-description">保存草稿，或导出本地反馈文件供分享。</p>
+        </div>
+        <button type="button" id="feedback-close" class="learning-dialog-close" aria-label="关闭反馈" title="关闭 · Esc"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </div>
+      <div id="feedback-body" class="learning-dialog-body">
+        <div class="feedback-fields">
+          <label class="learning-field" for="feedback-category">反馈类型
+            <select id="feedback-category"><option value="problem">问题反馈</option><option value="suggestion">功能建议</option><option value="other">其他</option></select>
+          </label>
+          <label class="learning-field" for="feedback-summary"><span>简要标题 <small>选填</small></span>
+            <input id="feedback-summary" maxlength="120" placeholder="用一句话概括">
+          </label>
+        </div>
+        <label class="learning-field" for="feedback-actual"><span>反馈内容 <small>导出必填</small></span>
+          <textarea id="feedback-actual" maxlength="4000" rows="4" aria-required="true" placeholder="描述实际发生了什么，例如页面表现或错误提示。" autofocus></textarea>
+        </label>
+        <details id="feedback-details" class="feedback-details">
+          <summary>补充详情 <small>选填</small></summary>
+          <div class="feedback-detail-fields">
+            <label class="learning-field" for="feedback-steps">复现步骤
+              <textarea id="feedback-steps" maxlength="4000" rows="3" placeholder="例如：打开英语阅读 → 进入词句本 → 搜索关键词"></textarea>
+            </label>
+            <label class="learning-field" for="feedback-goal">预期结果
+              <textarea id="feedback-goal" maxlength="4000" rows="3" placeholder="描述你原本希望看到的结果"></textarea>
+            </label>
+            <label class="learning-field" for="feedback-impact">对学习的影响
+              <select id="feedback-impact"><option value="low">较轻 · 略有不便</option><option value="medium">中等 · 打断了学习</option><option value="high">较大 · 无法继续或数据受影响</option></select>
+            </label>
+          </div>
+        </details>
+        <div class="feedback-attachment">
+          <div class="learning-screenshot-block">
+            <div><strong>截图 <small>选填</small></strong><p>PNG 或 JPEG，2 MB 以内</p></div>
+            <button type="button" id="feedback-capture" class="learning-secondary-button">选择截图…</button>
+          </div>
+          <div id="feedback-attachment-selected" class="feedback-attachment-selected" hidden>
+            <div id="feedback-screenshot-preview" class="feedback-screenshot-preview" aria-live="polite"></div>
+            <button type="button" id="feedback-screenshot-remove" class="learning-quiet-button">移除</button>
+          </div>
+        </div>
+        <label class="learning-check-row feedback-context-option">
+          <input type="checkbox" id="feedback-include-context" aria-describedby="feedback-context-source">
+          附上模块名称和工作台版本
+        </label>
+        <p id="feedback-context-source" class="learning-context-source"></p>
+      </div>
+      <div class="learning-dialog-actions feedback-actions">
+        <p id="feedback-status" class="learning-dialog-status" role="status" aria-live="polite"></p>
+        <div class="feedback-action-buttons">
+          <button type="button" id="feedback-save" class="learning-secondary-button">保存草稿</button>
+          <button type="button" id="feedback-export" class="learning-primary-button">导出反馈…</button>
+        </div>
+      </div>
+    </dialog>
+    <section id="module-state" hidden aria-live="polite"><div class="state-symbol">↗</div><h1 id="state-title">正在打开学习模块…</h1><p id="state-message"></p><button id="retry" hidden>重新加载</button><button id="return-home">返回总览</button></section>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

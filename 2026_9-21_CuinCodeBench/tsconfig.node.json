@@ -1,0 +1,50 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "exactOptionalPropertyTypes": false,
+    "forceConsistentCasingInFileNames": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "paths": {
+      "@shared": ["./src/shared"],
+      "@shared/*": ["./src/shared/*"],
+      "@main/*": ["./src/main/*"]
+    },
+    "outDir": "./out/tsbuild-node",
+    "rootDir": "."
+  },
+  "include": [
+    "electron.vite.config.ts",
+    "vitest.config.ts",
+    "src/main/**/*",
+    "src/preload/**/*",
+    "src/shared/**/*",
+    "src/renderer/src/components/JudgeResultPanel.tsx",
+    "src/renderer/src/components/RunResultPanel.tsx",
+    "src/renderer/src/components/MarkdownView.tsx",
+    "src/renderer/src/lib/display.ts",
+    "src/renderer/src/lib/sanitize-markdown.ts",
+    "tests/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "tests/workspace-ui.test.tsx",
+    "tests/settings-ui.test.tsx",
+    "tests/review-ui.test.tsx",
+    "tests/textbook-problems-ui.test.tsx"
+  ]
+}

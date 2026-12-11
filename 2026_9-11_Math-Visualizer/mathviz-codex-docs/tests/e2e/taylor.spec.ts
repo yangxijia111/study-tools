@@ -1,0 +1,22 @@
+import {expect,test} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+test('Taylor 实验：阶数、中心、误差、奇点恢复和切换',async({page},info)=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+ await page.goto('/lab');const field=page.locator('math-field').first();await expect(field).toBeVisible();
+ const latex=async(value:string):Promise<void>=>{await field.evaluate((e,v)=>{(e as HTMLElement&{value:string}).value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},value);};
+ await latex('x^2');await page.getByRole('button', { name: 'Taylor', exact: true }).click();await expect(page.getByLabel('Taylor 点误差')).toHaveText('0');
+ await expect(page.locator('[data-expression-id="lesson:taylor"]')).toHaveCount(1);
+ await page.getByLabel('Taylor 阶数').fill('1');await expect(page.getByLabel('Taylor 点误差')).toHaveText('0.25');
+ await page.getByLabel('Taylor 展开中心').fill('1');await expect(page.getByLabel('Taylor 近似值')).toHaveText('2');
+ await page.getByLabel('Taylor 阶数').fill('5');await page.getByLabel('Taylor 展开中心').fill('0');await latex(String.raw`\sin(x)`);
+ await expect(page.getByLabel('Taylor 近似值')).toHaveText('0.47942708');
+ await page.getByLabel('显示点线误差曲线').check();await expect(page.locator('[data-expression-id="lesson:taylor-error"]')).toHaveCount(1);
+ await page.getByLabel('Taylor 阶数').fill('2');await latex('1/x');await expect(page.getByText(/已隐藏近似曲线/)).toBeVisible();await expect(page.locator('[data-expression-id="lesson:taylor"]')).toHaveCount(0);
+ await page.getByLabel('Taylor 展开中心').fill('1');await expect(page.locator('[data-expression-id="lesson:taylor"]')).toHaveCount(1);
+ await latex('x+');await expect(page.getByText('当前使用上次合法公式进行 Taylor 实验。')).toBeVisible();
+ await page.getByRole('button', { name: '积分', exact: true }).click();await expect(page.getByRole('button', { name: 'Taylor', exact: true })).toHaveAttribute('aria-pressed', 'false');await expect(page.locator('[data-expression-id="lesson:taylor"]')).toHaveCount(0);
+ await page.getByRole('button', { name: 'Taylor', exact: true }).click();await expect(page.getByLabel('Taylor 展开中心')).toHaveValue('1');
+ await latex(String.raw`\sin(x)`);await page.getByLabel('Taylor 展开中心').fill('0');await page.getByLabel('Taylor 阶数').fill('5');await expect(page.getByLabel('Taylor 近似值')).toHaveText('0.47942708');
+ expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([]);expect(errors).toEqual([]);
+ await page.screenshot({path:info.outputPath('taylor.png'),fullPage:true});
+});

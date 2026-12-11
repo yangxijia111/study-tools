@@ -1,0 +1,143 @@
+{
+  "version": 2,
+  "subject": "C 语言",
+  "generatedAt": "2026-11-15T00:00:00.000Z",
+  "documents": {
+    "示例讲义-上.pdf": {
+      "object": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+      "pages": 6
+    },
+    "示例讲义-下.pdf": {
+      "object": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+      "pages": 6
+    },
+    "示例图册.pdf": {
+      "object": "f9e8d7c6b5a49382716051423344556677889900aabbccddeeff001122334455",
+      "pages": 2
+    }
+  },
+  "aliases": {
+    "示例讲义-下.pdf": "示例讲义-上.pdf"
+  },
+  "groups": [
+    {
+      "id": "g1",
+      "name": "入门与环境"
+    },
+    {
+      "id": "g2",
+      "name": "指针"
+    },
+    {
+      "id": "g3",
+      "name": "综合习题"
+    }
+  ],
+  "topics": [
+    {
+      "id": "main-entry",
+      "label": "main 函数与程序结构",
+      "group": "入门与环境",
+      "count": 1
+    },
+    {
+      "id": "wild-pointer",
+      "label": "野指针",
+      "group": "指针",
+      "count": 1
+    },
+    {
+      "id": "exercise-sets",
+      "label": "课后习题集与答案",
+      "group": "综合习题",
+      "count": 2
+    }
+  ],
+  "entries": [
+    {
+      "id": "e001",
+      "topic": "main-entry",
+      "type": "讲解",
+      "file": "示例讲义-上.pdf",
+      "page": 1,
+      "date": null,
+      "quote": "示例讲义第一页正文：main 函数是程序的唯一入口",
+      "subject": "C 语言"
+    },
+    {
+      "id": "e002",
+      "topic": "wild-pointer",
+      "type": "易错点",
+      "file": "示例讲义-上.pdf",
+      "page": 2,
+      "date": null,
+      "quote": "指针变量在定义时如果未初始化就是野指针",
+      "subject": "C 语言"
+    },
+    {
+      "id": "e003",
+      "topic": "exercise-sets",
+      "type": "例题",
+      "file": "示例讲义-上.pdf",
+      "page": 5,
+      "date": null,
+      "quote": "示例讲义第五页正文：课后习题第一题",
+      "subject": "C 语言"
+    },
+    {
+      "id": "e004",
+      "subject": "C 语言",
+      "topic": "exercise-sets",
+      "type": "例题",
+      "file": "示例讲义-上.pdf",
+      "page": 1,
+      "date": null,
+      "quote": "所有功能都必须放在函数里"
+    }
+  ],
+  "pages": {
+    "示例讲义-上.pdf": {
+      "pages": 6,
+      "status": [
+        "已编目",
+        "已编目",
+        "无实质正文",
+        "需人工查看",
+        "已编目",
+        "需人工查看"
+      ]
+    },
+    "示例讲义-下.pdf": {
+      "pages": 6,
+      "status": [
+        "已编目",
+        "已编目",
+        "无实质正文",
+        "需人工查看",
+        "已编目",
+        "需人工查看"
+      ],
+      "aliasOf": "示例讲义-上.pdf"
+    },
+    "示例图册.pdf": {
+      "pages": 2,
+      "status": [
+        "无实质正文",
+        "无实质正文"
+      ]
+    }
+  },
+  "stats": {
+    "documents": 3,
+    "pages": 14,
+    "entries": 4,
+    "topics": 3,
+    "aliasPages": 6,
+    "coverage": {
+      "已编目": 6,
+      "无实质正文": 4,
+      "需人工查看": 4
+    },
+    "subject": "C 语言"
+  }
+}

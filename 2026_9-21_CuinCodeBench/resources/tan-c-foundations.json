@@ -1,0 +1,56 @@
+{
+  "format": "cuincodebench.problems",
+  "version": 1,
+  "problems": [
+    {
+      "title": "自写示例 01 · 工作台贴纸",
+      "description": "一个工作台已有 b 张贴纸，又收到 a 包贴纸，每包有 c 张。计算现在共有多少张。所有量均为0至100的整数。\n\n### 解题思路\n把新收到的包数乘以每包数量，再加上已有数量。\n\n### 参考程序\n\n```c\n#include <stdio.h>\nint main(void) {\n    int base, packs, each;\n    if (scanf(\"%d %d %d\", &base, &packs, &each) != 3) return 1;\n    printf(\"%d\\n\", base + packs * each);\n    return 0;\n}\n```\n\n### 来源\n2026-12-11为公开版功能演示独立编写（AI辅助）的原创示例；题干、程序与用例均在本次编写，不依据教材题号或公开答案改写。",
+      "difficulty": "easy",
+      "tags": [
+        "公开版自写示例"
+      ],
+      "inputDesc": "一行三个整数 b a c，范围均为0至100。",
+      "outputDesc": "输出贴纸总数和换行。",
+      "samples": [
+        {
+          "input": "3 2 4\n",
+          "output": "11\n"
+        },
+        {
+          "input": "0 0 0\n",
+          "output": "0\n"
+        }
+      ],
+      "initialCode": {
+        "c": "#include <stdio.h>\nint main(void) {\n    // 请根据示例题意完成程序。\n    return 0;\n}\n",
+        "cpp": "#include <iostream>\nint main() { return 0; }\n",
+        "python": "# 请根据示例题意完成程序。\n"
+      },
+      "testCases": [
+        {
+          "stdin": "3 2 4\n",
+          "expectedStdout": "11\n",
+          "timeoutMs": 5000
+        },
+        {
+          "stdin": "0 0 0\n",
+          "expectedStdout": "0\n",
+          "timeoutMs": 5000
+        },
+        {
+          "stdin": "100 100 100\n",
+          "expectedStdout": "10100\n",
+          "timeoutMs": 5000
+        },
+        {
+          "stdin": "7 0 9\n",
+          "expectedStdout": "7\n",
+          "timeoutMs": 5000
+        }
+      ],
+      "referenceSolution": {
+        "c": "#include <stdio.h>\nint main(void) {\n    int base, packs, each;\n    if (scanf(\"%d %d %d\", &base, &packs, &each) != 3) return 1;\n    printf(\"%d\\n\", base + packs * each);\n    return 0;\n}\n"
+      }
+    }
+  ]
+}

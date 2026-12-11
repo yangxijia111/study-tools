@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>随心记 · Study Tools</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="root">
+    <div class="notes-app" data-view="list">
+      <header class="notes-topbar">
+        <div class="notes-heading"><span class="notes-mark" aria-hidden="true">✎</span><div><h1>随心记</h1><p>所有学科的随手笔记 · 本地保存</p></div></div>
+        <div class="notes-actions">
+          <button id="btn-import" type="button" title="导入 .md / .markdown 文件或 JSON 备份">导入 Markdown / 备份</button>
+          <button id="btn-export" type="button" title="导出全部笔记与图片为 JSON 备份">JSON 备份</button>
+          <button id="btn-new" type="button" class="primary">＋ 新建笔记</button>
+        </div>
+      </header>
+
+      <details id="handoff-guide" class="handoff-guide">
+        <summary>在设备间手动接力笔记：选对文件格式</summary>
+        <div class="handoff-content">
+          <p class="handoff-intro">这是通过文件手动接力，不会实时同步，也不会把其他学习模块的数据一并迁移。</p>
+          <div class="handoff-options">
+            <section class="handoff-option" aria-labelledby="handoff-markdown-title">
+              <h2 id="handoff-markdown-title">只接力一篇正文：Markdown（.md）</h2>
+              <ol>
+                <li>在笔记中选中一篇，点「导出本篇 .md」。</li>
+                <li>把文件自行传到手机，用文本编辑器修改正文，再传回这台设备。</li>
+                <li>点「导入 Markdown / 备份」选回文件，预览后确认导入为一篇新笔记。</li>
+              </ol>
+              <p>文件只含这一篇 Markdown 正文，不含图片附件、标签、学科、关联或其他笔记；导入时标题从首个一级标题或文件名生成。</p>
+            </section>
+            <section class="handoff-option" aria-labelledby="handoff-backup-title">
+              <h2 id="handoff-backup-title">备份整份随心记：JSON</h2>
+              <ol>
+                <li>点「JSON 备份」，保存文件后自行传递或妥善保管。</li>
+                <li>在目标设备的随心记中点「导入 Markdown / 备份」，选中 JSON 文件并先检查预览。</li>
+              </ol>
+              <p>备份包含导出时的笔记及图片附件；它是文件备份，不是手机端应用或自动同步服务。</p>
+            </section>
+          </div>
+          <p class="handoff-safety">两种格式都先预览再决定。确认后只新增，不覆盖或删除已有笔记；编号冲突会另存为副本。取消或关闭预览都不会写入。</p>
+        </div>
+      </details>
+
+      <div class="notes-layout">
+        <aside class="notes-side" aria-label="笔记检索">
+          <div class="side-row">
+            <div class="view-switch" role="tablist" aria-label="笔记视图">
+              <button id="tab-list" type="button" role="tab" aria-selected="true">笔记</button>
+              <button id="tab-trash" type="button" role="tab" aria-selected="false">回收站</button>
+            </div>
+            <select id="subject-filter" aria-label="按学科筛选">
+              <option value="all">全部学科</option>
+            </select>
+          </div>
+          <label class="side-search">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="search-input" type="search" placeholder="搜关键词或 #标签，用空格组合" aria-label="搜索笔记" aria-controls="note-list" title="搜索标题、正文、学科、标签和关联标题。#标签 按完整标签匹配，回车打开首条笔记。">
+          </label>
+          <div class="search-summary">
+            <span id="search-count" role="status" aria-live="polite" aria-atomic="true"></span>
+            <button id="clear-filters" type="button" hidden>清除筛选</button>
+          </div>
+          <div id="note-list" class="note-list" role="list" aria-label="笔记列表"></div>
+          <button id="more-notes" class="more-notes" type="button" aria-controls="note-list" hidden>显示更多笔记</button>
+          <div id="empty-list" class="empty-state" hidden>
+            <p class="empty-title">还没有笔记</p>
+            <p>上课、刷题或读文献时，随手记下想法、贴上截图，之后从这里复习。</p>
+            <button id="empty-new" type="button" class="primary">＋ 新建第一篇笔记</button>
+          </div>
+          <div id="empty-search" class="empty-state" hidden>
+            <p class="empty-title">没有匹配的笔记</p>
+            <p>试试更短的关键词，或清除筛选查看全部笔记。</p>
+          </div>
+          <div id="empty-trash" class="empty-state" hidden>
+            <p class="empty-title">回收站是空的</p>
+            <p>删除的笔记会先放到这里，可随时恢复。</p>
+          </div>
+        </aside>
+
+        <section id="editor-empty" class="editor-empty" hidden>
+          <div class="editor-empty-card">
+            <p class="empty-title">选择左侧的笔记开始阅读，或新建一篇</p>
+            <p>支持直接粘贴 AI Markdown，或导入 .md 文件自动预览；<br>图片请通过「添加图片」、粘贴或拖入管理，还可关联章节与建立复习任务。</p>
+            <button id="empty-new-2" type="button" class="primary">＋ 新建笔记</button>
+          </div>
+        </section>
+
+        <section id="editor" class="editor" hidden aria-label="笔记编辑器">
+          <div class="editor-head">
+            <input id="note-title" type="text" placeholder="笔记标题…" aria-label="笔记标题" maxlength="200">
+            <div class="save-state"><span id="save-status" class="status-clean">无修改</span>
+              <button id="btn-save" type="button" title="立即保存（Ctrl+S）">保存</button></div>
+          </div>
+          <div id="save-banner" class="save-banner" hidden>
+            <span id="save-banner-text"></span><button id="btn-retry-save" type="button">重试保存</button>
+          </div>
+
+          <div class="editor-meta">
+            <label class="meta-field">学科
+              <select id="note-subject" aria-label="笔记学科"></select>
+            </label>
+            <input id="subject-custom" type="text" placeholder="自定义学科" aria-label="自定义学科" maxlength="30" hidden>
+            <label class="meta-field grow">标签（用空格或逗号分隔）
+              <input id="note-tags" type="text" placeholder="例如：链表 期中 错题" aria-label="笔记标签">
+            </label>
+          </div>
+
+          <div class="link-row">
+            <span class="link-caption">关联学习内容</span>
+            <select id="link-module" aria-label="关联模块"></select>
+            <select id="link-route" aria-label="关联页面"></select>
+            <input id="link-label" type="text" placeholder="关联标题" aria-label="关联标题" maxlength="80">
+            <button id="btn-capture-link" type="button" title="关联到最近浏览的学习页面">关联上次学习位置</button>
+            <button id="btn-open-link" type="button" title="打开关联的学习内容">↗ 打开</button>
+            <button id="btn-clear-link" type="button" title="清除关联">清除</button>
+          </div>
+          <p id="link-hint" class="link-hint" hidden></p>
+
+          <div class="editor-tools">
+            <button id="btn-code" type="button" title="把选中文字放入代码块">代码块</button>
+            <button id="btn-formula" type="button" title="把选中文字放入公式块">公式</button>
+            <button id="btn-add-image" type="button" title="选择图片文件">添加图片</button>
+            <button id="btn-export-markdown" type="button" title="导出当前笔记的 Markdown 源正文；附件请使用 JSON 备份">导出本篇 .md</button>
+            <input id="file-input" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/bmp,image/svg+xml" multiple hidden>
+            <span class="tools-tip">可直接粘贴 AI Markdown；Ctrl+V / 拖入图片作为附件</span>
+            <span class="tools-spacer"></span>
+            <div class="view-switch" role="tablist" aria-label="正文视图">
+              <button id="tab-edit" type="button" role="tab" aria-controls="note-body" aria-selected="true">编辑</button>
+              <button id="tab-split" type="button" role="tab" aria-controls="note-body body-preview" aria-selected="false">双栏</button>
+              <button id="tab-preview" type="button" role="tab" aria-controls="body-preview" aria-selected="false">预览</button>
+            </div>
+          </div>
+
+          <div id="attach-strip" class="attach-strip" hidden></div>
+
+          <div class="editor-body" data-body-view="edit">
+            <textarea id="note-body" placeholder="写点什么，或直接粘贴 AI Markdown…&#10;&#10;支持标题、列表、任务、表格、代码块、引用和 $$ 公式块。&#10;图片请使用「添加图片」管理附件。" aria-label="笔记正文 Markdown 源码" spellcheck="false"></textarea>
+            <div id="body-preview" class="body-preview" role="region" aria-label="Markdown 正文预览" tabindex="0" hidden></div>
+          </div>
+
+          <footer class="editor-foot">
+            <button id="btn-review-task" type="button" class="accent">＋ 添加复习任务</button>
+            <span class="foot-meta" id="foot-meta"></span>
+            <span class="foot-spacer"></span>
+            <button id="btn-delete" type="button" class="danger">移入回收站</button>
+          </footer>
+        </section>
+      </div>
+
+      <div id="drop-overlay" class="drop-overlay" hidden><div>松手放入图片 ↧</div></div>
+
+      <dialog id="dlg-review" class="dialog" aria-labelledby="dlg-review-title">
+        <form method="dialog">
+          <h2 id="dlg-review-title">添加复习任务</h2>
+          <p class="dialog-note">将保存到「学习计划」的收件箱视图，由学习计划统一管理。保存后会自动切换到学习计划。</p>
+          <label class="field">任务标题<input id="review-title" type="text" maxlength="200"></label>
+          <div class="dialog-grid">
+            <label class="field">优先级
+              <select id="review-priority">
+                <option value="0">P0 · 无标记</option>
+                <option value="1" selected>P1 · 重要（默认）</option>
+                <option value="2">P2 · 较高</option>
+                <option value="3">P3 · 紧急</option>
+              </select>
+            </label>
+            <label class="field">截止日期（可选）<input id="review-due" type="date"></label>
+          </div>
+          <label class="field">标签（可选）<input id="review-tags" type="text" placeholder="复习 随心记"></label>
+          <div class="dialog-actions">
+            <button type="submit" value="cancel" class="plain">取消</button>
+            <button type="submit" value="ok" id="review-confirm" class="primary">确认并保存</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="dlg-import" class="dialog" aria-labelledby="dlg-import-title">
+        <h2 id="dlg-import-title">导入 Markdown / JSON 备份</h2>
+        <p id="import-summary" class="dialog-note"></p>
+        <p id="import-kind-note" class="dialog-note import-kind-note"></p>
+        <ul id="import-titles" class="import-titles"></ul>
+        <p class="dialog-note warn">确认后只新增所选文件中的笔记，不会覆盖或删除现有内容；编号冲突会把导入内容另存为新副本，原笔记保留。点击「取消」或关闭预览，不会导入文件中的笔记。</p>
+        <div class="dialog-actions">
+          <button id="import-cancel" type="button" class="plain">取消</button>
+          <button id="import-confirm" type="button" class="primary">确认导入</button>
+        </div>
+      </dialog>
+
+      <div id="toast" role="status" hidden></div>
+    </div>
+  </div>
+  <script src="./vendor/marked.umd.js" defer></script>
+  <script src="./vendor/purify.min.js" defer></script>
+  <script src="./markdown.js" defer></script>
+  <script src="./search.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

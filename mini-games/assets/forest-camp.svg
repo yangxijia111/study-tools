@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="260" viewBox="0 0 600 260" fill="none" role="img" aria-labelledby="fc-title fc-desc">
+  <title id="fc-title">薄荷暮色中的森林营地</title>
+  <desc id="fc-desc">层叠绿树围着一顶暖黄色帐篷，小溪流经草地，营火、星星和萤火虫照亮安静的露营时光。</desc>
+  <defs>
+    <linearGradient id="fc-sky" x1="300" y1="0" x2="300" y2="230" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#dcefe4"/><stop offset="0.6" stop-color="#ebf2df"/><stop offset="1" stop-color="#f5edcf"/>
+    </linearGradient>
+    <linearGradient id="fc-ground" x1="300" y1="159" x2="300" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c6dfac"/><stop offset="1" stop-color="#a7cb96"/>
+    </linearGradient>
+    <linearGradient id="fc-leaf" x1="0" y1="0" x2="0.65" y2="1">
+      <stop stop-color="#a4d19e"/><stop offset="1" stop-color="#6caa86"/>
+    </linearGradient>
+    <linearGradient id="fc-pine-leaf" x1="0" y1="0" x2="0.7" y2="1">
+      <stop stop-color="#8fbda3"/><stop offset="1" stop-color="#659b85"/>
+    </linearGradient>
+    <linearGradient id="fc-bark" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#c2b084"/><stop offset="1" stop-color="#a0926d"/>
+    </linearGradient>
+    <linearGradient id="fc-canvas" x1="204" y1="110" x2="305" y2="214" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffe3a2"/><stop offset="0.6" stop-color="#f4c77c"/><stop offset="1" stop-color="#e8b16c"/>
+    </linearGradient>
+    <linearGradient id="fc-front" x1="329" y1="106" x2="338" y2="213" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f4ca83"/><stop offset="1" stop-color="#e7a36a"/>
+    </linearGradient>
+    <linearGradient id="fc-interior" x1="328" y1="132" x2="339" y2="210" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#50745c"/><stop offset="1" stop-color="#80916a"/>
+    </linearGradient>
+    <linearGradient id="fc-stream" x1="540" y1="173" x2="563" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c3e6d9"/><stop offset="1" stop-color="#9bcfc4"/>
+    </linearGradient>
+    <radialGradient id="fc-firelight">
+      <stop stop-color="#ffe1a0" stop-opacity="0.9"/><stop offset="0.55" stop-color="#ffe8ae" stop-opacity="0.4"/><stop offset="1" stop-color="#ffe8ae" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fc-lantern-light">
+      <stop stop-color="#ffebac" stop-opacity="0.7"/><stop offset="1" stop-color="#ffebac" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="fc-frame"><rect width="600" height="260" rx="22"/></clipPath>
+    <symbol id="fc-far-pine" viewBox="0 0 42 100">
+      <path d="M19 100V83L1 84l12-20-10 2 14-25-10 3L21 5l15 39-10-3 14 25-10-2 11 20-18-1v17Z" fill="#b2d1bd"/>
+    </symbol>
+    <symbol id="fc-pine" viewBox="0 0 84 162">
+      <path d="M36 119 35 159q7 4 14 0l-2-42" fill="url(#fc-bark)" stroke="#54785b" stroke-width="2"/>
+      <path d="M42 3 19 43l13-3L9 80l17-4L1 119q41 22 82 0L58 76l17 4-23-40 13 3Z" fill="url(#fc-pine-leaf)" stroke="#527c60" stroke-width="2" stroke-linejoin="round"/>
+      <path d="m40 14-14 25m9 15L19 77m9 17-17 23" stroke="#bbdba9" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M29 43q12 5 25 0M21 79q21 9 42 0M14 119q28 10 54 0" stroke="#5d9779" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="m39 135 0 15" stroke="#d7c799" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="fc-grass" viewBox="0 0 27 23">
+      <path d="M4 20 1 11m9 8L8 4m6 15 3-15m2 17 7-11" stroke="#6e9e71" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="fc-flower" viewBox="0 0 18 29">
+      <path d="M8 27V10m0 12 6-5m-6 2-5-4" stroke="#638c64" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M8 4C11-2 17 2 13 7 20 7 17 14 12 12 9 19 3 15 5 10-2 10 0 3 5 5Z" fill="#eeaa90"/>
+      <circle cx="8.5" cy="8.5" r="2.7" fill="#fff0bb"/>
+    </symbol>
+    <symbol id="fc-star" viewBox="0 0 14 18">
+      <path d="M7 1c0 6 1 7 6 8-5 0-6 2-6 8 0-6-2-8-6-8 4-1 6-2 6-8Z" fill="#fff8d7"/>
+    </symbol>
+  </defs>
+
+  <g clip-path="url(#fc-frame)">
+    <!-- 浅薄荷夜空与两层远林保留安静的空气感。 -->
+    <rect width="600" height="260" fill="url(#fc-sky)"/>
+    <path d="M0 164c60-34 119-24 168-9 54-31 114-22 158-3 53-26 93-20 142-5 40-20 87-22 132 2v75H0Z" fill="#cfe2c9"/>
+    <g opacity="0.63">
+      <use href="#fc-far-pine" x="94" y="78" width="36" height="86"/>
+      <use href="#fc-far-pine" x="163" y="64" width="44" height="105"/>
+      <use href="#fc-far-pine" x="201" y="93" width="31" height="74"/>
+      <use href="#fc-far-pine" x="363" y="71" width="43" height="102"/>
+      <use href="#fc-far-pine" x="406" y="92" width="31" height="74"/>
+      <use href="#fc-far-pine" x="449" y="65" width="44" height="105"/>
+      <use href="#fc-far-pine" x="502" y="93" width="34" height="81"/>
+    </g>
+    <path d="M0 180c55-24 97-12 139-9 42-18 83-15 119-4 58-19 107-9 148 2 47-20 94-12 130-4 23-10 43-9 64-7v102H0Z" fill="url(#fc-ground)"/>
+    <path d="M154 260c44-30 83-31 115-34 23-3 34-10 43-20l24 2c-2 17-17 30-45 33-35 3-62 7-86 19Z" fill="#e2d9ab"/>
+    <path d="M541 170c-19 12-6 23-14 34-9 14-32 19-25 34 4 10 20 14 24 22h58c-11-18-41-22-43-35-3-15 21-24 21-39 1-7-7-11-5-16Z" fill="url(#fc-stream)"/>
+    <path d="M541 177c-14 14-2 19-12 32m-11 12q-19 13 1 22m30-30c-10 8-15 14-9 20" stroke="#e9f8df" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M548 253q12 0 21 5m-52-22 10 2" stroke="#d7eee0" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M434 30a19 19 0 1 0 13 29 16 16 0 0 1-13-29Z" fill="#fff4cf" stroke="#e1e2bb" stroke-width="1.2"/>
+    <use href="#fc-star" x="194" y="35" width="10" height="13"/>
+    <use href="#fc-star" x="230" y="59" width="8" height="11"/>
+    <use href="#fc-star" x="337" y="31" width="11" height="14"/>
+    <use href="#fc-star" x="369" y="62" width="8" height="11"/>
+    <use href="#fc-star" x="482" y="47" width="10" height="13"/>
+    <g fill="#f9f6d5"><circle cx="279" cy="36" r="1.7"/><circle cx="306" cy="63" r="1.4"/><circle cx="401" cy="30" r="1.6"/><circle cx="457" cy="81" r="1.5"/><circle cx="211" cy="82" r="1.2"/></g>
+
+    <!-- 左右林冠以手绘曲线包围营地，不采用几何圆片拼贴。 -->
+    <use href="#fc-pine" x="109" y="68" width="70" height="135"/>
+    <use href="#fc-pine" x="437" y="84" width="63" height="122"/>
+    <g stroke="#527758" stroke-linejoin="round">
+      <path d="M45 201C52 155 52 114 44 66L67 60c-2 52-1 97 10 141q-15 8-32 0Z" fill="url(#fc-bark)" stroke-width="2"/>
+      <path d="M56 157 27 127m33 9 29-34M57 99 35 78" stroke-width="6" stroke-linecap="round"/>
+      <path d="M54 188q7-42 2-85m7 81 4 12" stroke="#dfce9e" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-15 108C-34 88-16 63 0 60-10 37 8 13 29 16 35-12 71-17 89 5c25-8 52 10 49 34 27 9 32 41 13 58 8 25-16 48-40 40-20 24-52 17-63 2-30 12-58-2-63-31Z" fill="url(#fc-leaf)" stroke-width="2"/>
+      <path d="M-1 69C-8 47 15 36 29 42 26 19 58 9 70 27c22-14 42-2 43 12" stroke="#c6e2ae" stroke-width="6" stroke-linecap="round"/>
+      <path d="M4 111q17 16 35 7m31 15q14 6 28-6m17-35q14 5 22-4M43 69q11 6 21 1m16 21 11-7" stroke="#5f9b78" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M29 93q-5-7 0-12m82-22q5-7 11-5" stroke="#b6d89f" stroke-width="2" stroke-linecap="round"/>
+      <path d="M528 201c12-48 12-90 7-131l21-4c-4 52 1 94 13 137q-20 5-41-2Z" fill="url(#fc-bark)" stroke-width="2"/>
+      <path d="m545 136-26-26m28 8 27-27" stroke-width="6" stroke-linecap="round"/>
+      <path d="M542 188q5-35 2-59m10 57 4 12" stroke="#dfce9e" stroke-width="2" stroke-linecap="round"/>
+      <path d="M481 106c-25-16-18-45 3-53-10-25 9-45 32-43 8-27 40-30 58-10 23-13 51 3 51 28 21 11 25 38 7 54 19 25-3 48-25 46-17 23-44 17-55 6-26 16-57 5-57-14-6-1-11-6-14-14Z" fill="url(#fc-leaf)" stroke-width="2"/>
+      <path d="M490 62q-4-24 20-27 6-24 30-16m15 1q14-7 25 1" stroke="#c6e2ae" stroke-width="6" stroke-linecap="round"/>
+      <path d="M495 100q15 16 30 5m22 22q13 5 24-4m20-29q15 8 24-1m-83-33q9 5 18 0" stroke="#5f9b78" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="m571 53 5-9m-72 31 8-4" stroke="#b6d89f" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <path d="M0 198c9-17 23-19 34-7 8-20 31-15 34 2 14-13 34-2 29 12-28 11-62 12-97 5Z" fill="#94bd88" stroke="#739a6d" stroke-width="1.5"/>
+    <path d="M485 203c-2-13 15-21 25-12 3-19 26-21 33-5 17-14 37-3 34 11 15-6 26 2 26 12-36 12-80 15-118-6Z" fill="#91bb88" stroke="#739a6d" stroke-width="1.5"/>
+
+    <!-- 帐篷的侧面、前门和褶边使用不同暖色阶。 -->
+    <ellipse cx="285" cy="216" rx="113" ry="13" fill="#88a87a" opacity="0.27"/>
+    <path d="m255 88-81 120 111 9 44-111Z" fill="url(#fc-canvas)" stroke="#6e7951" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="m255 88 74 18 63 102-107 9Z" fill="url(#fc-front)" stroke="#6e7951" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M255 88 179 205l19 2 61-115Z" fill="#ffe8af" opacity="0.65"/>
+    <path d="m329 106-44 111 107-9Z" fill="url(#fc-front)" stroke="#6e7951" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="m328 121-34 90 81-6Z" fill="url(#fc-interior)" stroke="#7c8057" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="m329 122-35 89 18-2 26-55Z" fill="#fbe1a0" stroke="#a58e5b" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="m329 122 46 83-19 1-17-52Z" fill="#eab36f" stroke="#a58e5b" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="m319 184-9 22 45-3-9-18Z" fill="#b0be8c"/>
+    <path d="m318 193-3 8 35-2-4-8Z" fill="#d9d4a0"/>
+    <path d="M323 186q12-6 22 0l-2 7-21 1Z" fill="#efe4b6" stroke="#a2ad7c" stroke-width="1"/>
+    <path d="M255 88 329 106m-95 70-18 31m80-53-18 45" stroke="#ffebbb" stroke-width="2" stroke-linecap="round"/>
+    <path d="m181 210 102 8 107-8" stroke="#b08f5f" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="m237 160 13 5-8 14-14-4Z" fill="#efc580" stroke="#c7a46d" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="m232 163 4 11m4-8 4 10" stroke="#ffe2a4" stroke-width="1.2"/>
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="m255 88-99 135m173-117 80 119" stroke="#b3a67a" stroke-width="1.5"/>
+      <path d="m152 221 3 9m251-7 5 8" stroke="#7e8e65" stroke-width="3"/>
+      <path d="M255 84v8m74 10v8" stroke="#657d57" stroke-width="2.7"/>
+    </g>
+    <g transform="translate(339 162)" stroke="#7d8559" stroke-width="1.3" stroke-linejoin="round">
+      <circle r="24" fill="url(#fc-lantern-light)" stroke="none"/>
+      <path d="M-4-5v-6a4 4 0 0 1 8 0v6"/>
+      <path d="M-6-3H6V10H-6Z" fill="#ffdf8d"/>
+      <path d="M-8-4H8v3H-8Zm1 14H7v3H-7Z" fill="#a6b084"/>
+      <path d="M0 0v7" stroke="#fff6cd" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- 背包与水杯只作营地道具，不带图标或文字。 -->
+    <g transform="translate(151 199)" stroke="#577853" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M-8-15v-7q8-10 16 0v7" stroke-width="2.3"/>
+      <path d="M-14-13q0-9 14-9t14 9l2 28q-16 8-32 0Z" fill="#82b095"/>
+      <path d="M-13-14q13 7 26 0l-2 13q-12 6-22 0Z" fill="#a9c49b"/>
+      <path d="M-10 4h20v11h-20Z" fill="#9cbb91"/>
+      <path d="M-3-11H3V0H-3Z" fill="#f1d591"/>
+      <path d="M-13-5q-7 8-5 16m32-16q6 8 4 16" stroke="#aec99d" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- 营火的柔光用本地径向渐变完成，避免重滤镜。 -->
+    <ellipse cx="428" cy="210" rx="71" ry="43" fill="url(#fc-firelight)"/>
+    <ellipse cx="428" cy="228" rx="36" ry="8" fill="#91a879" opacity="0.25"/>
+    <g fill="#bac3a0" stroke="#7e9979" stroke-width="1.3" stroke-linejoin="round">
+      <path d="m401 219 5-6 11 2 2 7-11 4Z"/>
+      <path d="m439 216 9-3 7 7-5 5-13-3Z"/>
+      <path d="m410 227 3-6 11 1 3 8-10 2Z"/>
+      <path d="m435 224 10 0 3 6-7 3-9-4Z"/>
+      <path d="m424 228 8-3 6 6-3 5-12-1Z"/>
+    </g>
+    <g stroke="#617856" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m410 211 36 12-3 7-36-13Z" fill="#b5966a"/>
+      <path d="m409 224 32-15 4 6-31 16Z" fill="#c6a575"/>
+      <path d="m416 214 24 8m-23 3 21-11" stroke="#e5c28a" stroke-width="1.4"/>
+      <ellipse cx="411" cy="227" rx="3.8" ry="4.2" fill="#e1bd87" transform="rotate(-30 411 227)"/>
+    </g>
+    <path d="M415 215c-12-11 1-20 3-32 6 7 9 8 10-2 1-7-1-14 2-21 8 11 10 18 8 27 7-2 9-7 8-11 13 19 11 34-2 41-9 5-22 3-29-2Z" fill="#e99770"/>
+    <path d="M420 214c-6-9 4-14 5-24 3 4 4 7 4 11 6-7 9-13 9-22 11 17 12 29 2 36-6 3-14 3-20-1Z" fill="#f6ca75"/>
+    <path d="M426 214q-4-6 4-17 0 7 5 10 5 9-3 10Z" fill="#fff1b1"/>
+    <path d="M432 150c8-8-7-13-1-22m2-6q5-5 1-11" stroke="#f8f2d5" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+    <path d="m418 167 2-5m24-10 1-4m-10 9 1-3" stroke="#f2bd79" stroke-width="2" stroke-linecap="round"/>
+    <g transform="translate(469 217)" stroke="#678366" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M-8-7H6V6q-7 5-14 0Z" fill="#f7edce"/>
+      <path d="M6-4h3q6 5-3 7"/>
+      <path d="M-8-7H6" stroke="#8ab5a0" stroke-width="3" stroke-linecap="round"/>
+      <path d="m-1-12 1-4" stroke="#f8f4dc" stroke-width="1.7" stroke-linecap="round"/>
+    </g>
+
+    <!-- 前景的草叶、蘑菇与暖光萤火虫补足生活细节。 -->
+    <path d="M0 244c36-9 62-4 90 0 25-11 54-9 81 1l17 15H0Zm366 16c24-13 55-16 79-7 21-16 50-16 68-7l19 14Z" fill="#99bf89"/>
+    <g stroke="#648c64" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M33 260c7-23 6-38 0-55m1 42-13-15m15 3 11-18"/>
+      <path d="M30 245c-15-1-22-11-18-20 12 0 20 9 18 20Zm8-8c-3-14 4-25 15-26 1 13-4 22-15 26Zm-4-17c-11-2-15-11-10-19 10 1 14 10 10 19Z" fill="#81ad82"/>
+      <path d="M579 261q-9-24-5-50m2 35 17-18m-18 6-12-17"/>
+      <path d="M575 246c1-16 12-23 23-18-4 13-12 20-23 18Zm-1-13c-14-2-22-11-18-22 13 1 20 10 18 22Zm3-13c-1-13 5-20 14-20 2 11-4 18-14 20Z" fill="#7ba680"/>
+    </g>
+    <g transform="translate(81 222)" stroke="#637f59" stroke-width="1.3" stroke-linejoin="round">
+      <path d="M7 4 5 17q5 3 10 0L13 4" fill="#f9ebcd"/>
+      <path d="M0 6C1-13 21-13 23 6q-12 6-23 0Z" fill="#e7a089"/>
+      <circle cx="8" cy="-1" r="2.3" fill="#fff0d6"/><circle cx="17" cy="2" r="1.7" fill="#fff0d6"/>
+      <path d="M29 16 28 24h7l-1-8" fill="#f9ebcd"/>
+      <path d="M23 17q2-15 15 0-7 5-15 0Z" fill="#e7a089"/>
+    </g>
+    <use href="#fc-flower" x="117" y="208" width="14" height="23"/>
+    <use href="#fc-flower" x="131" y="220" width="11" height="18"/>
+    <use href="#fc-flower" x="481" y="230" width="13" height="21"/>
+    <use href="#fc-flower" x="495" y="224" width="11" height="18"/>
+    <use href="#fc-grass" x="65" y="248" width="23" height="20"/>
+    <use href="#fc-grass" x="189" y="224" width="21" height="18"/>
+    <use href="#fc-grass" x="357" y="235" width="20" height="17"/>
+    <use href="#fc-grass" x="462" y="240" width="21" height="18"/>
+    <use href="#fc-grass" x="546" y="199" width="18" height="15"/>
+    <path d="m219 245 7-1m14-6 5-1m79-12 6 1m-82 18 7-1" stroke="#b5b88a" stroke-width="1.4" stroke-linecap="round"/>
+    <g fill="#e8ecc0"><ellipse cx="66" cy="216" rx="3" ry="1.4"/><ellipse cx="174" cy="244" rx="2.5" ry="1.3"/><ellipse cx="387" cy="241" rx="3" ry="1.5"/><ellipse cx="483" cy="207" rx="2.5" ry="1.3"/></g>
+    <g fill="#fff2bd">
+      <circle cx="140" cy="148" r="9" opacity="0.12"/><circle cx="140" cy="148" r="2.3"/>
+      <circle cx="178" cy="126" r="7" opacity="0.12"/><circle cx="178" cy="126" r="1.8"/>
+      <circle cx="480" cy="157" r="8" opacity="0.14"/><circle cx="480" cy="157" r="2"/>
+      <circle cx="395" cy="94" r="6" opacity="0.12"/><circle cx="395" cy="94" r="1.6"/>
+    </g>
+  </g>
+</svg>

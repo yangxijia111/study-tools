@@ -1,0 +1,28 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE Files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# User data backups (keep directory, ignore personal snapshots)
+backups/*.json
+!backups/.gitkeep
+backup/*.json
+!backup/.gitkeep
+
+# Tool / Agent metadata
+.mimosa/
+
+# Project-local test tooling
+node_modules/
+out-suite/
+.npm-cache/
+tests/.backup-artifacts/
